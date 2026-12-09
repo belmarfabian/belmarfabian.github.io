@@ -227,11 +227,11 @@
     var titulo = cont && $('.title', cont);
     if (!titulo || $('.ep-ceja', cont)) return;
     titulo.parentNode.insertBefore(soloCep('p', 'ep-ceja', 'La revista del CEP · desde 1980'), titulo);
-    // sin cifra publicada, cada indicador queda como espacio reservado («—»)
+    // sin cifra publicada, el indicador no aparece (antes quedaba un espacio reservado «—»)
     var ETIQUETAS = { cuartil: 'Cuartil SJR', citescore: 'CiteScore', impacto: 'Factor de impacto' };
     var metricas = ['cuartil', 'citescore', 'impacto'].map(function (k) {
       var m = INDICADORES[k];
-      if (!m) return '<span class="ep-metrica ep-metrica--pendiente" title="Por completar"><b>—</b>' + ETIQUETAS[k] + '</span>';
+      if (!m) return '';  // sin cifra publicada, el indicador no se muestra
       return '<a class="ep-metrica" href="' + m.fuente + '" rel="noopener"><b>' + m.valor + '</b>' + m.detalle + '</a>';
     }).join('');
     // el sello y los indicadores se ven en los dos estilos (el resto de este bloque, solo en el CEP)
@@ -239,8 +239,8 @@
     sello.className = 'ep-indexada';
     sello.innerHTML = (
       '<a class="ep-indexada__sello" href="' + INICIO + (INICIO.slice(-1) === '/' ? 'indexaciones/' : '/indexaciones') + '">' +
-        '<span class="ep-indexada__marca">Scopus</span>' +
-        '<span class="ep-indexada__texto"><b>Indexada en Scopus</b>desde 2026 · cobertura desde 2022</span>' +
+        '<span class="ep-indexada__marca">Indexada en Scopus</span>' +
+        '<span class="ep-indexada__texto">Desde 2026 · cobertura desde 2022</span>' +
       '</a><div class="ep-metricas">' + metricas + '</div>');
     titulo.parentNode.insertBefore(sello, titulo.nextSibling);
     var datos = soloCep('ul', 'ep-datos',

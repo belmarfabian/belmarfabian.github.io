@@ -1638,3 +1638,47 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
 }
 
 /* ===== EP CAPA DE CAMBIOS: FIN ===== */
+
+
+/* ==========================================================================
+   11. Sello de Scopus homologado (diciembre 2026)
+   Mismo lenguaje que el resto del sitio: píldora amarilla #FFD200 con texto
+   #303030 en Montserrat mayúscula (como «Buscar» y «Leer más»), y la bajada
+   en blanco sobre el fondo oscuro. Los indicadores sin cifra ya no se muestran.
+   ========================================================================== */
+#home .slider-1 .slide .content a.ep-indexada__sello {
+  gap: 14px;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: #fff !important;
+}
+#home .slider-1 .slide .content a.ep-indexada__sello span.ep-indexada__marca {
+  padding: 10px 22px !important;
+  border-radius: 25px !important;
+  background: #FFD200 !important;
+  color: #303030 !important;
+  font: 600 13px/1.2 Montserrat, sans-serif !important;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  transition: background-color .15s ease;
+}
+#home .slider-1 .slide .content a.ep-indexada__sello:hover span.ep-indexada__marca,
+#home .slider-1 .slide .content a.ep-indexada__sello:focus-visible span.ep-indexada__marca { background: #E0BB0C !important; }
+#home .slider-1 .slide .content a.ep-indexada__sello span.ep-indexada__texto {
+  font: 500 12px/1.3 Montserrat, sans-serif !important;
+  letter-spacing: .02em !important;
+  text-transform: none;
+  color: rgba(255, 255, 255, .8) !important;
+}
+#home .slider-1 .ep-metricas:empty { display: none; }
+#home .slider-1 .ep-metrica {
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 25px;
+  font: 600 12px/1.3 Montserrat, sans-serif;
+  letter-spacing: .02em;
+}
+/* el texto de la presentación ya no pasa por debajo de los íconos de redes */
+@media (min-width: 1280px) {
+  #home .slider-1 .slide .content { padding-right: 120px !important; }
+}
