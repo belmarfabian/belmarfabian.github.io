@@ -1687,7 +1687,7 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
    12. Barra lateral sin el título «Estudios Públicos» repetido bajo el logo
    (diciembre 2026)
    ========================================================================== */
-#home .section-sidebar h4.title-sideBar { display: none !important; }
+.section-sidebar h4.title-sideBar { display: none !important; }
 
 /* ==========================================================================
    13. Tarjetas y botones homologados (diciembre 2026)
