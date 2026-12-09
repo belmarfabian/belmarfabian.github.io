@@ -599,3 +599,19 @@
   if (img.complete) pronto(); else img.addEventListener('load', pronto);
 })();
 /* ===== EP CAPA DE CAMBIOS: FIN ===== */
+
+/* ==== 14. Arreglos de diciembre 2026 ==== */
+/* 3. «Volver al volumen» → «Volver al número»; 5. el botón de arriba copia la cita: se llama «Copiar cita» */
+(function () {
+  document.querySelectorAll('.volume-back').forEach(function (b) {
+    if (/volver al volumen/i.test(b.textContent)) b.textContent = 'Volver al número';
+  });
+  var c = document.querySelector('.ep-citar');
+  if (c) {
+    c.textContent = 'Copiar cita';
+    c.title = 'Copia la cita en formato APA';
+    new MutationObserver(function () {
+      if (c.textContent === 'Cómo citar') c.textContent = 'Copiar cita';
+    }).observe(c, { childList: true });
+  }
+})();

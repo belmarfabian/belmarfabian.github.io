@@ -1776,3 +1776,19 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
   /* en celular, las flechas del carrusel no se montan sobre «Leer más» */
   #home .section-online-first .text-center.mt-4 { margin-bottom: 72px !important; }
 }
+
+/* ==========================================================================
+   14. Arreglos de diciembre 2026
+   ========================================================================== */
+/* 1. Textos que nunca aparecían (la animación de entrada no se disparaba;
+      p. ej. la entrevista del N° 184): se muestran siempre */
+#single-numero .details.aos-init,
+#single-numero [data-aos] { opacity: 1 !important; transform: none !important; }
+
+@media (max-width: 767px) {
+  /* 6a. Sello de Scopus en celular: la bajada va debajo de la píldora */
+  #home .slider-1 .slide .content a.ep-indexada__sello { flex-wrap: wrap; gap: 8px; }
+  #home .slider-1 .slide .content a.ep-indexada__sello span.ep-indexada__texto { flex-basis: 100%; }
+  /* 6b. Botón de acceso (amarillo) en la esquina inferior derecha, sin tapar el texto */
+  .btn-sidebar { top: auto !important; bottom: 16px !important; right: 16px !important; box-shadow: 0 4px 14px rgba(0,0,0,.2); border-radius: 50% !important; width: 52px !important; height: 52px !important; }
+}
