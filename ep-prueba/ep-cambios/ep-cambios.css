@@ -1792,3 +1792,25 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
   /* 6b. Botón de acceso (amarillo) en la esquina inferior derecha, sin tapar el texto */
   .btn-sidebar { top: auto !important; bottom: 16px !important; right: 16px !important; box-shadow: 0 4px 14px rgba(0,0,0,.2); border-radius: 50% !important; width: 52px !important; height: 52px !important; }
 }
+
+
+/* ==========================================================================
+   15. Espacio para los indicadores bajo el sello de Scopus (diciembre 2026)
+   Píldoras con borde blanco fino, como «Leer más sobre la revista»; la cifra
+   en amarillo cuando exista y «—» mientras tanto.
+   ========================================================================== */
+#home .slider-1 .ep-metricas { display: flex !important; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+#home .slider-1 .ep-metrica,
+#home .slider-1 .ep-metrica--pendiente {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, .7) !important;
+  border-radius: 25px;
+  color: #fff !important;
+  font: 600 12px/1.2 Montserrat, sans-serif !important;
+  letter-spacing: .02em; text-transform: none;
+  background: transparent;
+}
+#home .slider-1 .ep-metrica b { font: 700 14px/1 "DM Sans", sans-serif; color: #FFD200 !important; }
+#home .slider-1 .ep-metrica--pendiente b { color: rgba(255, 255, 255, .55) !important; }
+#home .slider-1 a.ep-metrica:hover { background: rgba(255, 255, 255, .1); }

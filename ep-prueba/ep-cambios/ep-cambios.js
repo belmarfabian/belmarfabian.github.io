@@ -231,7 +231,8 @@
     var ETIQUETAS = { cuartil: 'Cuartil SJR', citescore: 'CiteScore', impacto: 'Factor de impacto' };
     var metricas = ['cuartil', 'citescore', 'impacto'].map(function (k) {
       var m = INDICADORES[k];
-      if (!m) return '';  // sin cifra publicada, el indicador no se muestra
+      // sin cifra publicada, queda el espacio reservado con «—» (se completa en INDICADORES)
+      if (!m) return '<span class="ep-metrica ep-metrica--pendiente" title="Por completar"><b>—</b>' + ETIQUETAS[k] + '</span>';
       return '<a class="ep-metrica" href="' + m.fuente + '" rel="noopener"><b>' + m.valor + '</b>' + m.detalle + '</a>';
     }).join('');
     // el sello y los indicadores se ven en los dos estilos (el resto de este bloque, solo en el CEP)
