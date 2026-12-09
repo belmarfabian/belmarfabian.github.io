@@ -71,10 +71,53 @@
     b.className = 'ep-leer-mas';
     b.setAttribute('aria-expanded', 'false');
     b.textContent = 'Leer más sobre la revista';
+    // al abrir y cerrar, el texto se despliega con una transición de alto y opacidad
+    var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var mas = desc.querySelector('.ep-intro-mas');
+    var animando = false;
+    function fin(cb) {
+      var listo = false;
+      function terminar() {
+        if (listo) return; listo = true;
+        desc.style.height = ''; desc.style.overflow = ''; desc.style.transition = '';
+        animando = false; if (cb) cb();
+      }
+      desc.addEventListener('transitionend', function f(e) {
+        if (e.target !== desc || e.propertyName !== 'height') return;
+        desc.removeEventListener('transitionend', f); terminar();
+      });
+      setTimeout(terminar, 700);
+    }
     b.addEventListener('click', function () {
-      var corta = desc.classList.toggle('ep-intro-corta');
-      b.setAttribute('aria-expanded', corta ? 'false' : 'true');
-      b.textContent = corta ? 'Leer más sobre la revista' : 'Leer menos';
+      if (animando) return;
+      var abrir = desc.classList.contains('ep-intro-corta');
+      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      b.textContent = abrir ? 'Leer menos' : 'Leer más sobre la revista';
+      if (quieto) { desc.classList.toggle('ep-intro-corta'); return; }
+      animando = true;
+      var desde = desc.offsetHeight, hasta;
+      if (abrir) {
+        desc.classList.remove('ep-intro-corta');
+        hasta = desc.offsetHeight;
+        if (mas) { mas.style.transition = 'none'; mas.style.opacity = '0'; }
+      } else {
+        desc.classList.add('ep-intro-corta');
+        hasta = desc.offsetHeight;
+        desc.classList.remove('ep-intro-corta');
+        if (mas) { mas.style.transition = 'opacity .25s ease'; mas.style.opacity = '0'; }
+      }
+      desc.style.overflow = 'hidden';
+      desc.style.height = desde + 'px';
+      void desc.offsetHeight;
+      desc.style.transition = 'height .45s cubic-bezier(.4, 0, .2, 1)';
+      desc.style.height = hasta + 'px';
+      if (abrir && mas) {
+        requestAnimationFrame(function () { mas.style.transition = 'opacity .45s ease .1s'; mas.style.opacity = '1'; });
+      }
+      fin(function () {
+        if (!abrir) desc.classList.add('ep-intro-corta');
+        if (mas) { mas.style.transition = ''; mas.style.opacity = ''; }
+      });
     });
     desc.classList.add('ep-intro-corta');
     desc.appendChild(b);
