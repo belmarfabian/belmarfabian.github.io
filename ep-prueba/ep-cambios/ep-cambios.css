@@ -1682,3 +1682,9 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
 @media (min-width: 1280px) {
   #home .slider-1 .slide .content { padding-right: 120px !important; }
 }
+
+/* ==========================================================================
+   12. Barra lateral sin el título «Estudios Públicos» repetido bajo el logo
+   (diciembre 2026)
+   ========================================================================== */
+#home .section-sidebar h4.title-sideBar { display: none !important; }
