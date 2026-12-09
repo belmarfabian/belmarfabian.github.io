@@ -2,6 +2,9 @@ Copia de prueba de la revista Estudios Públicos (estudiospublicos.cl)
 Se ve en: https://belmarfabian.github.io/ep-prueba/
 
 - espejo.py vuelve a bajar el sitio y rearma la copia (python3 -I espejo.py).
+- optimizar.py va después de espejo.py: pasa las imágenes a WebP de 900 px como
+  máximo (carpeta ep-img/, con carga diferida) y deja en Tailwind solo las reglas
+  que se usan (python3 -I optimizar.py; requiere pillow y tinycss2).
   paginas.json lista las páginas copiadas: portada, menú, archivo de números,
   números recientes y especiales, y sus artículos.
 - Los cambios de diseño van SOLO en ep-cambios/ep-cambios.css y ep-cambios.js.
