@@ -659,3 +659,12 @@
     }).observe(c, { childList: true });
   }
 })();
+
+/* ==== 16. Pantalla de carga: se va con un fundido en vez de encogerse ==== */
+(function () {
+  var pantalla = document.querySelector('.content-spinner');
+  if (!pantalla) return;
+  function salir() { pantalla.classList.add('ep-saliendo'); }
+  if (document.readyState === 'complete') salir();
+  else window.addEventListener('load', salir);
+})();

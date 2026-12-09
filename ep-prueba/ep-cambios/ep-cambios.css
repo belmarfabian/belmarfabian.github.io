@@ -1814,3 +1814,20 @@ html.ep-cep .ep-redes-pie a { color: var(--ep-blue-ink) !important; }
 #home .slider-1 .ep-metrica b { font: 700 14px/1 "DM Sans", sans-serif; color: #FFD200 !important; }
 #home .slider-1 .ep-metrica--pendiente b { color: rgba(255, 255, 255, .55) !important; }
 #home .slider-1 a.ep-metrica:hover { background: rgba(255, 255, 255, .1); }
+
+/* ==========================================================================
+   16. Pantalla de carga (diciembre 2026)
+   El tema la cerraba encogiendo solo el ancho del círculo y del logo, que se
+   deformaban («se guateaba»). Ahora conservan su forma y la pantalla se va
+   con un fundido (ver bloque 16 de ep-cambios.js).
+   ========================================================================== */
+.content-spinner { width: 100% !important; transition: opacity .45s ease; }
+.content-spinner.ep-saliendo { opacity: 0; pointer-events: none; }
+.content-spinner .spinner {
+  flex: none;
+  box-sizing: border-box;
+  width: 72px !important;
+  height: 72px !important;
+  border-width: 4px;
+}
+.content-spinner img { width: 220px !important; max-width: 70vw; height: auto !important; }

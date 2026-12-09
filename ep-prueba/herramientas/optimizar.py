@@ -61,13 +61,13 @@ def webp(ruta_publica):
 
 
 def lazy(html):
-    """loading="lazy" en las imágenes, salvo las de la presentación y el encabezado."""
+    """loading="lazy" en las imágenes, salvo las de la presentación, el encabezado y la pantalla de carga."""
     def poner(m):
         tag = m.group(0)
         if 'loading=' in tag:
             return tag
         return tag[:-1].rstrip('/') + ' loading="lazy" decoding="async"' + ('/>' if tag.endswith('/>') else '>')
-    partes = re.split(r'(<section class="slider-1[\s\S]*?</section>|<header[\s\S]*?</header>)', html)
+    partes = re.split(r'(<section class="slider-1[\s\S]*?</section>|<header[\s\S]*?</header>|<div class="content-spinner">[\s\S]*?</div>)', html)
     return ''.join(p if i % 2 else re.sub(r'<img\b[^>]*>', poner, p) for i, p in enumerate(partes))
 
 
