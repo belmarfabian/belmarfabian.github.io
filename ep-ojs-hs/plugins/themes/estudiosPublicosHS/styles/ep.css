@@ -1,4 +1,6 @@
-/* Estudios Públicos: banner de la portada sin velo gris, centrado y con texto oscuro */
+/* Estudios Públicos sobre Health Sciences */
+
+/* 1. Banner de la portada: sin velo gris, centrado y con texto oscuro */
 @media (min-width: 1200px) {
   .homepage-image-behind-issue:after { display: none !important; }
   .homepage-image-behind-issue { height: 500px; }
@@ -13,4 +15,15 @@
 }
 @media (max-width: 1199px) {
   .homepage-image img { height: 220px; object-fit: cover; object-position: center; }
+}
+
+/* 2. Imagen de cada artículo en los índices */
+.article-summary.has-cover { display: flex; gap: 1.5rem; align-items: flex-start; }
+.article-summary-cover { flex: 0 0 200px; display: block; }
+.article-summary-cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: opacity .2s; }
+.article-summary-cover:hover img { opacity: .85; }
+.article-summary-body { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 575px) {
+  .article-summary.has-cover { flex-direction: column; gap: .75rem; }
+  .article-summary-cover { flex-basis: auto; width: 100%; }
 }
