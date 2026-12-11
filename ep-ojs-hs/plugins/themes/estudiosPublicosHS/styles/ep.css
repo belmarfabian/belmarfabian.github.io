@@ -69,12 +69,9 @@
 }
 
 /* El banner ocupa justo la primera pantalla (bajo el encabezado): así la tapa del número nunca aparece cortada al abrir la página */
-:root { --ep-hero: max(640px, calc(100vh / .9 - 237px)); } /* /.9 compensa el zoom al 90 % */
+:root { --ep-hero: max(640px, calc(100vh - 237px)); }
 
-/* 7. Todo el sitio al 90 % (como el zoom del navegador al 90 %) en pantallas de escritorio */
-@media (min-width: 1200px) {
-  html { zoom: .9; }
-}
+
 
 /* 8. Más contenido en el banner: accesos al número, guía, buscador, Online First, franja de datos y pie de foto */
 .ep-banner-acciones, .ep-banner-franja, .ep-banner-pie, .ep-banner-enlace, .ep-banner-buscar, .ep-banner-etiqueta-2, .ep-banner-of { display: none; }
