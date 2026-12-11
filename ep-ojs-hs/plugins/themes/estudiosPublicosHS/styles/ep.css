@@ -100,3 +100,9 @@
 .ep-indice-pagina a { font-weight: 600; color: #1B1C1E; text-decoration: underline; text-underline-offset: 3px; }
 .ep-seccion-pagina { scroll-margin-top: 1.5rem; margin-bottom: 3rem; }
 .ep-seccion-pagina > h2 { font-size: 1.6rem; margin-bottom: 1.2rem; padding-top: .5rem; }
+
+/* 10. Pie de página con los datos de la revista */
+.ep-pie { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 3rem; color: #d9d9d9; font-size: .9rem; line-height: 1.6; text-align: left; }
+.ep-pie p { margin: 0 0 .4rem; }
+.ep-pie .ep-pie-titulo { color: #FFD200; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; margin-bottom: .6rem; }
+.ep-pie a { color: #fff !important; text-decoration: underline; }
