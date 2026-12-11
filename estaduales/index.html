@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>"Estaduales" a la chilena · Fabián Belmar</title>
+    <meta name="description" content="Un ejercicio para organizar torneos regionales de fútbol en Chile, a la manera de los estaduales brasileños: nueve torneos, sus federaciones, series B y la lista completa de clubes.">
+    <meta name="author" content="Fabián Belmar">
+    <meta property="og:title" content="&quot;Estaduales&quot; a la chilena · Fabián Belmar">
+    <meta property="og:description" content="Nueve torneos regionales de fútbol para Chile, de Primera a la Tercera B. Ejercicio completo y datos.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://belmarfabian.github.io/estaduales/">
+    <meta property="og:image" content="https://belmarfabian.github.io/estaduales/img/00_portada.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://belmarfabian.github.io/estaduales/">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <script>
+    (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved) {
+            document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    })();
+    </script>
+    <style>
+        /* Solo lo propio de esta página; todo lo demás viene de ../styles.css */
+        .volver { font-size: 0.85rem; color: var(--color-text-muted); text-decoration: none; }
+        .volver:hover { color: var(--color-text); }
+        .ejercicio-header { display: flex; align-items: center; gap: 0.9rem; margin: 1.2rem 0 0.6rem; }
+        .ejercicio-header h1 { margin-bottom: 0; }
+        .ejercicio-header .theme-toggle { margin-left: auto; }
+        .ejercicio-intro { position: relative; }
+        .ejercicio-intro .lede, .ejercicio-intro .info { max-width: 640px; }
+        .ejercicio-intro .lede { font-size: 1.05rem; color: var(--color-text-secondary); margin-bottom: 0.8rem; }
+        .ejercicio-texto { max-width: 720px; color: var(--color-text-body); }
+        .ejercicio-texto p { margin-bottom: 0.9rem; }
+        section.bloque-ej { margin-top: 2.6rem; }
+        figure.lamina { margin: 1.2rem 0 1.6rem; }
+        figure.lamina img {
+            width: 100%; height: auto; display: block;
+            border: 1px solid var(--key-edge); border-radius: 18px; background: #fff;
+        }
+        figure.lamina figcaption { font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.5rem; max-width: 720px; }
+        .lista-estaduales { display: grid; gap: 0.6rem; margin-top: 0.8rem; }
+        .lista-estaduales details {
+            background: var(--key); border: 1px solid var(--key-edge);
+            border-radius: 18px; padding: 0.75rem 1.1rem;
+        }
+        .lista-estaduales summary { cursor: pointer; font-weight: 600; color: var(--color-text); }
+        .lista-estaduales summary span { font-weight: 400; color: var(--color-text-muted); font-size: 0.82rem; margin-left: 0.4rem; }
+        .lista-estaduales ol { margin: 0.7rem 0 0.2rem 1.3rem; columns: 2; column-gap: 2rem; font-size: 0.875rem; }
+        .lista-estaduales li { break-inside: avoid; color: var(--color-text-secondary); padding: 0.15rem 0; border: 0; }
+        .lista-estaduales li.serie-b { color: var(--color-text-faint); }
+        .lista-estaduales li small { color: var(--color-text-faint); }
+        .boton-datos {
+            display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem;
+            border: 1px solid var(--dial-edge); background: var(--dial); color: var(--dial-ink);
+            border-radius: 999px; padding: 0.45rem 1.1rem; font-size: 0.875rem; text-decoration: none;
+        }
+        .boton-datos:hover { opacity: 0.9; text-decoration: none; }
+        @media (max-width: 768px) { .lista-estaduales ol { columns: 1; } }
+    </style>
+</head>
+<body>
+    <main class="content">
+        <a class="volver" href="../">← Fabián Belmar</a>
+
+        <section class="ejercicio-intro">
+            <div class="mosaico" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="ejercicio-header">
+                <h1>"Estaduales" a la chilena</h1>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar a modo oscuro">◐</button>
+            </div>
+            <p class="lede">Nueve torneos regionales, de Primera a la Tercera B, para que cada verano los clubes amateur y semiprofesionales se midan con los profesionales que tienen al lado.</p>
+            <p class="info">Ejercicio · diciembre de 2026 · Acompaña una columna en CIPER</p>
+        </section>
+
+        <section class="bloque-ej ejercicio-texto">
+            <p>El viernes 4 de diciembre, Cóndor de Pichidegua le ganó por penales a O'Higgins la final de la Copa Región de O'Higgins, un torneo que en redes sociales bautizaron como el "Huasileirão", en alusión a los torneos estaduales de Brasil. Si bien la copa fue una iniciativa aislada (y amistosa), la pregunta que deja abierta es por qué no pensar en un formato estable, por lo que armé un ejercicio con los 88 clubes que hoy juegan ligas nacionales para ver cómo se vería algo así en Chile. A mi juicio, organizar estos torneos debiera ser una de las tareas de la nueva Federación de Fútbol de Chile, como parte de la política deportiva nacional.</p>
+        </section>
+
+        <figure class="lamina"><img src="img/00_portada.webp" alt="Mapa de Chile con los nueve estaduales y sus federaciones"><figcaption>Los nueve "estaduales", ordenados de norte a sur, con la federación regional que organizaría cada uno.</figcaption></figure>
+
+        <section class="bloque-ej">
+            <h2>Criterios</h2>
+            <div class="ejercicio-texto">
+                <p>El punto de partida son los 88 clubes de Primera a la Tercera B. Bajo ellos hay más de 3.700 clubes amateur repartidos en 328 asociaciones locales, pero sin una tabla común que permita ordenarlos, por lo que el corte lo puse en la Tercera B. Para armar los grupos usé tres criterios. El primero es la región, con los clubes ordenados según la tabla 2026. El segundo es que las regiones con menos de cuatro clubes los reparten con sus vecinas, siempre que ninguno quede a más de 350 km del centro de su grupo. El tercero, en tanto, es el tamaño, pues cada "estadual" tiene 8, 12 o 16 equipos, formatos que caben en las 11 fechas que Brasil les da a los suyos. Si a una zona le faltan clubes se completa con amateurs (los círculos verdes), y si le sobran, los que no entran forman una serie B del mismo tamaño (y una C, si alcanzan), con ascensos y descensos entre ellas.</p>
+            </div>
+            <figure class="lamina"><img src="img/02.webp" alt="Los 88 clubes de ligas nacionales" loading="lazy"><figcaption>Los 88 clubes que juegan ligas nacionales (ANFP y ANFA) en 2026.</figcaption></figure>
+            <figure class="lamina"><img src="img/03.webp" alt="Clubes por región" loading="lazy"><figcaption>Clubes por región. Siete regiones tienen tres clubes o menos, y Aysén y Magallanes no tienen ninguno en ligas nacionales.</figcaption></figure>
+        </section>
+
+        <section class="bloque-ej">
+            <h2>Los nueve "estaduales" <span class="subtitle">de norte a sur</span></h2>
+            <figure class="lamina"><img src="img/04.webp" alt="Salitreirão y Atacamão" loading="lazy"><figcaption>En el norte, Arica, Tarapacá y Antofagasta forman el Salitreirão, mientras Atacama arma su propio Atacamão.</figcaption></figure>
+            <figure class="lamina"><img src="img/05.webp" alt="Papayeirão y Porteirão" loading="lazy"><figcaption>Más al sur están el Papayeirão de Coquimbo y el Porteirão de Valparaíso, que tiene 10 clubes y suma dos amateurs para llegar a 12.</figcaption></figure>
+            <figure class="lamina"><img src="img/06.webp" alt="Capitalinão" loading="lazy"><figcaption>La Metropolitana arma el Capitalinão con 26 clubes. Los 16 primeros juegan la primera serie, como en el Paulistão, y los otros diez formarían una serie B junto a seis clubes amateur.</figcaption></figure>
+            <figure class="lamina"><img src="img/07.webp" alt="Huasileirão y Vendimeirão" loading="lazy"><figcaption>El Huasileirão (O'Higgins) suma cuatro cupos amateur y el Vendimeirão (Maule) tres, es decir, son los "estaduales" donde los clubes amateur tendrían más espacio.</figcaption></figure>
+            <figure class="lamina"><img src="img/08.webp" alt="Penquistão y Lluvieirão" loading="lazy"><figcaption>En el sur, el Penquistão junta a Ñuble, Biobío y Malleco, y el Lluvieirão a Cautín, Los Ríos y Los Lagos.</figcaption></figure>
+            <figure class="lamina"><img src="img/09_penquistao_ab.webp" alt="Penquistão y Penquistão B" loading="lazy"><figcaption>Cómo funcionaría una serie B: el Penquistão con sus 12 clubes y, al lado, el Penquistão B, con los tres que no entran a la primera serie (Nacimiento, Hualqui y Hualpén) y tres invitados amateur de Chillán, Concepción y Quillón.</figcaption></figure>
+        </section>
+
+        <section class="bloque-ej">
+            <h2>Clubes por "estadual"</h2>
+            <p>La lista completa, en el orden de la tabla 2026. Los clubes en gris jugarían la serie B.</p>
+            <div id="lista" class="lista-estaduales"></div>
+            <a class="boton-datos" href="estaduales_clubes.csv" download><iconify-icon icon="mdi:download" width="16"></iconify-icon>Descargar los datos (CSV)</a>
+        </section>
+
+        <section class="bloque-ej">
+            <h2>Fuentes</h2>
+            <div class="ejercicio-texto">
+                <p>Clubes y divisiones: ANFP y ANFA, temporada 2026. Asociaciones y clubes amateur: <a href="https://www.diarioconstitucional.cl/2026/05/12/proyecto-de-ley-propone-reconocer-al-futbol-amateur-como-actividad-de-interes-publico-y-reforzar-normas-de-seguridad-y-transparencia/">Diario Constitucional (2026)</a>. Calendario de los estaduales brasileños: CBF. Mapas © OpenStreetMap.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>fbelmar [at] cepchile [dot] cl · <a href="../">Inicio</a> · <a href="https://scholar.google.es/citations?user=wr6beBsAAAAJ">Scholar</a> · <a href="https://orcid.org/0000-0003-4239-1874">ORCID</a></p>
+    </footer>
+
+    <script>
+    function updateThemeButton(theme) {
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        btn.innerHTML = theme === 'dark'
+            ? '<iconify-icon icon="mdi:white-balance-sunny" width="18"></iconify-icon>'
+            : '<iconify-icon icon="mdi:weather-night" width="18"></iconify-icon>';
+        btn.title = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
+        btn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    }
+    function toggleTheme() {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateThemeButton(next);
+    }
+    updateThemeButton(document.documentElement.getAttribute('data-theme') || 'light');
+
+    fetch("estaduales_clubes.csv").then(function (r) { return r.text(); }).then(function (t) {
+        var lines = t.trim().split(/\r?\n/).slice(1);
+        function parse(l) { var o = [], c = "", q = false; for (var i = 0; i < l.length; i++) { var ch = l[i]; if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(c); c = ""; } else c += ch; } o.push(c); return o; }
+        var g = {}, order = [];
+        lines.map(parse).forEach(function (r) {
+            var est = r[0];
+            if (!g[est]) { g[est] = { fed: r[1], reg: r[2], c: [] }; order.push(est); }
+            g[est].c.push({ serie: r[3], club: r[5], div: r[6] });
+        });
+        var el = document.getElementById("lista");
+        order.forEach(function (est) {
+            var d = document.createElement("details");
+            d.innerHTML = '<summary>' + est + '<span>' + g[est].fed + ' · ' + g[est].reg + ' · ' + g[est].c.length + ' clubes</span></summary><ol>' +
+                g[est].c.map(function (x) { return '<li class="' + (x.serie === 'Serie B' ? 'serie-b' : '') + '">' + x.club + ' <small>(' + x.div + ')</small></li>'; }).join('') + '</ol>';
+            el.appendChild(d);
+        });
+    }).catch(function () {
+        document.getElementById("lista").innerHTML = '<p>No se pudo cargar la lista. <a href="estaduales_clubes.csv">Descarga el CSV</a>.</p>';
+    });
+    </script>
+</body>
+</html>
