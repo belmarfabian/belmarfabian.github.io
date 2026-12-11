@@ -33,7 +33,7 @@
 .ep-banner-lados { display: none; }
 @media (min-width: 1400px) {
   .container-homepage-issue { position: relative; }
-  .ep-banner-lados { display: block; position: absolute; top: 2.5rem; left: 15px; right: 15px; height: 0; pointer-events: none; }
+  .ep-banner-lados { display: block; position: absolute; top: 1.6rem; left: 15px; right: 15px; height: 0; pointer-events: none; }
   .ep-banner-llamado, .ep-banner-index { position: absolute; top: 0; width: 240px; color: #1B1C1E; pointer-events: auto; }
   .ep-banner-llamado { left: 0; }
   .ep-banner-index { right: 0; }
