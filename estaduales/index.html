@@ -65,12 +65,19 @@
             border-radius: 999px; padding: 0.45rem 1.1rem; font-size: 0.875rem; text-decoration: none;
         }
         .boton-datos:hover { opacity: 0.9; text-decoration: none; }
+        .entrada { max-width: 760px; }
+        .entrada .ejercicio-texto, .entrada .ejercicio-intro .lede { max-width: none; }
+        .entrada section.bloque-ej { margin-top: 0; }
+        .entrada section.bloque-ej:has(h2) { margin-top: 2.4rem; }
+        .entrada .ejercicio-texto p { font-size: 1.02rem; line-height: 1.75; }
+        .entrada .mosaico { right: -300px; }
+        @media (max-width: 1360px) { .entrada .mosaico { display: none; } }
         .paso { display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--color-text-faint); letter-spacing: 0.08em; margin-right: 0.7rem; vertical-align: 0.15em; }
         @media (max-width: 768px) { .lista-estaduales ol { columns: 1; } }
     </style>
 </head>
 <body>
-    <main class="content">
+    <main class="content entrada">
         <a class="volver" href="../">← Fabián Belmar</a>
 
         <section class="ejercicio-intro">
@@ -80,7 +87,7 @@
                 <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar a modo oscuro">◐</button>
             </div>
             <p class="lede">Un ejercicio para organizar torneos regionales de fútbol en Chile, a la manera de los estaduales brasileños: nueve torneos, de Primera a la Tercera B, para que cada verano los clubes amateur y semiprofesionales se midan con los profesionales que tienen al lado.</p>
-            <p class="info">Ejercicio · diciembre de 2026 · Versión extendida del hilo publicado en X</p>
+            <p class="info">Por Fabián Belmar · 11 de diciembre de 2026 · Versión extendida de un <a href="https://x.com/fabianbelmar_">hilo en X</a></p>
         </section>
 
         <section class="bloque-ej ejercicio-texto">
@@ -91,7 +98,7 @@
         <figure class="lamina"><img src="img/00_portada.webp" alt="Mapa de Chile con los nueve estaduales y sus federaciones"><figcaption>Los nueve "estaduales", ordenados de norte a sur, con la federación regional que organizaría cada uno y las regiones que la componen.</figcaption></figure>
 
         <section class="bloque-ej">
-            <h2><span class="paso">01</span>El punto de partida</h2>
+            <h2>Cómo armé el ejercicio</h2>
             <div class="ejercicio-texto">
                 <p>El ejercicio parte con los 88 clubes que en 2026 juegan ligas nacionales, desde la Primera División hasta la Tercera B, que es la quinta y última división del fútbol chileno. Los primeros tres niveles dependen de la ANFP y los dos últimos de la ANFA, pero para efectos del ejercicio los traté como una sola pirámide. Bajo ellos hay <a href="https://www.diarioconstitucional.cl/2026/05/12/proyecto-de-ley-propone-reconocer-al-futbol-amateur-como-actividad-de-interes-publico-y-reforzar-normas-de-seguridad-y-transparencia/">3.716 clubes amateur repartidos en 328 asociaciones locales</a>, pues el fútbol amateur chileno es enorme. Sin embargo, esos clubes no tienen una tabla común que permita ordenarlos ni compararlos entre sí, por lo que el corte lo puse en la Tercera B. Los clubes amateur, como se verá más abajo, entran igual al ejercicio, aunque por otra vía: los cupos que quedan libres en cada torneo.</p>
             </div>
@@ -99,7 +106,7 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">02</span>Primer criterio: la región</h2>
+            
             <div class="ejercicio-texto">
                 <p>Para armar los grupos usé tres criterios. El primero es la región, pues en Brasil cada estadual corresponde a un estado y lo organiza su propia federación. Dentro de cada región, los clubes quedan ordenados según la tabla 2026, de modo que los de Primera encabezan y los de Tercera B cierran. El problema es que Chile no tiene la densidad de clubes de Brasil. Siete regiones tienen tres clubes o menos en ligas nacionales, lo que no alcanza para armar un torneo, mientras que Aysén y Magallanes no tienen ninguno, por lo que quedan fuera del ejercicio. En el otro extremo está la Metropolitana, que concentra 26 clubes, es decir, casi un tercio del total.</p>
             </div>
@@ -107,7 +114,7 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">03</span>Segundo criterio: las vecinas</h2>
+            
             <div class="ejercicio-texto">
                 <p>El segundo criterio resuelve el problema anterior. Las regiones con menos de cuatro clubes los reparten con sus vecinas, siempre que ninguno quede a más de 350 km del centro de su grupo, que es una distancia que un club chico puede recorrer en el día. Así se arma el Salitreirão, que junta a Arica y Parinacota, Tarapacá y Antofagasta bajo una Federación Nortina. Atacama, en cambio, tiene cinco clubes y alcanza para tener su propio Atacamão. El mismo criterio es el que más adelante junta a Ñuble, Biobío y Malleco en el Penquistão, y a Cautín, Los Ríos y Los Lagos en el Lluvieirão.</p>
             </div>
@@ -115,7 +122,7 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">04</span>Tercer criterio: el tamaño</h2>
+            
             <div class="ejercicio-texto">
                 <p>El tercer criterio, en tanto, es el tamaño. Cada "estadual" tiene 8, 12 o 16 equipos, pues son formatos que caben en las cerca de 11 fechas que la CBF les <a href="https://www.90min.com/pt-br/tudo-sobre-o-paulistao-2026-clubes-datas-formato-de-disputa-confrontos-e-mais">reservó a los estaduales en 2026</a>, entre el 11 de enero y el 8 de marzo. Si a una zona le faltan clubes para llegar a esos números, los cupos que sobran se completan con amateurs de la misma zona (los círculos verdes en las imágenes). El Porteirão, por ejemplo, tiene 10 clubes y suma dos amateurs para llegar a 12, mientras que el Papayeirão de Coquimbo tiene siete y suma uno para llegar a ocho. Si a una zona le sobran clubes, en cambio, los que no entran forman una serie B del mismo tamaño (y una C, si alcanzan), con ascensos y descensos entre ellas.</p>
             </div>
@@ -123,15 +130,15 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">05</span>El Capitalinão</h2>
+            <h2>Del centro al sur</h2>
             <div class="ejercicio-texto">
-                <p>La Metropolitana es el único caso en que sobran clubes. Con 26 equipos, arma el Capitalinão, cuyos 16 primeros jugarían la primera serie, con ocho partidos cada uno en una fase de liga, tal como el <a href="https://www.palmeiras.com.br/noticias/palmeiras-conhece-adversarios-do-paulistao-em-novo-formato/">Paulistão</a>. Los otros diez, todos de Tercera A y Tercera B, formarían una serie B junto a seis clubes amateur. En la imagen están los 16 de la primera serie, en la que conviven Colo-Colo, la U y la Católica con clubes como Lautaro de Buin o Rodelindo Román.</p>
+                <p>La Metropolitana es el caso en que más clubes sobran. Con 26 equipos, arma el Capitalinão, cuyos 16 primeros jugarían la primera serie, con ocho partidos cada uno en una fase de liga, tal como el <a href="https://www.palmeiras.com.br/noticias/palmeiras-conhece-adversarios-do-paulistao-em-novo-formato/">Paulistão</a>. Los otros diez, todos de Tercera A y Tercera B, formarían una serie B junto a seis clubes amateur. En la imagen están los 16 de la primera serie, en la que conviven Colo-Colo, la U y la Católica con clubes como Lautaro de Buin o Rodelindo Román.</p>
             </div>
             <figure class="lamina"><img src="img/06.webp" alt="Capitalinão" loading="lazy"><figcaption>Los 16 clubes de la primera serie del Capitalinão (Metropolitana).</figcaption></figure>
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">06</span>El centro sur</h2>
+            
             <div class="ejercicio-texto">
                 <p>En el centro sur están los "estaduales" donde los clubes amateur tendrían más espacio. El Huasileirão de O'Higgins suma cuatro cupos amateur y el Vendimeirão del Maule tres, pues ambas regiones tienen pocos clubes en ligas nacionales. En O'Higgins, de hecho, ahí cabrían clubes como el propio Cóndor de Pichidegua, que hoy solo puede jugar contra O'Higgins por invitación, como ocurrió en la copa de este año.</p>
             </div>
@@ -139,7 +146,7 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">07</span>El sur</h2>
+            
             <div class="ejercicio-texto">
                 <p>En el sur, el Penquistão junta a Ñuble, Biobío y Malleco, y llega a 15 clubes, pues el Biobío, con 13, es la segunda región con más equipos en ligas nacionales. El Lluvieirão, por su parte, junta a Cautín, Los Ríos y Los Lagos. Dejar a Temuco en el sur, y no con el Biobío, acorta los viajes, de modo que el más largo de Ñublense dentro de su "estadual" bajaría a unos 143 km.</p>
             </div>
@@ -147,7 +154,7 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">08</span>Cómo funcionaría una serie B</h2>
+            
             <div class="ejercicio-texto">
                 <p>Como el Penquistão tiene 15 clubes y su primera serie solo admite 12, los tres que quedan fuera (Nacimiento, Hualqui y Hualpén) forman el Penquistão B. Para completar esa serie usé tres invitados amateur con historia en la zona, uno de Chillán, uno de Concepción y otro de Quillón, y dejé seis cupos más para otros clubes amateur. Entre ambas series habría ascensos y descensos, de modo que un club amateur que haga una buena campaña en la serie B podría jugar al año siguiente contra Ñublense, Huachipato o la U. de Concepción.</p>
             </div>
@@ -155,35 +162,35 @@
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">09</span>Un premio: la Copa Chile</h2>
+            <h2>Qué se ganaría</h2>
             <div class="ejercicio-texto">
                 <p>Para que esto no sea un amistoso con otro nombre, los "estaduales" necesitan un premio, y la alternativa más directa es que sus mejores equipos clasifiquen a la Copa Chile. Es lo que ocurre en Brasil, donde la Copa do Brasil 2026 <a href="https://www.oliberal.com/esportes/cbf-revela-calendario-de-2026-com-brasileirao-em-janeiro-e-nova-copa-sul-sudeste-veja-detalhes-1.1028365">reservó 102 cupos para clubes que llegan desde los estaduales</a>. En Chile, de hecho, serviría como excusa para volver a la antigua Copa Chile, pues todavía en 2024 el torneo <a href="https://en.wikipedia.org/wiki/2024_Copa_Chile">reunió a 79 clubes</a>, incluidos equipos de Tercera A y de ligas amateur regionales (ese año, por ejemplo, <a href="https://www.emol.com/noticias/Deportes/2024/05/06/1129971/equiposamateur-copachile-rivales-colocolo-universidadechile.html">a Colo-Colo le tocó Deportes Quillón</a>), mientras que desde 2025 <a href="https://www.emol.com/noticias/Deportes/2026/01/29/1190000/copa-chile-formato-grupos.html">se juega solo con los 32 de Primera y Primera B</a>.</p>
             </div>
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">10</span>Una vitrina para los amateur</h2>
+            
             <div class="ejercicio-texto">
                 <p>Los cupos amateur, por su parte, servirían de vitrina. Actualmente un club que quiere jugar en el fútbol nacional debe postular a la Tercera B como cualquier otra institución, sin haber jugado antes un partido oficial contra un club profesional de su región. Un cupo en el "estadual", en cambio, le permitiría a un club de Pichidegua o de Quinta de Tilcoco medirse durante el verano con O'Higgins o Deportes Rengo y llegar a esa postulación con resultados en la mano.</p>
             </div>
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">11</span>¿Es viable un torneo chico?</h2>
+            
             <div class="ejercicio-texto">
                 <p>Si bien un "estadual" de ocho equipos puede parecer poco atractivo, en Brasil la viabilidad de estos torneos no depende de su tamaño. El de Pernambuco, con solo ocho clubes, <a href="https://www.diariodepernambuco.com.br/esportes-dp/nacional/2025/11/11701734-fpf-fixa-cotas-do-pernambucano-2026-em-rs-3-milhoes-confira-divisao.html">negoció 3 millones de reales en derechos de transmisión</a> para 2026. Además, buena parte de los estadios donde se jugarían ya son públicos, pues según el Consejo para la Transparencia, en 2023 <a href="https://www.consejotransparencia.cl/wp-content/uploads/fiscalizacion_dai/2025/04/Informe-FE-Estadios_v3_febrero2025.pdf">12 de los 16 clubes de Primera y 15 de los 16 de Primera B jugaron de local en recintos públicos</a>.</p>
             </div>
         </section>
 
         <section class="bloque-ej">
-            <h2><span class="paso">12</span>Quién lo organizaría</h2>
+            <h2>Quién lo organizaría</h2>
             <div class="ejercicio-texto">
                 <p>Cada "estadual" lo organizaría una federación regional, tal como en Brasil, lo que permitiría dar minutos a los juveniles de los grandes, público a los semiprofesionales, clásicos regionales y taquilla en pleno verano. Coordinar a esas federaciones, en tanto, debiera ser una de las tareas de la nueva Federación de Fútbol de Chile, como parte de la política deportiva nacional, pues tras la <a href="https://www.camara.cl/cms/a-ley-regulacion-de-sociedades-anonimas-deportivas-profesionales/">reforma a la ley de sociedades anónimas deportivas</a> será el único espacio donde conviven el fútbol profesional y el amateur. Si bien el ejercicio es discutible en sus límites (se puede mover un club de un grupo a otro, poner el corte en la Tercera A o agrandar el Penquistão a 16), lo importante no es el diseño de cada grupo, sino que los clubes de una misma zona tengan un torneo oficial donde enfrentarse.</p>
             </div>
         </section>
 
         <section class="bloque-ej">
-            <h2>Clubes por "estadual"</h2>
+            <h2>Anexo: clubes por "estadual"</h2>
             <p>La lista completa, en el orden de la tabla 2026. Los clubes en gris jugarían la serie B.</p>
             <div id="lista" class="lista-estaduales"></div>
             <a class="boton-datos" href="estaduales_clubes.csv" download><iconify-icon icon="mdi:download" width="16"></iconify-icon>Descargar los datos (CSV)</a>
