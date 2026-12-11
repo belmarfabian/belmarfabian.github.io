@@ -3,7 +3,7 @@
 /* 1. Banner de la portada: foto de la casa del CEP con un velo oscuro suave para leer el texto */
 @media (min-width: 1200px) {
   .homepage-image-behind-issue { height: var(--ep-hero); max-height: none; }
-  .homepage-image-behind-issue img { width: 100%; height: 100%; object-fit: cover; object-position: center 80%; }
+  .homepage-image-behind-issue img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
   .homepage-image-behind-issue:after { background: linear-gradient(90deg, rgba(15,15,15,.72) 0%, rgba(15,15,15,.35) 30%, rgba(15,15,15,.35) 70%, rgba(15,15,15,.72) 100%) !important; opacity: 1 !important; }
   .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current,
   .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier,
@@ -62,9 +62,9 @@
 
 /* 6. Banner alto: la casa completa con la fuente; el cuadro de la descripción parte bajo la foto */
 @media (min-width: 1200px) {
-  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current { margin-top: 14rem; }
-  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published { margin-bottom: 1.4rem; }
-  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { margin-bottom: calc(var(--ep-hero) - 516px); }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current { margin-top: 1.5rem; }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published { margin-top: .6rem !important; margin-bottom: 1.4rem; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { margin-bottom: calc(var(--ep-hero) - 260px); }
   .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones + .homepage-issue-header { margin-top: 0; }
 }
 
