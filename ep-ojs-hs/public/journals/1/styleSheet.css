@@ -1,0 +1,16 @@
+/* Estudios Públicos: banner de la portada sin velo gris, centrado y con texto oscuro */
+@media (min-width: 1200px) {
+  .homepage-image-behind-issue:after { display: none !important; }
+  .homepage-image-behind-issue { height: 500px; }
+  .homepage-image-behind-issue img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published {
+    color: #1B1C1E; text-shadow: none; background: #FFD200;
+    display: table; margin-left: auto; margin-right: auto; padding: 0 .5rem;
+  }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier { font-weight: 600; }
+}
+@media (max-width: 1199px) {
+  .homepage-image img { height: 220px; object-fit: cover; object-position: center; }
+}
