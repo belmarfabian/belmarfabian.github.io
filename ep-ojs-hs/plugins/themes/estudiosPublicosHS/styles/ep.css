@@ -106,3 +106,42 @@
 .ep-pie p { margin: 0 0 .4rem; }
 .ep-pie .ep-pie-titulo { color: #FFD200; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; margin-bottom: .6rem; }
 .ep-pie a { color: #fff !important; text-decoration: underline; }
+
+/* 11. Banner más liviano: sin buscador, PDF como enlace de texto bajo el botón */
+@media (min-width: 1400px) {
+  .ep-banner-buscar { display: none !important; }
+  .ep-banner-acciones { flex-direction: column; align-items: center; gap: .6rem; }
+  .ep-banner-boton-sec { box-shadow: none !important; padding: 0 !important; font-size: .85rem !important; text-decoration: underline !important; text-underline-offset: 3px; }
+}
+
+/* 12. Número actual con su tapa dentro del banner (pantallas anchas); abajo queda solo la descripción */
+.ep-banner-numero { display: none; }
+@media (min-width: 1400px) {
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published,
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { display: none !important; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero {
+    display: flex; justify-content: center; align-items: flex-end; gap: 1.6rem;
+    position: relative; z-index: 3; margin: 1.6rem auto calc(var(--ep-hero) - 390px); width: 520px;
+  }
+  .ep-banner-tapa { flex: 0 0 auto; }
+  .ep-banner-tapa img { display: block; height: 300px; width: auto; box-shadow: 0 10px 30px rgba(0,0,0,.55); transition: transform .2s; }
+  .ep-banner-tapa:hover img { transform: translateY(-3px); }
+  .ep-banner-numero-texto { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-align: left; }
+  .ep-banner-numero-texto .ep-banner-etiqueta { display: inline-block; }
+  .ep-banner-numero-serie { font-family: "PT Serif", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin: .2rem 0 .4rem; }
+  .ep-banner-numero-fecha { font-size: .9rem; margin-bottom: 1.1rem; opacity: .9; }
+  .ep-banner-numero-texto .ep-banner-enlace { display: block; }
+  /* abajo: sin la tapa repetida, la descripción ocupa el ancho */
+  .homepage-image-behind-issue ~ .container-homepage-issue .homepage-issue-header > .col-lg-3 { display: none; }
+  .homepage-image-behind-issue ~ .container-homepage-issue .homepage-issue-header > .col-lg-9 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* 13. Descripción de la revista a la derecha del banner; abajo ya no se repite */
+@media (min-width: 1400px) {
+  .ep-banner-desc { width: 300px !important; }
+  .ep-banner-desc p { font-size: .98rem; line-height: 1.55; margin: 0 0 .9rem; }
+  .ep-banner-desc .ep-banner-enlace { display: inline-block; margin-top: 0; }
+  .homepage-image-behind-issue ~ .container-homepage-issue.ep-con-desc .homepage-issue-header { display: none; }
+}
