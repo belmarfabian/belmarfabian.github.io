@@ -145,3 +145,23 @@
   .ep-banner-desc .ep-banner-enlace { display: inline-block; margin-top: 0; }
   .homepage-image-behind-issue ~ .container-homepage-issue.ep-con-desc .homepage-issue-header { display: none; }
 }
+
+/* 14. Índice del número como grilla de tarjetas a todo el ancho (portada y página del número) */
+@media (min-width: 992px) {
+  .container-homepage-issue .issue-wrapper { padding-top: 4rem; }
+  .issue-wrapper > [class*="col-lg-9"] { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+  .issue-toc-section { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.75rem; margin-bottom: 3.5rem; border-top: 0 !important; padding-top: 0 !important; }
+  .issue-toc-section > .issue-toc-section-title { grid-column: 1 / -1; margin: 0; padding-bottom: .5rem; border-bottom: 3px solid #FFD200;
+    font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; }
+  .issue-toc-section .article-summary, .issue-toc-section .article-summary.has-cover { display: flex; flex-direction: column; gap: .9rem; margin: 0; padding: 0; border: 0; }
+  .issue-toc-section .article-summary-cover { flex: none; width: 100%; }
+  .issue-toc-section .article-summary-cover img { aspect-ratio: 3 / 2; }
+  /* artículos sin imagen: un bloque con el sello «EP.» para que la grilla no quede coja */
+  .issue-toc-section .article-summary:not(.has-cover)::before { content: "EP."; display: flex; align-items: center; justify-content: center;
+    width: 100%; aspect-ratio: 3 / 2; background: #1B1C1E; color: #FFD200; font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 3.2rem; }
+  .issue-toc-section .article-summary-title a:hover, .issue-toc-section .article-summary-title a:focus { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .issue-toc-section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.issue-toc-section .article-summary-pages, .issue-toc-section .pages { white-space: nowrap; }
