@@ -165,3 +165,8 @@
   .issue-toc-section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .issue-toc-section .article-summary-pages, .issue-toc-section .pages { white-space: nowrap; }
+
+/* 15. Botones amarillos sin borde negro (PDF y demás botones primarios del tema) */
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.galley-link, .obj_galley_link { border-color: transparent !important; box-shadow: none !important; }
+.btn-primary:hover, .btn-primary:focus { background-color: #1B1C1E !important; color: #FFD200 !important; }
