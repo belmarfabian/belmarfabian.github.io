@@ -540,3 +540,9 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .page-article .article-details-main > .article-details-galleys { margin: 0 0 2.2rem !important; }
 .page-article .article-details-cover, .page-article .article-details-cover img { width: 100% !important; max-width: 100% !important; }
 .page-article .article-details-issue-identifier a { color: #555; }
+
+/* 29. Referencias al final del artículo: sangría francesa (APA), letra algo menor, separadas del resumen */
+.page-article .article-details-references { max-width: 50rem; margin-top: 2.8rem; padding-top: 2rem; border-top: 1px solid #e6e6e6; }
+.page-article .article-details-references-value { font-size: .92rem; line-height: 1.6; }
+.page-article .article-details-references-value p { padding-left: 2em; text-indent: -2em; margin: 0 0 .6rem; }
+.page-article .article-details-references-value a { word-break: break-all; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }

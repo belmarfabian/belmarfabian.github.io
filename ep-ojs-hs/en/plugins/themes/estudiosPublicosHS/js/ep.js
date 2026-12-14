@@ -70,3 +70,14 @@ document.addEventListener('click', function (ev) {
   var listo = function () { if (aviso) { aviso.textContent = b.dataset.ok; setTimeout(function () { aviso.textContent = ''; }, 2500); } };
   if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(listo, listo); else listo();
 });
+
+/* Referencias: si vienen como texto corrido con saltos de línea, cada una pasa a ser un párrafo y los DOI y direcciones quedan como enlaces */
+(function () {
+  document.querySelectorAll('.article-details-references-value').forEach(function (caja) {
+    if (caja.querySelector('p')) return;
+    var partes = caja.innerHTML.split(/<br\s*\/?>/i).map(function (t) { return t.trim(); }).filter(Boolean);
+    caja.innerHTML = partes.map(function (t) {
+      return '<p>' + t.replace(/(https?:\/\/[^\s<]+[^\s<.,;)])/g, '<a href="$1">$1</a>') + '</p>';
+    }).join('');
+  });
+})();
