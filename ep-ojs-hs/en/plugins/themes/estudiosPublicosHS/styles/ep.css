@@ -513,3 +513,30 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .article-summary-authors { color: #555; font-size: .95rem; margin: 0 0 .9rem; }
 .article-summary-galleys { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
 .article-summary-galleys .article-summary-pages { font-size: .82rem; color: #555; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 28. Página del artículo: sin la caja gris angosta, resumen a ancho de lectura, PDF arriba, datos en una línea */
+@media (min-width: 992px) {
+  .page-article .article-meta-mobile { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; }
+  .page-article .article-details-issue-identifier { order: 1; width: auto; }
+  .page-article .article-details-issue-section { order: 2; width: auto; }
+  .page-article .article-details-published { order: 3; width: auto; }
+  .page-article .article-details-fulltitle { order: 4; flex: 0 0 100%; max-width: 60rem; font-size: 2.4rem; line-height: 1.22; margin: 1rem 0 1.2rem; }
+  .page-article .authors-string { order: 5; flex: 0 0 100%; }
+  .page-article .article-details-issue-identifier, .page-article .article-details-issue-section, .page-article .article-details-published { font-size: .85rem; margin: 0; }
+  .page-article .article-details-issue-section::before, .page-article .article-details-published::before { content: "·"; margin-right: 1rem; color: #999; }
+  .page-article .article-details-issue-section { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #1B1C1E; }
+}
+.page-article .page-header { margin-bottom: 1.5rem; border-bottom: 1px solid #e6e6e6; padding-bottom: 1.5rem; }
+.page-article .authors-string { font-size: 1.05rem; }
+.page-article .article-details-main { background: transparent; padding: 0; display: flex; flex-direction: column; }
+.page-article .article-details-galleys { order: -1; margin: 0 0 1.8rem; padding: 0; }
+.page-article .article-details-galleys .btn, .page-article .article-details-galleys a { font-size: 1rem; padding: .7rem 1.6rem; }
+.page-article .article-details-abstract { padding: 0; margin: 0; max-width: 50rem; }
+.page-article .article-details-abstract p { font-size: 1.06rem; line-height: 1.75; }
+.page-article .article-details-heading { font-family: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; padding-bottom: .5rem; border-bottom: 3px solid #FFD200; margin-bottom: .9rem; }
+.page-article .article-details-sidebar .article-details-block, .page-article .article-details-sidebar .item { margin-bottom: 2rem; }
+.page-article .article-details-cover img { width: 100%; height: auto; }
+.page-article .article-details-keywords-value { line-height: 1.7; }
+.page-article .article-details-main > .article-details-galleys { margin: 0 0 2.2rem !important; }
+.page-article .article-details-cover, .page-article .article-details-cover img { width: 100% !important; max-width: 100% !important; }
+.page-article .article-details-issue-identifier a { color: #555; }
