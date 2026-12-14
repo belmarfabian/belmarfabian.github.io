@@ -373,3 +373,29 @@
   background-repeat: no-repeat !important; background-position: center !important; background-size: 1.15rem !important; }
 .page-issue .issue-wrapper { margin-top: 2.5rem !important; }
 .ep-buscar-panel input::placeholder { color: #888; opacity: 1; }
+
+/* 20. Columna lateral: indexaciones, métricas y suscripción */
+.ep-lateral-indices { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.ep-lateral-indices li { border: 1px solid #1B1C1E; font-size: .78rem; font-weight: 700; padding: .25rem .55rem; }
+.ep-lateral-indices li.ep-principal { background: #1B1C1E; color: #FFD200; flex-basis: 100%; text-align: center; padding: .55rem; font-size: .9rem; letter-spacing: .04em; }
+.ep-lateral-metricas { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #1B1C1E; border: 1px solid #1B1C1E; margin: 0 0 .8rem; }
+.ep-lateral-metricas > div { background: #FFD200; padding: .6rem .7rem; }
+.ep-lateral-metricas dd { margin: 0; font-family: "PT Serif", Georgia, serif; font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+.ep-lateral-metricas dt { font-size: .7rem; font-weight: 600; }
+.ep-lateral-precios { margin: 0 0 1rem; }
+.ep-lateral-precios > div { display: flex; justify-content: space-between; border-bottom: 1px dashed #ccc; padding: .3rem 0; font-size: .88rem; }
+.ep-lateral-precios dt { font-weight: 400; } .ep-lateral-precios dd { margin: 0; font-weight: 700; }
+/* página de suscripción */
+.ep-planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.ep-plan { border: 1px solid #1B1C1E; padding: 1.4rem 1.2rem; text-align: center; }
+.ep-plan-destacado { background: #FFD200; }
+.ep-plan h3 { font-size: 1.2rem; margin: .2rem 0 .6rem; }
+.ep-plan p { margin: 0; }
+.ep-plan-dur { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ep-plan-precio { font-family: "PT Serif", Georgia, serif; font-size: 1.8rem; font-weight: 700; }
+.ep-plan-usd { font-size: .85rem; color: #555; min-height: 1.3em; }
+.ep-plan-num { font-size: .85rem; margin-top: .5rem !important; }
+.ep-cuenta { margin-top: 1.5rem; }
+@media (max-width: 640px) { .ep-planes { grid-template-columns: 1fr; } }
+.page-content .ep-plan .ep-plan-precio { font-family: "PT Serif", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.page-content .ep-plan .ep-plan-dur { font-size: .72rem; }
