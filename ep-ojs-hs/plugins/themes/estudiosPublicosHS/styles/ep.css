@@ -295,3 +295,5 @@
 .page-content .ep-pag-lead { font-family: "PT Serif", Georgia, serif; font-size: 1.3rem; line-height: 1.55; }
 .ep-aviso a { color: #FFD200; }
 .page-custom:has(.ep-pag) .page-header { padding-bottom: 0; margin-bottom: 0; }
+.ep-pag-indice a.activo { border-left-color: #1B1C1E; background: #FFD200; }
+.ep-pag-indice a.activo span { color: #1B1C1E; }
