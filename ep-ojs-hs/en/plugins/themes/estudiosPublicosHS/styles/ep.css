@@ -197,7 +197,7 @@
 .ep-lateral-secciones li { display: flex; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid #eee; font-size: .95rem; }
 .ep-lateral-secciones a { color: #1B1C1E; }
 .ep-lateral-secciones a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; }
-.ep-lateral-secciones span { color: #888; font-size: .85rem; }
+.ep-lateral-secciones span { color: #666; font-size: .85rem; }
 .ep-lateral-pdf, .ep-lateral-enlace { font-size: .88rem; font-weight: 600; color: #1B1C1E !important; text-decoration: underline; text-underline-offset: 3px; }
 .ep-lateral-tapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: .8rem; }
 .ep-lateral-tapas a { display: block; color: #1B1C1E; text-decoration: none; }
@@ -222,10 +222,10 @@
 .ep-pag-bajada { font-size: 1.15rem; color: #555; margin: .2rem 0 2.5rem; max-width: 46rem; }
 .ep-pag-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3.5rem; align-items: start; }
 .ep-pag-indice { position: sticky; top: 1.5rem; }
-.ep-pag-indice > p { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #777; margin: 0 0 .8rem; }
+.ep-pag-indice > p { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #666; margin: 0 0 .8rem; }
 .ep-pag-indice ol { list-style: none; padding: 0; margin: 0; border-left: 2px solid #eee; }
 .ep-pag-indice a { display: flex; gap: .7rem; padding: .45rem 0 .45rem 1rem; margin-left: -2px; border-left: 2px solid transparent; color: #1B1C1E; text-decoration: none; font-weight: 600; font-size: .95rem; }
-.ep-pag-indice a span { color: #b59500; font-variant-numeric: tabular-nums; font-size: .8rem; padding-top: .12rem; }
+.ep-pag-indice a span { color: #6b5a00; font-variant-numeric: tabular-nums; font-size: .8rem; padding-top: .12rem; }
 .ep-pag-indice a:hover, .ep-pag-indice a:focus { border-left-color: #FFD200; background: #fffbe6; }
 .ep-pag-sec { scroll-margin-top: 1.5rem; padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid #e6e6e6; }
 .ep-pag-sec:last-child { border-bottom: 0; }
@@ -262,7 +262,7 @@
 .ep-persona-ini { display: flex; align-items: center; justify-content: center; background: #FFD200; font-weight: 700; }
 .ep-persona-nombre { font-weight: 700; font-size: 1.02rem; margin: .3rem 0 .15rem; }
 .ep-persona-cargo { font-size: .86rem; color: #555; margin: 0 0 .45rem; line-height: 1.35; }
-.ep-orcid { display: inline-block; font-size: .62rem; font-weight: 700; color: #fff !important; background: #A6CE39; border-radius: 50%; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; text-align: center; text-decoration: none !important; vertical-align: middle; margin-left: .25rem; }
+.ep-orcid { display: inline-block; font-size: .62rem; font-weight: 700; color: #1B1C1E !important; background: #A6CE39; border-radius: 50%; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; text-align: center; text-decoration: none !important; vertical-align: middle; margin-left: .25rem; }
 .ep-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
 .ep-chips li { font-size: .72rem; background: #f3f3f3; padding: .12rem .5rem; border-radius: 2px; }
 /* llamado, documentos, lista de chequeo y botones */
@@ -293,7 +293,7 @@
 .ep-anio > summary::-webkit-details-marker { display: none; }
 .ep-anio > summary::after { content: "+"; font-family: sans-serif; font-weight: 700; margin-left: 1rem; }
 .ep-anio[open] > summary::after { content: "–"; }
-.ep-anio-n { margin-left: auto; font-family: sans-serif; font-size: .8rem; color: #777; align-self: center; }
+.ep-anio-n { margin-left: auto; font-family: sans-serif; font-size: .8rem; color: #666; align-self: center; }
 .ep-lista-col { columns: 2; column-gap: 2.5rem; font-size: .88rem; padding-left: 1.1rem; margin-bottom: 1.2rem; }
 .ep-lista-col li { break-inside: avoid; margin-bottom: .3rem; }
 @media (max-width: 991px) {
@@ -352,7 +352,7 @@
 .page-custom:has(.ep-pag-simple) > .row > [class*="col-md-8"] { max-width: 920px; }
 .ep-of { list-style: none; padding: 0; margin: 0; }
 .ep-of li { padding: 1.4rem 0; border-bottom: 1px solid #e6e6e6; }
-.ep-of-sec { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #777; }
+.ep-of-sec { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #666; }
 .ep-of h3 { font-size: 1.3rem; line-height: 1.35; margin: .3rem 0 .35rem; }
 .ep-of h3 a { color: #1B1C1E; text-decoration: none; }
 .ep-of h3 a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
@@ -364,7 +364,7 @@
 .ep-esp-tapa span { color: #FFD200; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
 .ep-esp-tapa strong { font-size: 2rem; line-height: 1.1; margin: .6rem 0; background: #FFD200; color: #1B1C1E; padding: .2rem .5rem; align-self: flex-start; }
 .ep-esp-tapa em { font-style: normal; font-size: .8rem; opacity: .8; }
-.ep-esp-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #777; margin: 0; }
+.ep-esp-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #666; margin: 0; }
 .ep-esp h2 { font-size: 1.6rem; margin: .3rem 0 .7rem; }
 .ep-av { list-style: none; padding: 0; margin: 0; }
 .ep-av a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e6e6e6; color: #1B1C1E !important; text-decoration: none !important; }
@@ -372,7 +372,7 @@
 .ep-av-play { width: 3rem; height: 3rem; border-radius: 50%; background: #1B1C1E; position: relative; }
 .ep-av-play::after { content: ""; position: absolute; left: 1.2rem; top: .95rem; border-style: solid; border-width: .55rem 0 .55rem .9rem; border-color: transparent transparent transparent #FFD200; }
 .ep-av-tit { font-weight: 600; font-size: 1.05rem; }
-.ep-av-dur { font-size: .85rem; color: #777; font-variant-numeric: tabular-nums; }
+.ep-av-dur { font-size: .85rem; color: #666; font-variant-numeric: tabular-nums; }
 .page-issue-details { margin-bottom: 2.5rem; }
 @media (max-width: 640px) { .ep-esp { grid-template-columns: 1fr; } }
 .ep-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -380,7 +380,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important; background-position: center !important; background-size: 1.15rem !important; }
 .page-issue .issue-wrapper { margin-top: 2.5rem !important; }
-.ep-buscar-panel input::placeholder { color: #888; opacity: 1; }
+.ep-buscar-panel input::placeholder { color: #666; opacity: 1; }
 
 /* 20. Columna lateral: indexaciones, métricas y suscripción */
 .ep-lateral-indices { list-style: none; padding: 0; margin: 0 0 .8rem; display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -409,7 +409,7 @@
 .page-content .ep-plan .ep-plan-dur { font-size: .72rem; }
 .ep-lateral-scimago { display: block; margin: 0 0 1rem; border: 1px solid #e3e3e3; }
 .ep-lateral-scimago img { display: block; width: 100%; height: auto; }
-.ep-lateral-sub { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #777; margin: .4rem 0 .5rem; }
+.ep-lateral-sub { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #666; margin: .4rem 0 .5rem; }
 
 /* 21. Banner: los tres bloques (llamado, número y descripción) centrados en altura
        en el espacio entre el menú y la franja inferior, sea cual sea el alto de la pantalla */
@@ -438,3 +438,18 @@
 .ep-av-mini img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .ep-av-mini .ep-av-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
 @media (max-width: 640px) { .ep-av a:has(.ep-av-mini) { grid-template-columns: 120px 1fr; } .ep-av a:has(.ep-av-mini) .ep-av-dur { grid-column: 2; } }
+
+/* 23. Accesibilidad: enlaces del contenido en negro con subrayado amarillo (el dorado sobre blanco no tenía contraste) */
+a { color: #1B1C1E; }
+:is(p, li, dd, small, td) > a:not([class]) { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:is(p, li, dd, small, td) > a:not([class]):hover, :is(p, li, dd, small, td) > a:not([class]):focus { color: #000; text-decoration-color: #1B1C1E; }
+.ep-docs a, .ep-av a, .ep-lateral a, .ep-pag-indice a, .ep-pie a, .ep-lateral-tapas a { text-decoration: none !important; }
+.ep-pie a:hover { text-decoration: underline !important; }
+.ep-aviso a:not([class]) { color: #FFD200; text-decoration-color: #FFD200; }
+.ep-aviso a:not([class]):hover { color: #fff; }
+.search-filters label, .page-search label { color: #555; }
+.issue-toc-section > :is(h2, h3) { color: #1B1C1E; }
+.csl-entry a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 991px) {
+  #primaryNav .nmi_type_search > a, #primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus { background-image: none !important; font-size: inherit; width: auto; height: auto; justify-content: flex-start; border-radius: 0; padding: 7px !important; font-size: 14px !important; }
+}

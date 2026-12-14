@@ -50,3 +50,14 @@
   document.addEventListener('click', function (ev) { if (!li.contains(ev.target)) abrir(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') abrir(false); });
 })();
+
+/* Accesibilidad: los selectores de fecha de la búsqueda no traen etiqueta */
+(function () {
+  var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var nombres = en ? { Year: 'year', Month: 'month', Day: 'day', dateFrom: 'From', dateTo: 'To' } : { Year: 'año', Month: 'mes', Day: 'día', dateFrom: 'Desde', dateTo: 'Hasta' };
+  document.querySelectorAll('select[name^="dateFrom"], select[name^="dateTo"]').forEach(function (s) {
+    if (s.getAttribute('aria-label')) return;
+    var m = s.name.match(/^(dateFrom|dateTo)(Year|Month|Day)$/);
+    if (m) s.setAttribute('aria-label', nombres[m[1]] + ' (' + nombres[m[2]] + ')');
+  });
+})();
