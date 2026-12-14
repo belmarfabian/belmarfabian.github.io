@@ -470,3 +470,34 @@ a { color: #1B1C1E; }
 .ep-compartir a:hover, .ep-compartir button:hover, .ep-compartir a:focus-visible, .ep-compartir button:focus-visible { background: #FFD200; }
 .ep-compartir a:hover svg, .ep-compartir button:hover svg, .ep-compartir a:focus-visible svg, .ep-compartir button:focus-visible svg { fill: #1B1C1E; }
 .ep-compartir-aviso { font-size: .8rem; min-height: 1.2em; margin: .4rem 0 0; }
+
+/* 26. Cuarta revisión visual */
+/* Títulos de las páginas de OJS (archivo, contacto, entrar, registrarse, envíos, búsqueda) con el mismo estilo que las páginas propias */
+.page-header { text-align: left; }
+.row.page-header { justify-content: flex-start !important; }
+.page-header > [class*="col"] { flex: 0 0 100%; max-width: 1180px; }
+.page-header h1 { font-size: 2.3rem; display: inline-block; padding-bottom: .4rem; border-bottom: 4px solid #FFD200; text-align: left; }
+.page-issue .page-header, .page-issue .row.page-header { justify-content: center !important; text-align: center; }
+.page-issue .page-header h1 { border-bottom: 0; padding-bottom: 0; font-size: 2rem; }
+.page-header h1 { margin-bottom: .6rem; }
+/* avisos amarillos de OJS: enlaces legibles */
+.alert a, .alert-primary a, .alert-warning a, .cmp_notification a { color: #1B1C1E !important; text-decoration: underline !important; font-weight: 700; }
+/* botón "Ver todos los números" de la portada con el estilo de la revista */
+.homepage-issue-archive-link, .container-homepage-issue .btn-secondary, a.btn.btn-secondary { background: #fff; color: #1B1C1E !important; border: 2px solid #1B1C1E; border-radius: 0; font-weight: 700; padding: .55rem 1.2rem; }
+.homepage-issue-archive-link:hover, .container-homepage-issue .btn-secondary:hover, a.btn.btn-secondary:hover { background: #FFD200; border-color: #FFD200; }
+/* celular y tablet: menos aire entre la foto y el número, botones del número visibles, descripción breve */
+@media (max-width: 1199px) {
+  .homepage-image-behind-issue + .container-homepage-issue { margin-top: 0; }
+  .homepage-issue-current { margin-top: 1.2rem !important; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { display: flex !important; justify-content: center; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 1.4rem; }
+  .ep-banner-acciones .ep-banner-boton { display: inline-block; background: #FFD200; color: #1B1C1E !important; font-weight: 700; padding: .6rem 1.1rem; text-decoration: none !important; }
+  .ep-banner-acciones .ep-banner-boton-sec { background: #fff; border: 2px solid #1B1C1E; padding: calc(.6rem - 2px) 1.1rem; }
+  .homepage-journal-description p:nth-of-type(n+2) { display: none; }
+}
+/* archivo en el celular: dos tapas por fila */
+@media (max-width: 575px) {
+  .page-archives .row.justify-content-around > [class*="col"] { flex: 0 0 50%; max-width: 50%; }
+}
+.page-header + .row .page-content, .page-header ~ .row > [class*="col"] > .page-content { border-top: 0; }
+label a:not([class]), .form-check a:not([class]) { font-weight: 700; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a.login, .form-group-login a, .form-group-register a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
