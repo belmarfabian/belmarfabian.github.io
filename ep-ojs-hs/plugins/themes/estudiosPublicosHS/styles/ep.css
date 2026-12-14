@@ -399,3 +399,6 @@
 @media (max-width: 640px) { .ep-planes { grid-template-columns: 1fr; } }
 .page-content .ep-plan .ep-plan-precio { font-family: "PT Serif", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
 .page-content .ep-plan .ep-plan-dur { font-size: .72rem; }
+.ep-lateral-scimago { display: block; margin: 0 0 1rem; border: 1px solid #e3e3e3; }
+.ep-lateral-scimago img { display: block; width: 100%; height: auto; }
+.ep-lateral-sub { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #777; margin: .4rem 0 .5rem; }
