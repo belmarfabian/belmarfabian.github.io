@@ -61,3 +61,12 @@
     if (m) s.setAttribute('aria-label', nombres[m[1]] + ' (' + nombres[m[2]] + ')');
   });
 })();
+
+/* Compartir: copiar el enlace del artículo */
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('.ep-copiar');
+  if (!b) return;
+  var aviso = b.closest('.ep-compartir').querySelector('.ep-compartir-aviso');
+  var listo = function () { if (aviso) { aviso.textContent = b.dataset.ok; setTimeout(function () { aviso.textContent = ''; }, 2500); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(listo, listo); else listo();
+});

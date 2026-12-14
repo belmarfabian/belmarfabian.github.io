@@ -462,3 +462,11 @@ a { color: #1B1C1E; }
 /* 24. Foco visible al navegar con el teclado */
 :focus-visible { outline: 3px solid #1B1C1E !important; outline-offset: 2px; box-shadow: 0 0 0 6px #FFD200 !important; }
 .ep-pie :focus-visible, .ep-aviso :focus-visible, .ep-banner-lados :focus-visible, .ep-banner-numero :focus-visible { outline-color: #FFD200 !important; box-shadow: none !important; }
+
+/* 25. Compartir el artículo */
+.ep-compartir ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.ep-compartir a, .ep-compartir button { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #1B1C1E; border: 0; padding: 0; cursor: pointer; text-decoration: none !important; }
+.ep-compartir svg { width: 1.1rem; height: 1.1rem; fill: #fff; }
+.ep-compartir a:hover, .ep-compartir button:hover, .ep-compartir a:focus-visible, .ep-compartir button:focus-visible { background: #FFD200; }
+.ep-compartir a:hover svg, .ep-compartir button:hover svg, .ep-compartir a:focus-visible svg, .ep-compartir button:focus-visible svg { fill: #1B1C1E; }
+.ep-compartir-aviso { font-size: .8rem; min-height: 1.2em; margin: .4rem 0 0; }
