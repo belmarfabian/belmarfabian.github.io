@@ -210,8 +210,8 @@
 .ep-pag-indice a:hover, .ep-pag-indice a:focus { border-left-color: #FFD200; background: #fffbe6; }
 .ep-pag-sec { scroll-margin-top: 1.5rem; padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid #e6e6e6; }
 .ep-pag-sec:last-child { border-bottom: 0; }
-.ep-pag-sec > header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; }
-.ep-pag-num { font-family: "PT Serif", Georgia, serif; font-size: 2.4rem; font-weight: 700; color: #FFD200; line-height: 1; -webkit-text-stroke: 1px #1B1C1E; }
+.ep-pag-sec > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+.ep-pag-num { font-size: 1rem; font-weight: 400; color: #1B1C1E; line-height: 1; letter-spacing: .08em; padding-bottom: .35rem; border-bottom: 3px solid #FFD200; font-variant-numeric: tabular-nums; }
 .ep-pag-sec > header h2 { font-size: 1.75rem; margin: 0; }
 .ep-pag-lead { font-family: "PT Serif", Georgia, serif; font-size: 1.3rem; line-height: 1.55; }
 .ep-sub { font-size: 1.15rem; margin: 2rem 0 1rem; }
