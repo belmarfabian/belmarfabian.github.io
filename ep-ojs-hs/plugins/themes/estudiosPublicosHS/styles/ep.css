@@ -101,11 +101,22 @@
 .ep-seccion-pagina { scroll-margin-top: 1.5rem; margin-bottom: 3rem; }
 .ep-seccion-pagina > h2 { font-size: 1.6rem; margin-bottom: 1.2rem; padding-top: .5rem; }
 
-/* 10. Pie de página con los datos de la revista */
-.ep-pie { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem 3rem; color: #d9d9d9; font-size: .9rem; line-height: 1.6; text-align: left; }
-.ep-pie p { margin: 0 0 .4rem; }
-.ep-pie .ep-pie-titulo { color: #FFD200; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; margin-bottom: .6rem; }
-.ep-pie a { color: #fff !important; text-decoration: underline; }
+/* 10. Pie de página: marca, mapa del sitio y datos del CEP */
+.ep-pie { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem 3rem; color: #cfcfcf; font-size: .88rem; line-height: 1.6; text-align: left; padding: 1rem 0 .5rem; }
+.ep-pie p { margin: 0 0 .6rem; }
+.ep-pie-marca img { display: block; width: 190px; height: auto; margin-bottom: 1rem; }
+.ep-pie .ep-pie-titulo { color: #FFD200; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .74rem; margin-bottom: .8rem; }
+.ep-pie ul { list-style: none; padding: 0; margin: 0; }
+.ep-pie li { margin-bottom: .35rem; }
+.ep-pie a { color: #fff !important; text-decoration: none; }
+.ep-pie a:hover, .ep-pie a:focus { text-decoration: underline; text-underline-offset: 3px; color: #FFD200 !important; }
+.ep-pie-base { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; border-top: 1px solid #555; padding-top: 1.5rem; margin-top: .5rem; font-size: .8rem; }
+.ep-pie-base p { margin: 0; }
+.ep-pie-base p:last-child { text-align: right; }
+.ep-pie-cep img { display: block; width: 170px; height: auto; }
+.site-footer .footer-brand-image { max-width: 90px; opacity: .7; }
+@media (max-width: 991px) { .ep-pie { grid-template-columns: 1fr 1fr; } .ep-pie-marca { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .ep-pie-base { grid-template-columns: 1fr; } .ep-pie-base p:last-child { text-align: left; } }
 
 /* 11. Banner más liviano: sin buscador, PDF como enlace de texto bajo el botón */
 @media (min-width: 1400px) {
@@ -317,3 +328,48 @@
 #primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus { background-color: #FFD200; }
 @media (max-width: 991px) { #primaryNav .nmi_type_search > a { font-size: inherit; width: auto; height: auto; background: none; border-radius: 0; } }
 @media (min-width: 992px) { #primaryNav { align-items: center; } #primaryNav .nmi_type_search > a { margin-top: -2px; } }
+
+/* 18. Buscador desplegable en el menú */
+#primaryNav .ep-buscar { position: relative; }
+.ep-buscar-panel { display: none; position: absolute; right: 0; top: calc(100% + .6rem); z-index: 50; width: 380px; background: #fff; border-top: 4px solid #FFD200; box-shadow: 0 12px 30px rgba(0,0,0,.18); padding: 1rem; text-align: left; }
+.ep-buscar.abierto .ep-buscar-panel { display: block; }
+.ep-buscar.abierto > a { background-color: #FFD200 !important; }
+.ep-buscar-panel form { display: flex; gap: .4rem; }
+.ep-buscar-panel input { flex: 1; border: 1px solid #1B1C1E; padding: .55rem .7rem; font-size: .95rem; min-width: 0; }
+.ep-buscar-panel input:focus { outline: 2px solid #FFD200; outline-offset: 0; }
+.ep-buscar-panel button { border: 0; background: #1B1C1E; color: #FFD200; font-weight: 700; padding: 0 1rem; }
+.ep-buscar-avanzada { display: inline-block; margin-top: .7rem; font-size: .82rem; color: #1B1C1E !important; text-decoration: underline !important; text-underline-offset: 3px; text-transform: none; }
+
+/* 19. Páginas simples (Online First, Números especiales, Audiovisual) y número */
+.page-custom:has(.ep-pag-simple) > .row > [class*="col-md-8"] { max-width: 920px; }
+.ep-of { list-style: none; padding: 0; margin: 0; }
+.ep-of li { padding: 1.4rem 0; border-bottom: 1px solid #e6e6e6; }
+.ep-of-sec { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #777; }
+.ep-of h3 { font-size: 1.3rem; line-height: 1.35; margin: .3rem 0 .35rem; }
+.ep-of h3 a { color: #1B1C1E; text-decoration: none; }
+.ep-of h3 a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
+.ep-of-aut { color: #555; font-size: .92rem; margin: 0 0 .4rem; }
+.ep-of-mas { font-size: .85rem; font-weight: 600; color: #1B1C1E !important; }
+.ep-esp { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e6e6e6; }
+.ep-esp-img img { width: 100%; height: auto; display: block; }
+.ep-esp-tapa { aspect-ratio: 5 / 4; background: #3a3a3c; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem 2rem; font-family: "PT Serif", Georgia, serif; }
+.ep-esp-tapa span { color: #FFD200; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+.ep-esp-tapa strong { font-size: 2rem; line-height: 1.1; margin: .6rem 0; background: #FFD200; color: #1B1C1E; padding: .2rem .5rem; align-self: flex-start; }
+.ep-esp-tapa em { font-style: normal; font-size: .8rem; opacity: .8; }
+.ep-esp-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #777; margin: 0; }
+.ep-esp h2 { font-size: 1.6rem; margin: .3rem 0 .7rem; }
+.ep-av { list-style: none; padding: 0; margin: 0; }
+.ep-av a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e6e6e6; color: #1B1C1E !important; text-decoration: none !important; }
+.ep-av a:hover { background: #fffbe6; }
+.ep-av-play { width: 3rem; height: 3rem; border-radius: 50%; background: #1B1C1E; position: relative; }
+.ep-av-play::after { content: ""; position: absolute; left: 1.2rem; top: .95rem; border-style: solid; border-width: .55rem 0 .55rem .9rem; border-color: transparent transparent transparent #FFD200; }
+.ep-av-tit { font-weight: 600; font-size: 1.05rem; }
+.ep-av-dur { font-size: .85rem; color: #777; font-variant-numeric: tabular-nums; }
+.page-issue-details { margin-bottom: 2.5rem; }
+@media (max-width: 640px) { .ep-esp { grid-template-columns: 1fr; } }
+.ep-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#primaryNav .nmi_type_search > a, #primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus, .ep-buscar.abierto > a {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: center !important; background-size: 1.15rem !important; }
+.page-issue .issue-wrapper { margin-top: 2.5rem !important; }
+.ep-buscar-panel input::placeholder { color: #888; opacity: 1; }

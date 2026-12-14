@@ -15,3 +15,35 @@
   }, { rootMargin: '-15% 0px -60% 0px' });
   document.querySelectorAll('.ep-pag-sec').forEach(function (s) { obs.observe(s); });
 })();
+
+/* Lupa del menú: abre un buscador desplegable; el enlace lleva a la búsqueda avanzada. */
+(function () {
+  var li = document.querySelector('#primaryNav .nmi_type_search');
+  if (!li) return;
+  var enlace = li.querySelector('a');
+  var destino = enlace.getAttribute('href');
+  li.classList.add('ep-buscar');
+  var panel = document.createElement('div');
+  panel.className = 'ep-buscar-panel';
+  panel.setAttribute('role', 'search');
+  panel.innerHTML =
+    '<form action="' + destino + '" method="get">' +
+    '<label class="ep-oculto" for="ep-buscar-q">Buscar en la revista</label>' +
+    '<input id="ep-buscar-q" name="query" type="search" placeholder="Buscar artículos, autores, temas…" autocomplete="off">' +
+    '<button type="submit">Buscar</button></form>' +
+    '<a class="ep-buscar-avanzada" href="' + destino + '">Búsqueda avanzada →</a>';
+  li.appendChild(panel);
+  enlace.setAttribute('aria-expanded', 'false');
+  function abrir(si) {
+    li.classList.toggle('abierto', si);
+    enlace.setAttribute('aria-expanded', si ? 'true' : 'false');
+    if (si) setTimeout(function () { panel.querySelector('input').focus(); }, 30);
+  }
+  enlace.addEventListener('click', function (ev) {
+    if (window.innerWidth < 992) return; // en el celular va directo a la página de búsqueda
+    ev.preventDefault();
+    abrir(!li.classList.contains('abierto'));
+  });
+  document.addEventListener('click', function (ev) { if (!li.contains(ev.target)) abrir(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') abrir(false); });
+})();
