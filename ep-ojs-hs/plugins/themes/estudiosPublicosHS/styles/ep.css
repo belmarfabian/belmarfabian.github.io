@@ -458,3 +458,7 @@ a { color: #1B1C1E; }
   .ep-lateral-indexaciones { display: none; }
   .ep-lateral-sin-metricas { display: none; }
 }
+
+/* 24. Foco visible al navegar con el teclado */
+:focus-visible { outline: 3px solid #1B1C1E !important; outline-offset: 2px; box-shadow: 0 0 0 6px #FFD200 !important; }
+.ep-pie :focus-visible, .ep-aviso :focus-visible, .ep-banner-lados :focus-visible, .ep-banner-numero :focus-visible { outline-color: #FFD200 !important; box-shadow: none !important; }
