@@ -402,3 +402,16 @@
 .ep-lateral-scimago { display: block; margin: 0 0 1rem; border: 1px solid #e3e3e3; }
 .ep-lateral-scimago img { display: block; width: 100%; height: auto; }
 .ep-lateral-sub { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #777; margin: .4rem 0 .5rem; }
+
+/* 21. Banner: los tres bloques (llamado, número y descripción) centrados en altura
+       en el espacio entre el menú y la franja inferior, sea cual sea el alto de la pantalla */
+:root { --ep-hero: max(520px, calc(100vh - 237px)); --ep-banda: calc(var(--ep-hero) - 120px); }
+@media (min-width: 1400px) {
+  .ep-banner-lados { top: calc(var(--ep-banda) / 2 - 16px); }
+  .ep-banner-llamado, .ep-banner-index { transform: translateY(-50%); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero {
+    align-items: center;
+    margin-top: calc(var(--ep-banda) / 2 - 64px - 150px);
+    margin-bottom: calc(var(--ep-hero) - var(--ep-banda) / 2 - 118px);
+  }
+}
