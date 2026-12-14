@@ -311,3 +311,9 @@
   #primaryNav { justify-content: center !important; gap: 4rem; }
   #primaryNav > .nav-item { flex: 0 0 auto !important; }
 }
+/* lupa de búsqueda en el menú */
+#primaryNav .nmi_type_search > a { font-size: 0; width: 2.4rem; height: 2.4rem; padding: 0 !important; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: no-repeat center / 1.15rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E"); }
+#primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus { background-color: #FFD200; }
+@media (max-width: 991px) { #primaryNav .nmi_type_search > a { font-size: inherit; width: auto; height: auto; background: none; border-radius: 0; } }
+@media (min-width: 992px) { #primaryNav { align-items: center; } #primaryNav .nmi_type_search > a { margin-top: -2px; } }
