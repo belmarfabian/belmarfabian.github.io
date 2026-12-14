@@ -501,3 +501,15 @@ a { color: #1B1C1E; }
 .page-header + .row .page-content, .page-header ~ .row > [class*="col"] > .page-content { border-top: 0; }
 label a:not([class]), .form-check a:not([class]) { font-weight: 700; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 a.login, .form-group-login a, .form-group-register a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+
+/* 27. Índice con más aire: contenedor más ancho, imagen más grande, título arriba y autores debajo, páginas junto al PDF */
+@media (min-width: 1500px) { .container-homepage-issue { max-width: 1440px; } .container-homepage-issue .issue-wrapper { max-width: 1416px; } }
+@media (min-width: 992px) {
+  .issue-toc-section .article-summary { gap: 2.4rem; align-items: center; margin-bottom: 2.6rem; padding-bottom: 2.6rem; }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 300px; width: 300px; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { height: 200px; }
+  .issue-toc-section .article-summary-title { font-size: 1.5rem; line-height: 1.3; margin-bottom: .45rem; }
+}
+.article-summary-authors { color: #555; font-size: .95rem; margin: 0 0 .9rem; }
+.article-summary-galleys { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.article-summary-galleys .article-summary-pages { font-size: .82rem; color: #555; font-variant-numeric: tabular-nums; white-space: nowrap; }
