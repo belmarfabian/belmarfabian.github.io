@@ -1,0 +1,566 @@
+tag,publicaciones,tema_principal,pct_en_tema_principal,temas_distintos,primer_anio,ultimo_anio,tambien_es_tema
+Economía internacional,83,Economía,100,11,1990,2022,no
+Crecimiento económico,80,Economía,100,20,1987,2026,sí
+Macroeconomía,71,Economía,100,7,2009,2026,no
+Finanzas Públicas,53,Economía,98,24,1988,2026,sí
+Educación escolar,49,Educación,98,20,1987,2026,no
+Partidos políticos,41,Política,100,13,1991,2022,no
+Análisis de encuestas,39,Ciencias Sociales,87,19,1990,2026,no
+Calidad de la educación,37,Educación,97,15,1990,2026,no
+Mercado laboral,36,Economía,97,24,1987,2026,sí
+Economías emergentes,33,Economía,100,4,2009,2019,no
+Filosofía política,33,Filosofía,94,16,1988,2026,no
+Propuestas de políticas educacionales,32,Educación,100,5,1991,2018,no
+Evaluación de políticas de educación escolar,31,Educación,100,6,1990,2022,no
+Derecho constitucional,29,Derecho,97,13,1990,2023,no
+Desempleo,29,Economía,86,16,1987,2026,sí
+Confianza ciudadana en las instituciones,28,Política,100,14,1990,2022,no
+Evaluación de políticas económicas,28,Economía,100,17,1988,2020,no
+Derecho tributario,26,Derecho,100,11,1988,2021,no
+Economía en los países desarrollados,26,Economía,100,3,2010,2022,no
+Inflación,26,Economía,100,7,1990,2022,no
+Mercado financiero,26,Economía,100,9,1987,2018,no
+Economía China,25,Economía,100,4,2014,2022,no
+Percepción pública de la situación económica,24,Ciencias Sociales,100,9,1991,2014,no
+Pobreza,24,Economía,100,17,1988,2017,sí
+Financiamiento de la salud,23,Salud,100,7,1990,2021,no
+Segundo gobierno de Michelle Bachelet,23,Política,96,13,2014,2018,no
+Corrupción,22,Política,95,12,1994,2021,sí
+Evaluación de políticas medioambientales,22,Medio Ambiente,100,12,1992,2021,no
+Gobierno de Patricio Aylwin,22,Política,86,10,1990,1993,no
+Historia de Chile del siglo XX,22,Historia,91,15,1988,2022,no
+Análisis encuesta CEP,21,Política,81,18,1993,2026,no
+Ingresos,21,Economía,100,11,1991,2020,no
+Ciudad,20,Urbanismo,95,16,1991,2022,sí
+Descentralización,20,Derecho,85,17,1989,2023,sí
+Historia económica,20,Economía,100,12,1982,2022,no
+Municipalidades,20,Política,100,14,1990,2022,no
+Economía europea,19,Economía,100,4,2010,2019,no
+Financiamiento de la política,19,Política,100,11,2000,2021,no
+Malestar social,19,Ciencias Sociales,100,13,2002,2022,no
+Política monetaria,19,Economía,100,9,1991,2018,no
+Brecha educacional,18,Educación,100,12,1990,2021,no
+Educación superior,18,Educación,100,8,1991,2023,sí
+Liberalismo,18,Política,83,18,1990,2026,sí
+Sistema electoral,18,Política,100,13,1989,2021,sí
+Evaluación de políticas de salud,17,Políticas públicas,100,5,1990,2021,no
+Políticas educacionales comparadas,17,Educación,100,7,1997,2022,no
+Izquierda política,16,Política,100,11,1988,2022,no
+Mercado eléctrico,16,Economía,100,4,1999,2015,no
+Participación laboral femenina,16,Trabajo,100,14,1995,2023,no
+Propuestas de políticas de salud,16,Políticas públicas,100,4,2014,2020,no
+Rol del Estado,16,Filosofía,81,16,1987,2022,no
+Análisis electoral,15,Política,100,7,1993,2017,no
+Derecho administrativo,15,Derecho,100,14,1990,2019,sí
+Derecho laboral,15,Derecho,100,5,1990,2020,no
+Economía de Estados Unidos,15,Economía,100,5,1988,2019,no
+Financiamiento de la educación superior,15,Educación,100,5,1991,2018,no
+Modernización del Estado,15,Políticas públicas,100,11,1991,2021,sí
+Régimen político,15,Derecho,100,12,1994,2022,no
+Comercio exterior,14,Economía,100,10,1988,2020,no
+Derecha política,14,Política,100,6,1992,2021,no
+Desigualdad,14,Ciencias Sociales,100,14,1989,2020,sí
+Evaluación de políticas laborales,14,Políticas públicas,100,7,1990,2016,no
+Historia de Chile,14,Historia,93,10,1982,2022,no
+Relaciones laborales,14,Trabajo,100,7,1988,2020,no
+Desarrollo económico,13,Economía,100,11,1989,2023,no
+Evaluación personajes políticos,13,Ciencias Sociales,100,4,1990,2005,no
+Historia de Chile del siglo XIX,13,Historia,85,11,2007,2022,no
+Minería,13,Economía,85,13,1992,2026,sí
+Mundo empresarial,13,Economía,100,10,1990,2022,no
+Rol de privados en salud,13,Políticas públicas,100,5,1990,2018,no
+Salud pública,13,Salud,100,11,1992,2021,no
+Políticas económicas,12,Economía,100,13,1987,2021,no
+Propuestas de políticas económicas,12,Economía,100,10,1989,2014,no
+Regulación de servicios básicos,12,Economía,100,4,2000,2014,no
+Sindicatos,12,Trabajo,100,6,1990,2016,no
+Calidad del empleo,11,Trabajo,100,11,1990,2022,no
+Constitución,11,Constitución,91,8,2022,2023,sí
+Contaminación,11,Medio Ambiente,100,8,1992,2021,no
+Pandemia Covid 19,11,Salud,91,11,2020,2023,no
+Políticas económicas comparadas,11,Economía,100,8,1988,2020,no
+Rol de privados en educación escolar,11,Educación,100,7,1987,2018,no
+Teoría económica,11,Economía,100,7,1987,2022,no
+Desigualdad de ingresos,10,Economía,100,8,1996,2017,no
+Estallido social 2019,10,Política,100,10,2019,2023,no
+Evaluación de políticas de educación superior,10,Educación,100,6,1992,2022,no
+Evaluación de políticas sociales,10,Economía,100,9,1988,2017,no
+Evaluación del sistema de salud,10,Políticas públicas,100,5,2015,2019,no
+Financiamiento de la educación escolar,10,Educación,100,6,1987,2022,no
+Migración,10,Ciencias Sociales,100,10,1987,2020,sí
+Políticas tributarias comparadas,10,Derecho,100,5,1990,2021,no
+Rol de privados en pensiones,10,Pensiones,100,5,1988,2007,no
+Abstencionismo electoral,9,Ciencias Sociales,100,4,1998,2017,no
+Adam Smith,9,Economía,78,10,2015,2026,sí
+Campañas electorales,9,Política,100,8,2000,2021,no
+Crisis subprime,9,Economía,100,3,2009,2012,no
+Docencia,9,Educación,100,5,1998,2017,no
+Empleo público,9,Trabajo,100,10,1994,2021,sí
+Familia,9,Ciencias Sociales,100,14,1991,2018,sí
+Poder judicial,9,Derecho,100,4,1990,2021,no
+Política latinoamericana,9,Política,100,11,1992,2022,no
+Proceso constitucional,9,Política,100,8,2022,2026,sí
+Propuestas de políticas laborales,9,Políticas públicas,100,7,1994,2018,no
+Seguridad pública,9,Política,89,10,1990,2023,no
+Sequía,9,Medio Ambiente,100,7,1999,2022,no
+Simce,9,Educación,100,6,2007,2024,no
+Teoría de sistemas,9,Ciencias Sociales,100,8,2016,2020,no
+Admisión escolar,8,Educación,100,7,2014,2019,no
+Andrés Bello,8,Historia,75,6,2019,2025,no
+Banco Central,8,Economía,100,7,1991,2020,sí
+CASEN,8,Trabajo,100,10,1999,2018,no
+Congreso Nacional,8,Política,88,9,1997,2022,no
+Democracia representativa,8,Política,100,8,2012,2022,no
+Desigualdad urbana,8,Urbanismo,100,12,2013,2020,no
+Deuda,8,Economía,100,5,1988,2026,no
+Elecciones presidenciales 1999,8,Política,100,6,1998,2021,no
+Evaluación de políticas de transporte,8,Políticas públicas,100,11,1996,2022,no
+Evaluación de políticas en educación,8,Educación,100,5,1987,2018,no
+Historia de Latinoamérica,8,Historia,100,8,2013,2023,no
+Lucro en la educación,8,Educación,100,5,2012,2016,no
+Medidas de distanciamiento por la pandemia Covid 19,8,Política,88,10,2020,2020,no
+Mercado bancario,8,Economía,100,5,1990,2017,no
+Órganos con autonomía constitucional,8,Derecho,100,10,1991,2021,no
+Políticas de salud comparadas,8,Políticas públicas,100,2,1990,2021,no
+Propuestas constitucionales,8,Convención Constitucional,100,9,2014,2021,no
+Propuestas de políticas de pensiones,8,Pensiones,100,8,1997,2021,no
+Recesión durante la pandemia Covid 19,8,Economía,100,7,2020,2021,no
+Teoría de la educación,8,Educación,100,6,1997,2022,no
+Transporte,8,Transporte,100,9,1987,2022,sí
+Buen gobierno,7,Políticas públicas,100,8,2001,2020,no
+Cobre,7,Economía,100,6,2026,2026,sí
+Codelco,7,Economía,100,6,2026,2026,sí
+Deuda Financiera,7,Economía,100,6,2026,2026,no
+Empresas Públicas,7,Economía,100,6,2026,2026,sí
+Estado,7,Economía,100,6,2026,2026,sí
+Estereotipos de género,7,Equidad de género,100,10,1991,2022,no
+Evaluación de políticas tributarias,7,Derecho,100,3,1990,2020,no
+Gobierno de Eduardo Frei Ruiz-Tagle,7,Política,86,8,1994,1999,no
+Institucionalidad ambiental,7,Medio Ambiente,100,6,1993,2014,no
+Inversión,7,Economía,100,7,1987,2020,sí
+Mercado cambiario,7,Economía,100,3,1991,2001,no
+Productividad,7,Trabajo,100,5,1993,2021,no
+Propuestas de políticas medioambientales,7,Medio Ambiente,100,7,1993,2021,no
+Derecho constitucional comparado,6,Derecho,100,8,2016,2021,no
+Derechos sociales,6,Derecho,100,8,2015,2020,no
+Desigualdad en salud,6,Salud,100,4,2015,2021,no
+Economía de Asia Oriental,6,Economía,100,4,1988,2017,no
+Ética,6,Filosofía,83,10,2019,2022,no
+Evaluación de políticas de vivienda,6,Urbanismo,100,7,1991,2019,no
+Evaluación del sistema de pensiones,6,Pensiones,100,6,1988,2020,no
+Flexibilidad laboral,6,Trabajo,100,9,1990,2021,no
+Historia constitucional de Chile,6,Historia,100,5,2020,2021,no
+Historia de Europa,6,Historia,100,6,2018,2022,no
+Judicatura,6,Derecho,100,7,1991,2022,no
+Libertad de elegir en educación,6,Educación,100,8,1997,2019,no
+Libertad de expresión,6,Derecho,100,8,1990,2021,no
+Medidas económicas durante la pandemia Covid 19,6,Economía,100,6,2020,2021,no
+Primer gobierno de Sebastián Piñera,6,Política,100,5,2010,2021,no
+Privatizaciones,6,Políticas públicas,100,11,1988,1994,no
+Renovación política,6,Ciencias Sociales,100,5,2010,2020,no
+Rol de privados en educación superior,6,Educación,100,3,1992,2016,no
+Santiago,6,Urbanismo,100,10,1997,2020,no
+Sociabilidad,6,Ciencias Sociales,100,11,1998,2022,no
+Análisis de redes sociales,5,Ciencias Sociales,100,9,2020,2022,no
+Calidad del aire,5,Medio Ambiente,100,6,1997,2016,no
+Corte Suprema,5,Derecho,100,3,1990,2022,no
+Debate de ideas constitucionales,5,Derecho,100,7,2009,2021,no
+Debate de ideas económicas,5,Economía,100,6,2001,2016,no
+Desaceleración,5,Economía,100,3,1998,2022,no
+Desigualdad educacional,5,Educación,80,9,2004,2026,no
+Empresas estatales,5,Economía,100,6,1992,2026,no
+Evaluación de políticas de pensiones,5,Pensiones,100,5,1988,1997,no
+Evaluación de políticas urbanas,5,Urbanismo,100,4,1996,2022,no
+Género y política,5,Política,100,5,2001,2021,no
+Gobierno de Ricardo Lagos,5,Economía,100,4,2000,2002,no
+Guerra comercial entre China y Estados Unidos,5,Economía,100,4,2018,2019,no
+Impuesto a la renta,5,Derecho,100,4,2001,2012,no
+Impuestos a las empresas,5,Derecho,100,4,1989,2021,no
+Jornada laboral,5,Trabajo,100,9,2009,2022,no
+Mercado Automotriz,5,Economía,100,6,1987,2016,no
+Procesos constituyentes comparados,5,Constitución,80,3,2020,2023,no
+Propuestas de políticas sociales,5,Políticas públicas,100,8,1990,2017,no
+Pueblo mapuche,5,Pueblos indígenas,80,7,2007,2023,no
+Seguridad social,5,Pensiones,100,8,1988,2022,no
+Sistemas de pensiones comparados,5,Pensiones,100,7,1988,2020,no
+Subsidios,5,Políticas públicas,100,8,2008,2010,no
+Teoría del derecho,5,Derecho,100,6,1990,2022,no
+Teoría social,5,Ciencias Sociales,100,5,2016,2020,sí
+Teoría sociológica,5,Ciencias Sociales,100,5,2017,2020,no
+Tercera edad,5,Políticas públicas,100,6,2016,2021,no
+Acceso a la educación superior,4,Educación,100,4,2002,2021,no
+Agua,4,Medio Ambiente,100,8,2002,2022,no
+Análisis semántico,4,Ciencias Sociales,100,9,2020,2021,no
+Bosques nativos,4,Medio Ambiente,100,6,1995,2017,no
+Capacitación laboral,4,Economía,100,7,2010,2021,no
+Catolicismo,4,Religión,100,7,1991,2001,no
+Centro político,4,Política,100,6,1988,1999,no
+Crisis Demográfica,4,Demografía,75,17,2026,2026,no
+Derecho penal,4,Derecho,100,6,1990,2021,no
+Desarrollo Infantil,4,Cultura,75,15,2026,2026,no
+Desastres naturales,4,Medio Ambiente,100,8,2017,2020,no
+Economía dómestica,4,Economía,100,3,2018,2019,no
+Elecciones 2017,4,Política,100,5,2017,2017,no
+Envejecimiento,4,Demografía,75,17,2026,2026,no
+Envejecimiento Poblacional,4,Demografía,75,17,2026,2026,no
+Evaluación de políticas eléctricas,4,Economía,100,4,2006,2015,no
+Evaluación de políticas energéticas,4,Economía,100,3,1988,2014,no
+Evaluación de políticas municipales,4,Economía,100,7,1992,2020,no
+Funcionamiento del Mercado,4,Economía,100,6,1994,2020,no
+Gobiernos regionales,4,Derecho,100,6,2001,2021,no
+Historia antigua,4,Historia,100,5,2022,2022,no
+Historia constitucional,4,Historia,100,6,2018,2020,no
+Historia del siglo XX,4,Historia,100,7,1988,2018,no
+Historia griega,4,Filosofía,75,6,2022,2022,no
+Impuestos a las personas,4,Derecho,100,3,1989,2018,no
+Impuestos específicos,4,Derecho,100,3,2012,2012,no
+Justicia constitucional,4,Convención Constitucional,100,3,2022,2022,no
+Libertad de elegir en salud,4,Políticas públicas,100,3,1995,2018,no
+Libertad de enseñanza,4,Educación,100,5,2000,2019,no
+Mercado de medicamentos,4,Políticas públicas,100,3,2015,2019,no
+Metodologías de investigación,4,Ciencias Sociales,100,10,2012,2021,no
+Política europea,4,Política,100,7,1990,2022,no
+Políticas Públicas,4,Política,100,10,2026,2026,sí
+Populismo,4,Política,100,7,1997,2026,no
+Prensa escrita,4,Medios de comunicación,100,9,1997,2020,no
+Preservación del medioambiente,4,Medio Ambiente,100,6,1995,2011,no
+Principios constitucionales,4,Constitución,100,3,2023,2023,no
+Propuestas de políticas financieras,4,Economía,100,2,1992,1999,no
+Pueblos indígenas,4,Pueblos indígenas,100,10,2014,2022,sí
+Relaciones sociales,4,Ciencias Sociales,100,8,2017,2022,no
+Salarios,4,Trabajo,100,6,1998,2021,no
+Servicio electoral,4,Derecho,100,8,2008,2021,no
+Tribunal Constitucional,4,Constitución,75,4,2011,2022,sí
+Vivienda,4,Urbanismo,100,9,1991,2016,sí
+Agricultura,3,Medio Ambiente,100,4,1988,2022,no
+Análisis de la propuesta de Constitución,3,Convención Constitucional,100,5,2022,2022,no
+Autoritarismo,3,Política,100,3,1993,2023,no
+Biodiversidad,3,Ciencias naturales,100,5,1993,2011,no
+Brexit,3,Economía,100,2,2016,2018,no
+Cambio climático,3,Medio Ambiente,100,2,2021,2022,no
+Clima político del proceso constituyente,3,Convención Constitucional,100,6,2020,2020,no
+Criptomonedas,3,Economía,67,8,2026,2026,no
+Cristianismo,3,Religión,100,4,1988,2019,no
+Democracia Cristiana,3,Política,100,6,1988,1999,no
+Derecho civil,3,Derecho,100,7,1991,2022,no
+Derecho internacional,3,Derecho,100,8,2014,2022,no
+Derecho laboral comparado,3,Derecho,100,5,2000,2017,no
+Economía de Japón,3,Economía,100,4,2011,2019,no
+Economía Latinoamericana,3,Economía,100,3,1988,1995,no
+Educación preescolar,3,Educación,67,11,2017,2026,no
+Elecciones municipales 2016,3,Ciencias Sociales,100,4,2016,2016,no
+Elecciones presidenciales de 1993,3,Ciencias Sociales,100,4,1993,1993,no
+Empleo durante la Pandemia Covid 19,3,Economía,100,3,2020,2022,no
+Evaluación de regulaciones financieras,3,Economía,100,2,1999,1999,no
+Evidencia comparada en educación escolar,3,Educación,100,4,2000,2002,no
+Expectativas económicas,3,Economía,100,4,1986,1988,no
+Filantropía,3,Ciencias Sociales,100,7,2012,2022,no
+Filosofía griega,3,Filosofía,100,6,2022,2022,no
+Fonasa,3,Políticas públicas,100,2,2015,2019,no
+Forma de Estado,3,Constitución,100,4,2015,2021,no
+Historia de Estados Unidos,3,Historia,100,7,2021,2022,no
+Historia institucional de Chile,3,Derecho,67,7,2016,2021,no
+Iglesias evangélicas,3,Religión,100,5,1995,2001,no
+Índice de vulnerabilidad de la escuela,3,Educación,100,3,2003,2019,no
+Interés ciudadano en la política,3,Ciencias Sociales,100,4,2018,2019,no
+Latinoamérica,3,Ciencias Sociales,100,6,1988,2020,no
+Libre competencia,3,Economía,100,7,1991,2007,no
+Licitaciones,3,Derecho,100,7,1996,2007,no
+Marxismo,3,Filosofía,100,3,2013,2022,no
+Mérito,3,Ciencias Sociales,67,5,1995,2023,no
+Muerte,3,Filosofía,67,6,2020,2022,no
+Negociación colectiva,3,Trabajo,100,4,2007,2016,no
+Organizaciones de la Sociedad Civil,3,Ciencias Sociales,100,5,2020,2022,no
+Personas con dependencia,3,Políticas públicas,100,3,2021,2021,no
+Políticas forestales,3,Medio Ambiente,100,4,1995,2017,no
+Políticas laborales comparadas,3,Políticas públicas,100,7,2011,2019,no
+Políticas medioambientales comparadas,3,Medio Ambiente,100,4,1992,2021,no
+Políticas redistributivas,3,Economía,100,6,1989,2015,no
+Políticas sociales comparadas,3,Políticas públicas,100,5,1990,2017,no
+Políticas urbanas comparadas,3,Políticas públicas,100,4,1996,2017,no
+Precio de la vivienda,3,Políticas públicas,100,5,2019,2020,no
+Presidente de la república,3,Derecho,100,5,2020,2021,no
+Probidad y transparencia,3,Políticas públicas,100,6,1997,2021,no
+Propuestas de políticas de transporte,3,Medio Ambiente,100,7,1993,1998,no
+Propuestas de políticas tributarias,3,Derecho,100,3,1993,2013,no
+Recesión,3,Economía,100,3,2012,2021,no
+Recursos naturales,3,Medio Ambiente,100,7,2020,2022,no
+Reformas económicas de la Dictadura,3,Economía,100,6,1988,2020,no
+Salario mínimo,3,Economía,100,4,2000,2009,no
+Secularismo,3,Religión,100,3,2018,2021,no
+Sistema de Evaluación de Impacto Ambiental,3,Medio Ambiente,100,5,1994,2014,no
+Sistemas electorales comparados,3,Ciencias Sociales,100,7,2009,2021,no
+Técnicas de aprendizaje,3,Educación,100,3,1997,2018,no
+Terremotos,3,Ciencias naturales,100,8,2012,2020,no
+Violencia,3,Ciencias Sociales,67,7,2020,2022,sí
+Acciones constitucionales,2,Derecho,100,1,1990,1991,no
+Acuerdos políticos,2,Ciencias Sociales,100,4,2020,2020,no
+Ahorro doméstico,2,Economía,100,2,1997,1997,no
+Análisis de discursos,2,Ciencias Sociales,100,4,2021,2022,no
+Análisis de encuestas laborales,2,Economía,100,3,2020,2022,no
+Análisis de sentimientos,2,Ciencias Sociales,100,6,2020,2020,no
+Asesoría técnica de la Convención,2,Convención Constitucional,100,2,2020,2021,no
+Aspectos económicos de la constitución,2,Constitución,100,6,2021,2022,no
+Astronomía,2,Ciencias naturales,50,3,2021,2022,no
+Atención primaria,2,Políticas públicas,100,2,2015,2016,no
+Austeridad fiscal,2,Economía,100,3,2012,2012,no
+Cambios culturales,2,Arte y cultura,100,5,1992,1993,no
+Combustibles,2,Economía,100,4,1990,2008,no
+Complejidad,2,Arte y cultura,100,3,2016,2016,no
+Comprensión Lectora,2,Cultura,50,9,2026,2026,no
+Conservación,2,Ciencias naturales,100,3,1993,2011,sí
+Conservadurismo,2,Filosofía,100,6,1995,2018,no
+Cuarta revolución industrial,2,Economía,100,9,2020,2021,no
+Cultura,2,Arte y cultura,100,5,2022,2022,sí
+Debates valóricos,2,Filosofía,100,7,1995,2017,no
+Densificación,2,Cultura,100,11,2026,2026,no
+Derecho a la información,2,Derecho,100,5,1994,1994,no
+Derecho económico,2,Derecho,100,3,2015,2020,no
+Diseño constitucional,2,Constitución,100,4,2021,2021,no
+Economía de Brasil,2,Economía,100,2,2016,2016,no
+Economía del Mundo Árabe,2,Economía,100,2,2011,2011,no
+Educación en Latinoamérica,2,Educación,100,1,2015,2020,no
+Educación escolar en Reino Unido,2,Educación,100,2,2000,2011,no
+Empleo juvenil,2,Economía,100,4,2009,2009,no
+Escaños reservados para pueblos indígenas,2,Convención Constitucional,100,5,2014,2021,no
+Evaluación de políticas de empleo público,2,Derecho,100,4,2001,2003,no
+Exportaciones,2,Economía,100,3,1993,2021,no
+Gestión de catástrofes naturales,2,Ciencias Sociales,100,5,2012,2020,no
+Gestión de conflictos,2,Ciencias Sociales,100,5,2015,2018,no
+Gobiernos de la Concertación,2,Ciencias Sociales,100,4,1994,1995,no
+Gratuidad de la educación superior,2,Educación,100,4,2015,2017,no
+Guerra Fría,2,Política,100,6,2022,2026,no
+Implementación de la nueva Constitución,2,Convención Constitucional,100,4,2022,2022,no
+Impuesto territorial,2,Derecho,100,6,1991,2015,no
+Impuestos verdes,2,Derecho,100,7,1993,2014,no
+Índice de Gini,2,Economía,100,5,2015,2017,no
+Innovación,2,Economía,100,6,2026,2026,no
+Inteligencia Artificial,2,Inteligencia artificial,50,3,2022,2026,sí
+Inversión pública,2,Economía,100,5,2015,2015,no
+Inversiones en energía,2,Economía,100,4,2007,2008,no
+Labor legislativa,2,Convención Constitucional,100,6,2008,2022,no
+Libertades individuales,2,Filosofía,100,5,2015,2022,no
+Medios de comunicación en general,2,Medios de comunicación,100,4,1990,2018,no
+Modelamiento,2,Ciencias Sociales,100,3,2018,2020,no
+Movimientos sociales,2,Política,100,6,2013,2020,no
+Mujer,2,Género,100,2,2022,2022,sí
+niñas y adolescentes,2,Ciencias Sociales,100,7,2009,2017,no
+Niños,2,Ciencias Sociales,100,7,2009,2017,no
+Nombramiento de jueces,2,Derecho,100,1,2007,2019,no
+Obras públicas,2,Políticas públicas,100,4,1997,2008,no
+Oposición local,2,Ciencias Sociales,100,5,2015,2018,no
+Organismos internacionales,2,Economía,100,3,1999,2012,no
+Participación ciudadana,2,Derecho,100,3,2017,2021,no
+Perspectiva de género,2,Ciencias Sociales,100,6,1993,2022,no
+Planificación Urbana,2,Cultura,100,11,2026,2026,no
+Plataformas digitales,2,Tecnología,100,5,2022,2022,no
+Polarización,2,Política,100,6,1999,2020,no
+Políticas cambiarias,2,Economía,100,4,1992,2020,no
+Políticas Educativas,2,Cultura,50,9,2026,2026,no
+Postnatal,2,Ciencias Sociales,100,6,2009,2011,no
+Probidad,2,Cultura,100,5,2026,2026,no
+Proceso constituyente,2,Constitución,100,2,2022,2022,no
+Propuestas de políticas eléctricas,2,Economía,100,4,2007,2007,no
+Propuestas de políticas urbanas,2,Políticas públicas,100,4,2019,2022,no
+Recaudación tributaria,2,Derecho,100,3,2020,2020,no
+Reformas Estructurales,2,Cultura,100,5,2026,2026,no
+Reglamentos de la Convención,2,Convención Constitucional,100,3,2020,2021,no
+Sector agropecuario,2,Economía,100,2,1996,1996,no
+Sector terciario de la economía,2,Economía,100,5,2018,2020,no
+Servicios Locales de Educación Pública,2,Educación,100,2,2023,2024,no
+Sistema Estatal,2,Cultura,100,5,2026,2026,no
+Sistemas complejos,2,Ciencias Sociales,100,3,2018,2020,no
+Sistemas socioecológicos,2,Ciencias Sociales,100,4,2018,2020,no
+Sloterdijk,2,Filosofía,100,5,2019,2020,no
+Telefonía,2,Economía,100,4,2002,2008,no
+Televisión,2,Medios de comunicación,100,7,1989,1990,no
+Teoría de la Historia,2,Filosofía,100,4,2022,2022,no
+Textos escolares,2,Educación,100,2,1997,2000,no
+Tratados internacionales,2,Economía,100,3,1994,2016,no
+Unidad Popular,2,Historia,100,3,2013,2022,no
+Uso de suelo,2,Urbanismo,100,5,2015,2022,no
+aborto,1,Género,100,2,2024,2024,no
+Ahorro,1,Economía,100,1,1991,1991,no
+Análisis epistemológico,1,Ciencias Sociales,100,3,2022,2022,no
+Análisis literario,1,Arte y cultura,100,4,2001,2001,no
+Andrónico Luksic Abaroa,1,Economía,100,6,2026,2026,no
+ANFP,1,Fútbol,100,3,2026,2026,no
+Áreas protegidas,1,Ciencias naturales,100,3,1993,1993,no
+Armonización de normas constitucionales,1,Convención Constitucional,100,1,2021,2021,no
+Arquitectura,1,Filosofía,100,3,2022,2022,no
+Automatización del trabajo,1,Economía,100,6,2021,2021,no
+Autonomía indígena,1,Constitución,100,3,2021,2021,no
+Banco Mundial,1,Economía,100,3,1999,1999,no
+Batalla Cultural,1,Cultura,100,4,2026,2026,no
+Carlos Granés,1,Cultura,100,4,2026,2026,no
+Censo,1,Ciencias Sociales,100,2,2014,2014,no
+Chicago Boys,1,Economía,100,3,2026,2026,no
+Cobertura de educación,1,Ciencias Sociales,100,4,1998,1998,no
+Colegios profesionales,1,Derecho,100,2,2019,2019,no
+Comisión de Sistemas de Justicia,1,Ciencias Sociales,100,4,2022,2022,no
+Compañías de seguros,1,Economía,100,3,2002,2002,no
+Compresión lectora,1,Educación,100,1,2000,2000,no
+Concesiones,1,Economía,100,2,2008,2008,sí
+Conmebol,1,Fútbol,100,3,2026,2026,no
+Convivencia escolar,1,Educación,100,1,2014,2014,no
+Debate de ideas en salud,1,Economía,100,3,2018,2018,no
+Debate de ideas sobre administración pública,1,Derecho,100,5,2019,2019,no
+Debate de ideas sobre pensiones,1,Economía,100,3,1986,1986,no
+Debate de ideas sobre religión,1,Economía,100,2,1988,1988,no
+Decolonialismo,1,Ciencias Sociales,100,3,2022,2022,sí
+Derecho a la honra,1,Derecho,100,3,1995,1995,no
+Derecho a voto,1,Convención Constitucional,100,5,2020,2020,no
+Derecho de propiedad,1,Ciencias Sociales,100,5,2002,2002,no
+Derechos del consumidor,1,Derecho,100,3,1994,1994,no
+Derechos fundamentales,1,Derecho,100,1,2009,2009,no
+Desarrollo humano,1,Economía,100,3,2020,2020,no
+Desarrollo sustentable,1,Constitución,100,3,2021,2021,no
+Dictadura militar,1,Filosofía,100,3,2022,2022,no
+Dirección General de Aguas,1,Derecho,100,4,2004,2004,no
+Discriminación de género,1,Ciencias Sociales,100,3,2002,2002,no
+Disenso,1,Ciencias Sociales,100,3,2020,2020,no
+Documentales,1,Arte y cultura,100,4,2022,2022,no
+Drogas,1,Educación,100,3,1992,1992,no
+Economía Chilena,1,Adam Smith,100,3,2026,2026,no
+Educación,1,Educación,100,1,2022,2022,sí
+Educación durante la Pandemia Covid 19,1,Economía,100,3,2020,2020,no
+Educación en Estados Unidos,1,Ciencias Sociales,100,3,2012,2012,no
+Educación Pública,1,Educación,100,2,2022,2022,no
+Elecciones 2023,1,Proceso constitucional,100,1,2023,2023,sí
+Elecciones presidenciales 2005,1,Ciencias Sociales,100,3,2005,2005,no
+Elecciones presidenciales 2021,1,Historia,100,2,2022,2022,no
+Energías renovables,1,Energía,100,3,2018,2018,no
+Enfermería,1,Políticas públicas,100,2,2016,2016,no
+Estabilidad institucional,1,Economía,100,3,2020,2020,no
+Estado Regional,1,Ciudad y Descentralización,100,2,2023,2023,no
+Estado social,1,Constitución,100,1,2023,2023,no
+Evaluación de políticas de NNA,1,Ciencias Sociales,100,4,2017,2017,no
+Evasión tributaria,1,Derecho,100,3,2000,2000,no
+FIFA,1,Fútbol,100,3,2026,2026,no
+Filosofía de la moral,1,Ciencias Sociales,100,3,2016,2016,no
+Fiscalía Nacional Económica,1,Derecho,100,2,2015,2015,no
+Fondecyt,1,Educación,100,2,2016,2016,no
+Fondo Monetario Internacional,1,Economía,100,3,1999,1999,no
+Friedrich Hayec,1,Economía,100,6,2026,2026,no
+Fútbol chileno,1,Fútbol,100,3,2026,2026,no
+Gasto Público,1,Economía,100,2,2026,2026,no
+Globalización,1,Economía,100,2,2014,2014,no
+Gobierno de Salvador Allende,1,Filosofía,100,3,1998,1998,no
+Grupos políticos en la Convención,1,Ciencias Sociales,100,3,2022,2022,no
+Guerras,1,Historia,100,1,2022,2022,no
+Habilidades blandas,1,Educación,100,3,2022,2022,no
+Heidegger,1,Educación,100,2,2022,2022,no
+Historia de Asia,1,Historia,100,1,2022,2022,no
+Historia de Santiago,1,Historia,100,3,2006,2006,no
+Historia del Imperio Romano,1,Biografías,100,2,2022,2022,no
+IALS,1,Educación,100,1,2000,2000,no
+Igualdad ante la ley,1,Ciencias Sociales,100,5,2002,2002,no
+Ilustración,1,Derecho,100,2,2020,2020,no
+Impuesto al combustible,1,Derecho,100,2,2008,2008,no
+Impuesto al patrimonio,1,Derecho,100,2,2020,2020,no
+Incendios 2023,1,Política,100,1,2023,2023,no
+Inclusión,1,Educación,100,1,2022,2022,no
+inteligencia,1,Ciencia artificial,100,1,2022,2022,no
+Invasión rusa a Ucrania,1,Historia,100,3,2022,2022,no
+ISSP,1,Ciencias Sociales,100,2,2021,2021,no
+IVA,1,Derecho,100,3,2001,2001,no
+Julio Philippi Izquierdo,1,Biografías,100,2,2013,2013,no
+LAPOP,1,Ciencias Sociales,100,3,2021,2021,no
+Ley de presupuestos,1,Economía,100,2,2026,2026,no
+Leyes Orgánicas Constitucionales,1,Derecho,100,4,1991,1991,no
+Libertad de trabajo,1,Medios de comunicación,100,2,1993,1993,no
+Liceos Emblemáticos,1,Educación,100,1,2024,2024,no
+Lingüística,1,Ciencias Sociales,100,3,2007,2007,no
+Literatura alemana,1,Arte y cultura,100,4,2019,2019,no
+Literatura chilena,1,Arte y cultura,100,1,2022,2022,no
+Literatura fantástica,1,Arte y cultura,100,3,2018,2018,no
+Literatura griega,1,Arte y cultura,100,3,2022,2022,no
+Literatura inglesa,1,Arte y cultura,100,4,2019,2019,no
+Literatura latinoamericana,1,Arte y cultura,100,4,2022,2022,no
+Maquiavelo,1,Biografías,100,4,2022,2022,no
+Margaret Thatcher,1,Biografías,100,4,1994,1994,no
+Mercado de capitales,1,Economía,100,1,1991,1991,no
+Mercado laboral estadounidense,1,Economía,100,3,2021,2021,no
+Mercado mundial del petróleo,1,Economía,100,3,1990,1990,no
+Metro de Santiago,1,Ciencias Sociales,100,6,2013,2013,no
+Michael Novak,1,Biografías,100,4,1988,1988,no
+Migración campo-ciudad,1,Ciencias Sociales,100,4,1987,1987,no
+Militarismo,1,Ciencias Sociales,100,3,1992,1992,no
+Milton Friedman,1,Economía,100,3,2026,2026,no
+Ministerio de Hacienda,1,Economía,100,2,2026,2026,no
+Modernización capitalista,1,Ciencias Sociales,100,3,2000,2000,no
+Mont Pelerin,1,Economía,100,6,2026,2026,no
+Movimiento estudiantil del 2011,1,Ciencias Sociales,100,2,2018,2018,no
+Música,1,Arte y cultura,100,2,2022,2022,sí
+Narcotráfico,1,Ciencias Sociales,100,3,1992,1992,sí
+Normas transitorias,1,Convención Constitucional,100,2,2022,2022,no
+Notarías,1,Política,100,2,2023,2023,no
+Nueva Zelanda,1,Economía,100,3,2020,2020,no
+Orden público,1,Ciencias naturales,100,6,2020,2020,sí
+Ordoliberalismo,1,Economía,100,6,2026,2026,no
+OTAN,1,Historia,100,3,2022,2022,no
+Pablo Milad,1,Fútbol,100,3,2026,2026,no
+Pandemia Covid 19 en términos comparados,1,Economía,100,3,2020,2020,no
+Participación laboral femenina comparada,1,Ciencias Sociales,100,4,2022,2022,no
+Pensamiento Crítico,1,Adam Smith,100,3,2026,2026,no
+Pensamiento Económico,1,Economía,100,6,2026,2026,no
+Pensiones,1,Economía,100,4,2022,2022,sí
+Percepción social de la seguridad pública,1,Ciencias Sociales,100,4,1993,1993,no
+Periodismo,1,Medios de comunicación,100,2,1993,1993,no
+Plan Auge,1,Ciencias Sociales,100,3,2002,2002,no
+Plebiscito de entrada,1,Convención Constitucional,100,5,2020,2020,no
+Plurinacionalidad,1,Constitución,100,3,2022,2022,no
+Políticas comparadas en seguridad pública,1,Ciencias Sociales,100,4,1993,1993,no
+Políticas de agua de Australia,1,Medio Ambiente,100,3,2021,2021,no
+Políticas de agua de Israel,1,Medio Ambiente,100,3,2021,2021,no
+Políticas de preservanción,1,Medio Ambiente,100,2,2017,2017,no
+Políticas de transporte comparadas,1,Derecho,100,4,1996,1996,no
+Políticas energéticas comparadas,1,Energía,100,3,2018,2018,no
+Políticas regionales comparadas,1,Derecho,100,4,2015,2015,no
+Post-secularismo,1,Ciencias Sociales,100,2,2021,2021,no
+Premio Nobel de Economía,1,Economía,100,3,2026,2026,no
+Primer gobierno de Michelle Bachelet,1,Educación,100,3,2008,2008,no
+Proceso constituyente 2015-2018,1,Derecho,100,2,2017,2017,no
+Propiedad intelectual,1,Derecho,100,3,2016,2016,no
+Propuestas de políticas de NNA,1,Ciencias Sociales,100,4,2017,2017,no
+Propuestas de políticas de vivienda,1,Políticas públicas,100,3,2019,2019,no
+Propuestas de políticas energéticas,1,Economía,100,3,2013,2013,no
+Propuestas de políticas indígenas,1,Ciencias Sociales,100,4,2017,2017,no
+Propuestas de políticas migratorias,1,Ciencias Sociales,100,3,2019,2019,no
+Propuestas de reformas electorales,1,Derecho,100,3,1994,1994,no
+Propuestas para la modernización del Estado,1,Derecho,100,2,2018,2018,no
+Protestas sociales,1,Ciencias Sociales,100,4,2020,2020,no
+Proyecciones económicas,1,Economía,100,2,2019,2019,no
+PSU,1,Ciencias Sociales,100,3,2021,2021,no
+Pueblos indígenas australes,1,Filosofía,100,3,2022,2022,no
+Redes de co-autoría,1,Ciencias Sociales,100,2,2020,2020,no
+Reforma Previsional,1,Economía,100,2,2022,2022,no
+Reforma sistema de salud,1,Salud,100,1,2023,2023,no
+Regulación externa del proceso constituyente,1,Convención Constitucional,100,1,2020,2020,no
+Relaciones internacionales,1,Biografías,100,2,2013,2013,sí
+República Checa,1,Economía,100,4,1994,1994,no
+Resistencia a proyectos,1,Ciencias Sociales,100,4,2015,2015,no
+Robert Lucas,1,Biografías,100,3,1996,1996,no
+Rol de la ciencia,1,Ciencias naturales,100,1,2022,2022,no
+Rugendas,1,Arte y cultura,100,2,2023,2023,no
+Rusia,1,Opinión Pública,100,3,2019,2019,no
+Salud mental,1,Educación,100,2,2023,2023,no
+Sector primario de la economía,1,Derecho,100,4,2021,2021,no
+Sector secundario de la economía,1,Derecho,100,4,2021,2021,no
+Separación de los poderes del Estado,1,Derecho,100,1,2007,2007,no
+Sistema GES,1,Políticas públicas,100,2,2017,2017,no
+Sistema político,1,Democracia,100,2,2022,2022,sí
+Sobre el CEP,1,Sobre el CEP,100,1,2026,2026,sí
+Sociedad,1,Política,100,1,2022,2022,sí
+Sustentabilidad,1,Ciencias Sociales,100,2,2020,2020,sí
+Teoría crítica,1,Ciencias Sociales,100,1,2017,2017,no
+Teoría feminista,1,Arte y cultura,100,3,2018,2018,no
+Transferencias directas del Estado,1,Economía,100,4,2015,2015,no
+Transmisión eléctrica,1,Economía,100,3,2015,2015,no
+Tribunal de Defensa de la Libre Competencia,1,Derecho,100,2,2015,2015,no
+Unión Soviética,1,Filosofía,100,3,1998,1998,no
+Utilitarismo,1,Filosofía,100,4,2022,2022,no
+Valparaíso,1,Políticas públicas,100,5,2022,2022,no
+Vialidad,1,Políticas públicas,100,3,1997,1997,no
+Vida humana,1,Derecho,100,4,2017,2017,no
+Virgilio,1,Biografías,100,2,2022,2022,no
