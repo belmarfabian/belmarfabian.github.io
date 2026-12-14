@@ -22,16 +22,19 @@
   if (!li) return;
   var enlace = li.querySelector('a');
   var destino = enlace.getAttribute('href');
+  var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var T = en ? { etiqueta: 'Search the journal', ph: 'Search articles, authors, topics…', boton: 'Search', avanzada: 'Advanced search →' }
+             : { etiqueta: 'Buscar en la revista', ph: 'Buscar artículos, autores, temas…', boton: 'Buscar', avanzada: 'Búsqueda avanzada →' };
   li.classList.add('ep-buscar');
   var panel = document.createElement('div');
   panel.className = 'ep-buscar-panel';
   panel.setAttribute('role', 'search');
   panel.innerHTML =
     '<form action="' + destino + '" method="get">' +
-    '<label class="ep-oculto" for="ep-buscar-q">Buscar en la revista</label>' +
-    '<input id="ep-buscar-q" name="query" type="search" placeholder="Buscar artículos, autores, temas…" autocomplete="off">' +
-    '<button type="submit">Buscar</button></form>' +
-    '<a class="ep-buscar-avanzada" href="' + destino + '">Búsqueda avanzada →</a>';
+    '<label class="ep-oculto" for="ep-buscar-q">' + T.etiqueta + '</label>' +
+    '<input id="ep-buscar-q" name="query" type="search" placeholder="' + T.ph + '" autocomplete="off">' +
+    '<button type="submit">' + T.boton + '</button></form>' +
+    '<a class="ep-buscar-avanzada" href="' + destino + '">' + T.avanzada + '</a>';
   li.appendChild(panel);
   enlace.setAttribute('aria-expanded', 'false');
   function abrir(si) {
