@@ -546,3 +546,8 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .page-article .article-details-references-value { font-size: .92rem; line-height: 1.6; }
 .page-article .article-details-references-value p { padding-left: 2em; text-indent: -2em; margin: 0 0 .6rem; }
 .page-article .article-details-references-value a { word-break: break-all; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* 30. Palabras clave debajo del resumen */
+.page-article .article-details-main > .article-details-keywords { max-width: 50rem; margin: 1.6rem 0 0; }
+.ep-palabras-clave { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ep-palabras-clave li { border: 1px solid #1B1C1E; padding: .25rem .7rem; font-size: .88rem; }
