@@ -568,3 +568,13 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .page-article .article-details-galleys a.ep-doi { padding: 0; font-size: .92rem; color: #1B1C1E; background: none; border: 0; text-decoration: none; text-decoration-color: #FFD400; text-underline-offset: 3px; word-break: break-all; }
 .page-article .article-details-galleys a.ep-doi span { font-weight: 700; letter-spacing: .04em; margin-right: .25rem; }
 .page-article .article-details-galleys a.ep-doi:hover, .page-article .article-details-galleys a.ep-doi:focus-visible { text-decoration: underline; text-decoration-color: #FFD400; }
+
+/* 33. Índice compacto en la portada y en los números (pedido de la editora): imagen de 200 px, menos aire, PDF más chico */
+@media (min-width: 992px) {
+  .issue-toc-section .article-summary { gap: 1.6rem; align-items: center; margin-bottom: 1.3rem; padding-bottom: 1.3rem; }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 200px; width: 200px; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { height: 133px; }
+  .issue-toc-section .article-summary-title { font-size: 1.25rem; line-height: 1.3; margin-bottom: .3rem; }
+}
+.issue-toc-section .article-summary-authors { font-size: .9rem; margin: 0 0 .55rem; }
+.issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link { padding: .3rem .9rem; font-size: .85rem; min-height: 0; }
