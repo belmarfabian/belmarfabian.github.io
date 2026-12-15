@@ -559,3 +559,12 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .page-article .article-details-author-affiliation { font-size: .9rem; color: #555; margin-top: .1rem; }
 .page-article .article-details-bio-toggle { background: none; border: 0; padding: 0; font-size: .82rem; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; color: #1B1C1E; margin-top: .2rem; }
 .page-article .ep-autor .ep-orcid { margin-left: .35rem; }
+
+/* 32. DOI en vez de páginas (lista) y al lado del PDF (artículo) */
+.article-summary-galleys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.article-summary-doi { font-size: .82rem; color: #444; text-decoration: none; word-break: break-all; }
+.article-summary-doi:hover, .article-summary-doi:focus-visible { color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD400; }
+.page-article .article-details-galleys-btm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.page-article .article-details-galleys a.ep-doi { padding: 0; font-size: .92rem; color: #1B1C1E; background: none; border: 0; text-decoration: none; text-decoration-color: #FFD400; text-underline-offset: 3px; word-break: break-all; }
+.page-article .article-details-galleys a.ep-doi span { font-weight: 700; letter-spacing: .04em; margin-right: .25rem; }
+.page-article .article-details-galleys a.ep-doi:hover, .page-article .article-details-galleys a.ep-doi:focus-visible { text-decoration: underline; text-decoration-color: #FFD400; }
