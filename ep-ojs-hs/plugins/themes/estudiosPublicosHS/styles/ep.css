@@ -609,3 +609,11 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .ep-num-actual-titulo a:hover { text-decoration: underline; text-decoration-color: #FFD200; }
 .ep-num-actual-ver { font-size: .9rem; font-weight: 600; color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
 @media (max-width: 991.98px) { .ep-num-actual { margin: 1.5rem 0 1.8rem; } .ep-num-actual-titulo { font-size: 1.7rem; } }
+/* todo el grupo del banner un poco más arriba, manteniendo las líneas alineadas */
+@media (min-width: 1400px) {
+  .ep-banner-lados { top: calc(var(--ep-banda) / 2 - 181px); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero {
+    margin-top: calc(var(--ep-banda) / 2 - 284px);
+    margin-bottom: calc(var(--ep-hero) - var(--ep-banda) / 2 - 48px);
+  }
+}
