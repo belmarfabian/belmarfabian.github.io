@@ -586,3 +586,26 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
   /* en celular la columna de datos es vertical: el 100% de "flex" estiraba la altura de los autores */
   .page-article .article-details-authors { flex: 0 0 auto; align-content: flex-start; }
 }
+
+/* 35. Comentarios de Aldo (16-12): líneas del banner alineadas, Registrarse/Entrar visibles como el idioma, «Número actual» antes del índice */
+@media (min-width:1400px){ .ep-banner-llamado, .ep-banner-index { transform: none; } .ep-banner-lados { top: calc(var(--ep-banda) / 2 - 111px); } }
+@media (min-width: 992px) {
+  #languageLargeNav > .btn, #userNav .nav-link {
+    font-size: .85rem !important; font-weight: 600; letter-spacing: .02em; color: #1B1C1E !important;
+    border: 1.5px solid #1B1C1E; border-radius: 0; padding: .4rem .95rem !important; line-height: 1.2; background: transparent; text-decoration: none !important;
+  }
+  #languageLargeNav > .btn:hover, #userNav .nav-link:hover { background: #1B1C1E; color: #FFD200 !important; }
+  #languageLargeNav > .btn::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: .45rem; vertical-align: -3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E") no-repeat center/contain; }
+  #languageLargeNav > .btn:hover::before { filter: invert(80%) sepia(80%) saturate(1000%) hue-rotate(0deg); }
+  #userNav { gap: .5rem; }
+  #userNav .nmi_type_user_register .nav-link { background: #FFD200; border-color: #FFD200; }
+  #userNav .nmi_type_user_register .nav-link:hover { background: #1B1C1E; border-color: #1B1C1E; }
+}
+.ep-num-actual { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin: 0 0 2.6rem; }
+.ep-num-actual-etiqueta { flex: 0 0 100%; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b5a00; }
+.ep-num-actual h2.ep-num-actual-titulo { margin: 0 !important; padding: 0; font-family: "PT Serif", Georgia, serif; font-size: 2.2rem; font-weight: 400; line-height: 1.15; }
+.ep-num-actual-titulo a { color: #1B1C1E; text-decoration: none; }
+.ep-num-actual-titulo a:hover { text-decoration: underline; text-decoration-color: #FFD200; }
+.ep-num-actual-ver { font-size: .9rem; font-weight: 600; color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
+@media (max-width: 991.98px) { .ep-num-actual { margin: 1.5rem 0 1.8rem; } .ep-num-actual-titulo { font-size: 1.7rem; } }
