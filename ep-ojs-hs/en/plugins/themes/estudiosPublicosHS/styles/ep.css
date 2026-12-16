@@ -578,3 +578,11 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 }
 .issue-toc-section .article-summary-authors { font-size: .9rem; margin: 0 0 .55rem; }
 .issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link { padding: .3rem .9rem; font-size: .85rem; min-height: 0; }
+
+/* 34. Un solo bloque PDF/DOI también en celulares (el del tema base quedaba duplicado y encima del segundo autor) */
+.page-article .article-details-galleys-sidebar { display: none !important; }
+.page-article .article-details-galleys-btm { display: flex !important; }
+@media (max-width: 991.98px) {
+  /* en celular la columna de datos es vertical: el 100% de "flex" estiraba la altura de los autores */
+  .page-article .article-details-authors { flex: 0 0 auto; align-content: flex-start; }
+}
