@@ -645,3 +645,8 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 @media (min-width: 992px) and (max-width: 1199.98px) { .ep-banner-acciones { display: none !important; } }
 /* en celular el número y su portada ya están arriba: no repetir el título «Número actual» sobre el índice */
 @media (max-width: 991.98px) { .ep-num-actual { display: none; } }
+/* 1024 px: la franja inferior en una sola línea */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .ep-banner-franja ul { flex-wrap: nowrap; white-space: nowrap; font-size: .7rem; letter-spacing: .02em; gap: 0 .6rem; padding-left: 0; padding-right: 0; }
+  .ep-banner-franja li + li:before { margin-right: .6rem; }
+}
