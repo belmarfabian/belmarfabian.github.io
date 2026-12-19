@@ -282,7 +282,7 @@
 .ep-pasos { border-left: 2px solid #FFD200; margin-left: 1rem; }
 .ep-pasos li { border-bottom: 0; padding-left: 2.2rem; }
 .ep-pasos li::before { content: counter(ep); position: absolute; left: -1.05rem; top: .55rem; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; background: #1B1C1E; color: #FFD200; font-weight: 700; font-size: .85rem; }
-.ep-decisiones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.ep-decisiones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .ep-decision { border: 1px solid #ddd; border-top: 4px solid; padding: 1rem; }
 .ep-decision p { font-size: .9rem; margin: .4rem 0 0; }
 .ep-decision-si { border-top-color: #2e7d32; } .ep-decision-medio { border-top-color: #FFD200; } .ep-decision-no { border-top-color: #b71c1c; }
