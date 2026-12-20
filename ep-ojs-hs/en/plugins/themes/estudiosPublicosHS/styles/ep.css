@@ -818,3 +818,19 @@ html:lang(en) .page-article .article-details-galleys-btm .btn::before { content:
   .ep-of li:not(.ep-of-con-imagen)::before { content: "EP."; width: 160px; height: 107px; display: flex; align-items: center; justify-content: center;
     background: #1B1C1E; color: #FFD200; font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 2rem; }
 }
+
+/* ==========================================================================
+   46. Página del número: descargas del número completo (PDF, Kindle, E-book)
+   bajo la fecha, como botones chicos con ícono; título o descripción del número.
+   ========================================================================== */
+.page-issue .page-issue-description { margin: 12px 0 0; font-size: 15px; color: #444; background: none; padding: 0; }
+.page-issue .page-issue-title { font-weight: 600; margin: 0 0 4px; }
+.page-issue .page-issue-galleys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; background: none; }
+.page-issue-galleys-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1B1C1E; margin-right: 4px; width: 100%; }
+@media (min-width: 992px) { .page-issue-galleys-label { width: auto; } }
+.page-issue .page-issue-galleys .btn { background: #FFD200 !important; color: #1B1C1E !important; border: 0 !important; border-radius: 0; margin: 0 !important;
+  padding: 5px 12px 5px 10px !important; font-size: 13px !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.page-issue .page-issue-galleys .btn::before { content: ""; width: 12px; height: 12px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E"); }
+.page-issue .page-issue-galleys .btn:hover { background: #1B1C1E !important; color: #fff !important; }
+.page-issue .page-issue-galleys .btn:hover::before { filter: invert(1); }
+@media (max-width: 991.98px) { .page-issue .page-issue-galleys { justify-content: center; } .page-issue-galleys-label { text-align: center; } }
