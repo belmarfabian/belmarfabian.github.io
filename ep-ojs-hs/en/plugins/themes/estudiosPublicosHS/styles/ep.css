@@ -916,3 +916,10 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
   .ep-franja-scopus-texto { padding: 18px 20px 22px; }
   .ep-franja-scopus-titulo { font-size: 21px; }
 }
+
+/* 53. Portada en celular: "Número completo" con los mismos botones chicos de la página del número; DOI compacto */
+.homepage-issue-galleys .h3 { font: 700 12.48px "Fira Sans", sans-serif !important; letter-spacing: .14em; text-transform: uppercase; margin: 6px 0 10px; }
+.homepage-issue-galleys .btn { display: inline-flex; align-items: center; gap: 7px; font: 700 13px/1 "Fira Sans", sans-serif; padding: 8px 11px; margin: 0 6px 6px 0; background: #FFD200; border: 0; color: #111; }
+.homepage-issue-galleys .btn:hover, .homepage-issue-galleys .btn:focus-visible { background: #1B1C1E; color: #fff; }
+@media (max-width: 640px) { .issue-toc-section .article-summary-body a[href*="doi.org"] { line-height: 1.4; display: inline-block; } }
+.homepage-issue-galleys { text-align: center; }
