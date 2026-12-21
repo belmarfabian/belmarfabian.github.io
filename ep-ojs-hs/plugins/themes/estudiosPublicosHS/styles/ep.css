@@ -902,3 +902,17 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
   .issue-toc-section .article-summary-galleys { margin-top: 4px; }
 }
 @media (max-width: 640px) { .issue-toc-section .article-summary:last-child { border-bottom: 0; } }
+
+/* 52. Portada: franja de indexación en Scopus, arriba, entre el banner y el número actual */
+.ep-franja-scopus { display: grid; grid-template-columns: 420px minmax(0, 1fr); align-items: center; background: #f1e3c8; margin: 0 0 44px; color: #111 !important; text-decoration: none !important; }
+.ep-franja-scopus img { width: 100%; height: auto; display: block; }
+.ep-franja-scopus-texto { display: block; padding: 20px 40px; }
+.ep-franja-scopus-etiqueta { display: inline-block; font: 700 12.48px "Fira Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; border-bottom: 3px solid #ffd200; padding-bottom: 6px; }
+.ep-franja-scopus-titulo { display: block; font: 26px/1.25 "PT Serif", serif; margin: 14px 0 10px; }
+.ep-franja-scopus-enlace { display: inline-block; font: 15px "Fira Sans", sans-serif; text-decoration: underline; text-decoration-color: #ffd200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ep-franja-scopus:hover .ep-franja-scopus-titulo, .ep-franja-scopus:focus .ep-franja-scopus-titulo { text-decoration: underline; }
+@media (max-width: 767px) {
+  .ep-franja-scopus { grid-template-columns: 1fr; margin: 0 0 30px; }
+  .ep-franja-scopus-texto { padding: 18px 20px 22px; }
+  .ep-franja-scopus-titulo { font-size: 21px; }
+}
