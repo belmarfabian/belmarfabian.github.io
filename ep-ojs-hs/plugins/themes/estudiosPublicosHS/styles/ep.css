@@ -846,3 +846,19 @@ html:lang(en) .page-article .article-details-galleys-btm .btn::before { content:
 .issue-toc-section-title, .ep-lateral-titulo, .page-archives h2.ep-arch-anio-titulo { color: #1B1C1E; }
 html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-zoom .ep-num-actual-etiqueta { font-size: 12.48px !important; }
 .ep-banner-etiqueta { letter-spacing: .14em !important; }
+
+/* ==========================================================================
+   48. Páginas de contenido: menos aire bajo el título; cifras de "Sobre la
+   revista" en blanco con línea amarilla arriba (sin bloque amarillo).
+   ========================================================================== */
+.page-content:has(> .ep-pag) { padding-top: 20px !important; }
+.ep-pag > .ep-pag-bajada:first-child { margin-top: 0 !important; margin-bottom: 28px; }
+.ep-datos { background: none !important; border: 0 !important; gap: 0 24px !important; margin: 2rem 0 !important; }
+.ep-dato { background: none !important; padding: 12px 0 0 !important; border-top: 3px solid #FFD200; }
+.ep-dato strong { color: #1B1C1E; font-size: 1.6rem !important; margin-bottom: 4px; }
+.ep-dato span { color: #555; }
+@media (max-width: 991.98px) { .ep-datos { gap: 20px 24px !important; } }
+
+/* 49. Ajustes de la auditoría visual */
+.page-content .btn.btn-link, form .btn.btn-link { color: #1B1C1E !important; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 991.98px) { .page-issue .page-issue-cover { margin-left: auto !important; margin-right: auto !important; } }
