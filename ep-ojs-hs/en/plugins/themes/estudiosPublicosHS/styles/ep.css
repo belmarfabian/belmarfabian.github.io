@@ -834,3 +834,15 @@ html:lang(en) .page-article .article-details-galleys-btm .btn::before { content:
 .page-issue .page-issue-galleys .btn:hover { background: #1B1C1E !important; color: #fff !important; }
 .page-issue .page-issue-galleys .btn:hover::before { filter: invert(1); }
 @media (max-width: 991.98px) { .page-issue .page-issue-galleys { justify-content: center; } .page-issue-galleys-label { text-align: center; } }
+
+/* ==========================================================================
+   47. Una sola tipografía para las etiquetas con línea amarilla ("huinchas"),
+   la de "Número actual": Fira Sans 12,48 px, negrita, mayúsculas, espaciado .14em.
+   ========================================================================== */
+.issue-toc-section-title, .issue-toc-section h3.issue-toc-section-title, .ep-lateral-titulo, .ep-num-actual-etiqueta,
+.page-archives h2.ep-arch-anio-titulo, .page-issue-galleys-label {
+  font-family: "Fira Sans", sans-serif !important; font-size: 12.48px !important; font-weight: 700 !important;
+  letter-spacing: .14em !important; text-transform: uppercase !important; line-height: 1.4 !important; }
+.issue-toc-section-title, .ep-lateral-titulo, .page-archives h2.ep-arch-anio-titulo { color: #1B1C1E; }
+html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-zoom .ep-num-actual-etiqueta { font-size: 12.48px !important; }
+.ep-banner-etiqueta { letter-spacing: .14em !important; }
