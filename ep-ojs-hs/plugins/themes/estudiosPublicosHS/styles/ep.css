@@ -641,7 +641,9 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 /* 37. Banner adaptativo. Referencia: la pantalla del editor (1512 px de ancho). Ahí se ve con los tamaños de diseño;
        en pantallas más angostas todo se achica de forma continua hasta 1024 px. Sobre 1512 px no crece. */
 @media (min-width: 992px) {
-  :root { --ep-tapa: clamp(220px, calc(52.13px + 16.393vw), 300px); --ep-ajuste-lados: clamp(0px, calc(18.59px + -1.230vw), 6px); --ep-hero: max(620px, calc(100vh - 237px)); }
+  :root { --ep-tapa: clamp(220px, calc(52.13px + 16.393vw), 300px); --ep-ajuste-lados: clamp(0px, calc(18.59px + -1.230vw), 6px); --ep-hero: max(510px, calc(100vh - 237px)); --ep-hero-b: var(--ep-hero); --ep-k: 1; --ep-sube: 0px; }
+  .ep-banner-lados, .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { --ep-hero: var(--ep-hero-b); --ep-banda: calc(var(--ep-hero-b) - 120px - 2 * var(--ep-sube)); zoom: var(--ep-k); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { top: calc(50px - 50px / var(--ep-k)); }
   .ep-banner-llamado { width: clamp(170px, calc(23.11px + 14.344vw), 240px); }
   .ep-banner-llamado p { font-size: clamp(16px, calc(4.25px + 1.148vw), 21.6px); }
   .ep-banner-desc { width: clamp(200px, calc(-9.84px + 20.492vw), 300px) !important; }
@@ -688,12 +690,13 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 /* buscador: títulos con contraste suficiente también cuando la letra se achica */
 .page-search h2 { color: #1B1C1E; }
 
-/* 40. Zoom de pantalla completa: en computadores (992 px o más) la página se dibuja con las medidas de la pantalla de referencia
-       del editor (1512 × 860 px) y el navegador la achica en bloque (js/ep.js pone la clase ep-zoom y el zoom).
-       Solo en la portada, ajustada al ancho y al alto para que se vea completa con la foto; las demás páginas usan el diseño adaptativo.
+/* 40. Misma escala en todas las páginas: en computadores, la página se dibuja con las medidas de la pantalla de referencia
+       del editor (1512 px de ancho) y el navegador la achica en bloque según el ANCHO de la ventana (script epZoom del plugin).
+       El alto de la ventana solo cambia la altura de la foto de la portada (--ep-hero), nunca la escala: así el logo, el menú
+       y la letra no saltan al pasar de la portada a otra página.
        Estas reglas fijan los tamaños adaptativos en su valor de referencia mientras rige el zoom. */
 @media (min-width: 992px) {
-  html.ep-zoom { --ep-tapa: 300px; --ep-ajuste-lados: 0px; --ep-hero: 623px; }
+  html.ep-zoom { --ep-tapa: 300px; --ep-ajuste-lados: 0px; }
   html.ep-zoom .ep-banner-llamado { width: 240px; }
   html.ep-zoom .ep-banner-llamado p { font-size: 21.6px; }
   html.ep-zoom .ep-banner-desc { width: 300px !important; }
