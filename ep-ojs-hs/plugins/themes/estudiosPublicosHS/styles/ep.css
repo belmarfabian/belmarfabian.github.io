@@ -690,8 +690,9 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 /* buscador: títulos con contraste suficiente también cuando la letra se achica */
 .page-search h2 { color: #1B1C1E; }
 
-/* 40. Misma escala en todas las páginas: en computadores, la página se dibuja con las medidas de la pantalla de referencia
-       del editor (1512 px de ancho) y el navegador la achica en bloque según el ANCHO de la ventana (script epZoom del plugin).
+/* 40. Misma escala en todas las páginas: en computadores, la página se dibuja con las medidas de una pantalla de 1693 px
+       de ancho y el navegador la achica en bloque según el ANCHO de la ventana (script epZoom del plugin): 89 % en la pantalla
+       del editor (1512 px), entre 85 % y 100 % en las demás.
        El alto de la ventana solo cambia la altura de la foto de la portada (--ep-hero), nunca la escala: así el logo, el menú
        y la letra no saltan al pasar de la portada a otra página.
        Estas reglas fijan los tamaños adaptativos en su valor de referencia mientras rige el zoom. */
