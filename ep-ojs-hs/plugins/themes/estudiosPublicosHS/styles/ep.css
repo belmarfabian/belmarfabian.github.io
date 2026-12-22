@@ -1,3 +1,15 @@
+/* Tipografías del tema (Fira Sans y PT Serif) solo con los caracteres del español y el inglés: pesan una quinta parte. Si falta un carácter, el navegador usa la versión completa del tema base. */
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-regular.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-300.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-300italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-700.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-700italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/pt-serif-regular.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/pt-serif-italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/pt-serif-700.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/pt-serif-700italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+
 /* Estudios Públicos sobre Health Sciences */
 
 /* 1. Banner de la portada: foto de la casa del CEP con un velo oscuro suave para leer el texto */
@@ -923,3 +935,88 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 .homepage-issue-galleys .btn:hover, .homepage-issue-galleys .btn:focus-visible { background: #1B1C1E; color: #fff; }
 @media (max-width: 640px) { .issue-toc-section .article-summary-body a[href*="doi.org"] { line-height: 1.4; display: inline-block; } }
 .homepage-issue-galleys { text-align: center; }
+
+/* ==========================================================================
+   54. Auditoría del 22-12: arreglos visuales y de uso
+   ========================================================================== */
+/* 54a. Banner: etiquetas legibles sobre la foto (velo más parejo y sombra en las etiquetas) */
+@media (min-width: 992px) {
+  .homepage-image-behind-issue:after { background: linear-gradient(90deg, rgba(15,15,15,.74) 0%, rgba(15,15,15,.50) 28%, rgba(15,15,15,.50) 66%, rgba(15,15,15,.76) 100%) !important; }
+  .ep-banner-etiqueta { text-shadow: 0 0 5px rgba(0,0,0,.95), 0 1px 2px rgba(0,0,0,.95); }
+}
+/* 54b. Portada en celular: sin el rótulo "Número completo" (igual que en la página del número) */
+.homepage-issue-galleys .page-issue-galleys-label { display: none; }
+/* 54c. Reseñas y Online First en celular: mismos márgenes que las demás páginas; el DOI no se sale */
+@media (max-width: 991.98px) { .page-custom:has(.ep-of) { max-width: 100% !important; } }
+.ep-of-aut a { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .ep-of h3 { font-size: 16px; } .page-content .ep-of p.ep-of-aut { font-size: 13.5px; } }
+/* 54d. Menú del celular: "Números" legible al abrirlo, filas más altas y separadas */
+@media (max-width: 991.98px) {
+  #main-navbar { padding: 6px 0 14px; }
+  #main-navbar .nav-link { padding: 11px 4px; border-bottom: 1px solid #e2e2e2; color: #1B1C1E !important; font-size: 15px; }
+  #main-navbar .nav-link:hover, #main-navbar .nav-link:focus, #main-navbar .nav-link:active, #main-navbar .show > .nav-link { background: transparent !important; color: #1B1C1E !important; }
+  #main-navbar .nav-link[aria-expanded="true"] { border-bottom: 3px solid #FFD200; font-weight: 600; }
+  #main-navbar .dropdown-menu { background: #fff; border: 0; margin: 0; padding: 4px 0; border-radius: 0; }
+  #main-navbar .dropdown-menu .dropdown-item { padding: 10px 16px; font-size: 14px; color: #1B1C1E; }
+  #main-navbar .dropdown-toggle::after { float: right; margin-top: 9px; }
+  #primaryNav-userNav { flex-direction: row; gap: 10px; margin: 16px 0 12px; }
+  #primaryNav-userNav .nav-item { flex: 1 1 0; }
+  #primaryNav-userNav .nav-link { border: 1.5px solid #1B1C1E; text-align: center; font-weight: 600; }
+  #primaryNav-userNav .nmi_type_user_register .nav-link { background: #FFD200 !important; border-color: #FFD200; }
+}
+/* 54e. DOI en las listas del celular: corto y sin cortarse a la mitad */
+@media (max-width: 640px) {
+  .issue-toc-section .ep-doi-web, .search-results .ep-doi-web { display: none; }
+  .search-results .article-summary-doi a { white-space: nowrap; font-size: 12px; }
+  .search-results .article-summary-doi a::before { content: "DOI "; font-weight: 600; }
+  .issue-toc-section a.article-summary-doi { white-space: nowrap; font-size: 12px; }
+  .issue-toc-section a.article-summary-doi::before { content: "DOI "; font-weight: 600; }
+}
+/* 54f. Pie: el logo de OJS queda alineado con la última línea y la raya ocupa todo el ancho; en celular, enlaces más fáciles de tocar */
+@media (min-width: 992px) {
+  .site-footer-content > .row { position: relative; }
+  .site-footer-content > .row > .site-footer-content { flex: 0 0 100%; max-width: 100%; }
+  .site-footer-content > .row > .text-right { position: absolute; right: 12px; bottom: 8px; width: auto; flex: none; padding: 0; }
+  .site-footer-content .ep-pie-base { padding-right: 124px; }
+  .site-footer .footer-brand-image { max-width: 84px; display: block; }
+}
+@media (max-width: 991.98px) { .ep-pie li { margin-bottom: 0; } .ep-pie li a { display: inline-block; padding: 7px 0; } }
+/* 54g. Visor de PDF: título en una sola línea */
+.page-view-pdf .pdf-return-article { min-width: 0; overflow: hidden; }
+.page-view-pdf .pdf-return-article .btn { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* DOI en los resultados de búsqueda: una sola vez y con el mismo aspecto que en el número */
+.search-results .article-summary-doi { margin-top: 4px; }
+.search-results .article-summary-doi a { font-size: 13px; font-weight: 400; color: #333; }
+/* 54h. Buscador: en celular los filtros van antes de los resultados */
+.ep-buscar-inicio { color: #444; font-size: 17px; margin: 0 0 24px; }
+@media (max-width: 991.98px) { .page-search .search-col-filters { order: -1; margin-bottom: 28px; } }
+@media (max-width: 640px) {
+  .page-search .search-filters { padding: 16px; }
+  .page-search .search-filters .form-group { margin-bottom: 12px; }
+}
+.ep-filtros-abrir { display: none; }
+@media (max-width: 991.98px) {
+  .page-search .search-filters h2 { display: none; }
+  .ep-filtros-abrir { display: block; background: none; border: 0; padding: 8px 0; margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ep-filtros-abrir[aria-expanded="false"] + .ep-filtros-extra { display: none; }
+}
+/* 54i. Página de dirección no encontrada */
+.ep-404 .page-header { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.ep-404 .page-content { border-top: 0; padding-top: 20px; margin-top: 0; }
+.ep-404 .page-header h1 { display: inline-block; font-size: 2.6rem; padding-bottom: .4rem; border-bottom: 4px solid #FFD200; }
+.ep-404-texto { font-size: 1.15rem; max-width: 46rem; margin: 0 0 24px; }
+.ep-404-buscar { display: flex; max-width: 34rem; border: 1.5px solid #1B1C1E; margin: 0 0 28px; }
+.ep-404-buscar input { flex: 1; min-width: 0; border: 0; padding: 12px 14px; font-size: 16px; }
+.ep-404-buscar button { border: 0; font-size: 15px; background: #FFD200; color: #1B1C1E; font-weight: 600; padding: 0 20px; }
+.ep-404-enlaces { list-style: none; padding: 0; margin: 0 0 60px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.ep-404-enlaces a { color: #1B1C1E; font-weight: 600; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* 54j. Accesibilidad: "Saltar al contenido" (aparece al usar el teclado) */
+.ep-saltar { position: absolute; left: 12px; top: -80px; z-index: 2000; background: #FFD200; color: #1B1C1E !important; padding: 10px 16px; font-weight: 600; }
+.ep-saltar:focus { top: 12px; }
+@media (max-width: 991.98px) { #main-navbar .nmi_type_search .nav-link { padding: 11px 4px !important; margin: 0; } }
+/* 54k. Tablet horizontal angosta (992–1060 px): el menú no se sale del ancho */
+@media (min-width: 992px) and (max-width: 1060px) { html:not(.ep-zoom) #primaryNav { gap: 3rem; } }
+/* 54l. Métricas de Scopus: dos recuadros y la fuente */
+.ep-lateral-metricas dd { font-size: 1.7rem; }
+.ep-lateral-metricas dt { font-size: 13px; line-height: 1.25; }
+.ep-metricas-fuente { display: inline-block; margin-bottom: 1.1rem; }
