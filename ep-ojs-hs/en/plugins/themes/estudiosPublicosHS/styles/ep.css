@@ -707,6 +707,7 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
   html.ep-zoom .ep-banner-franja ul { flex-wrap: nowrap; white-space: nowrap; font-size: 13.12px; letter-spacing: .03em; gap: 0 25.6px; }
   html.ep-zoom .ep-banner-franja li + li:before { margin-right: 25.6px; }
   html.ep-zoom .container { max-width: 1320px !important; }
+  html.ep-zoom .container.page-issue, html.ep-zoom .container.page-custom:has(.ep-of) { max-width: 1016px !important; }
   html.ep-zoom .container-homepage-issue { max-width: 1440px !important; }
   html.ep-zoom .ep-compartir ul { flex-wrap: nowrap; gap: 7.2px; }
   html.ep-zoom .ep-compartir a, html.ep-zoom .ep-compartir button { width: 38.4px; height: 38.4px; flex: 0 0 auto; }
@@ -1024,3 +1025,21 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 .ep-lateral-metricas dd { font-size: 1.7rem; }
 .ep-lateral-metricas dt { font-size: 13px; line-height: 1.25; }
 .ep-metricas-fuente { display: inline-block; margin-bottom: 1.1rem; }
+
+/* ==========================================================================
+   55. Una sola medida para todas las listas de artículos: portada, número,
+   Online First, Reseñas y búsqueda (imagen de 160 × 107 px, título de 19,2 px,
+   misma separación). En el celular ya eran iguales (110 × 74 px).
+   ========================================================================== */
+@media (min-width: 641px) {
+  html .container .issue-toc-section .article-summary { display: flex; flex-direction: row; align-items: flex-start; gap: 22.4px; margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #e6e6e6; }
+  html .container .issue-toc-section .article-summary-cover, html .container .issue-toc-section .article-summary:not(.has-cover)::before { flex: 0 0 160px; width: 160px; max-width: 160px; margin: 0; }
+  html .container .issue-toc-section .article-summary-cover img, html .container .issue-toc-section .article-summary:not(.has-cover)::before { width: 160px; height: 107px; object-fit: cover; }
+  html .container .issue-toc-section .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
+  html .container .issue-toc-section .article-summary-title { font-size: 19.2px; line-height: 1.3; margin: 0 0 4.8px; }
+  html .container .issue-toc-section .article-summary-authors { font-size: 14.4px; line-height: 1.5; margin: 0 0 6px; }
+}
+@media (max-width: 640px) {
+  html .container .issue-toc-section .article-summary { margin-bottom: 16px; padding-bottom: 16px; }
+  .search-results .article-summary-authors { font-size: 13.5px; }
+}
