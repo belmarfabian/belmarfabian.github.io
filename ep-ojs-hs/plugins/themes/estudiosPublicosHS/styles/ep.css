@@ -1051,4 +1051,4 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 
 /* 56. Diagrama del proceso de revisión (el del sitio anterior, con el diseño nuevo) */
 .ep-flujo { margin: 1.6rem 0 2.2rem; }
-.ep-flujo img { display: block; width: 100%; max-width: 780px; height: auto; margin: 0 auto; }
+.ep-flujo img { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
