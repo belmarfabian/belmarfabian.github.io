@@ -1028,16 +1028,21 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 
 /* ==========================================================================
    55. Una sola medida para todas las listas de artículos: portada, número,
-   Online First, Reseñas y búsqueda (imagen de 160 × 107 px, título de 19,2 px,
-   misma separación). En el celular ya eran iguales (110 × 74 px).
+   Online First, Reseñas y búsqueda. Para cambiarla en todas a la vez, basta
+   con editar las variables --ep-foto-*. En el celular: 110 × 74 px.
    ========================================================================== */
+:root { --ep-foto-ancho: 200px; --ep-foto-alto: 133px; }
 @media (min-width: 641px) {
-  html .container .issue-toc-section .article-summary { display: flex; flex-direction: row; align-items: flex-start; gap: 22.4px; margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #e6e6e6; }
-  html .container .issue-toc-section .article-summary-cover, html .container .issue-toc-section .article-summary:not(.has-cover)::before { flex: 0 0 160px; width: 160px; max-width: 160px; margin: 0; }
-  html .container .issue-toc-section .article-summary-cover img, html .container .issue-toc-section .article-summary:not(.has-cover)::before { width: 160px; height: 107px; object-fit: cover; }
-  html .container .issue-toc-section .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
-  html .container .issue-toc-section .article-summary-title { font-size: 19.2px; line-height: 1.3; margin: 0 0 4.8px; }
-  html .container .issue-toc-section .article-summary-authors { font-size: 14.4px; line-height: 1.5; margin: 0 0 6px; }
+  html .container .issue-toc-section .article-summary, html .search-results .article-summary { display: flex; flex-direction: row; align-items: center; gap: 25.6px; margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid #e6e6e6; }
+  html .container .issue-toc-section .article-summary-cover, html .container .issue-toc-section .article-summary:not(.has-cover)::before,
+  html .search-results .article-summary-cover, html .search-results .article-summary:not(.has-cover)::before { flex: 0 0 var(--ep-foto-ancho); width: var(--ep-foto-ancho); max-width: var(--ep-foto-ancho); margin: 0; }
+  html .container .issue-toc-section .article-summary-cover img, html .container .issue-toc-section .article-summary:not(.has-cover)::before,
+  html .search-results .article-summary-cover img, html .search-results .article-summary:not(.has-cover)::before { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); object-fit: cover; }
+  html .container .issue-toc-section .article-summary-body, html .search-results .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
+  html .container .issue-toc-section .article-summary-title, html .search-results .article-summary-title, html .ep-of h3 { font-size: 20px; line-height: 1.3; margin: 0 0 4.8px; }
+  html .container .issue-toc-section .article-summary-authors, html .search-results .article-summary-authors { font-size: 14.4px; line-height: 1.5; margin: 0 0 6px; }
+  html .ep-of li, html .ep-of li.ep-of-con-imagen, html .ep-of li:not(.ep-of-con-imagen) { grid-template-columns: var(--ep-foto-ancho) minmax(0, 1fr); align-items: center; gap: 25.6px; margin: 0 0 20px; padding: 0 0 20px; }
+  html .ep-of-img img, html .ep-of li:not(.ep-of-con-imagen)::before { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); }
 }
 @media (max-width: 640px) {
   html .container .issue-toc-section .article-summary { margin-bottom: 16px; padding-bottom: 16px; }
