@@ -1,0 +1,1248 @@
+/* Tipografías del tema (Fira Sans y PT Serif) solo con los caracteres del español y el inglés: pesan una quinta parte. Si falta un carácter, el navegador usa la versión completa del tema base. */
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-regular.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-300.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-300italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-700.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-700italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/pt-serif-regular.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/pt-serif-italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/pt-serif-700.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+@font-face { font-family: "PT Serif"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/pt-serif-700italic.woff2") format("woff2"); unicode-range: U+0000-017F,U+02BB-02BC,U+02C6-02DD,U+0300-0304,U+2000-206F,U+2074-2079,U+20AC,U+2116,U+2122,U+2190-2193,U+2212,U+2215,U+2713; }
+
+/* Estudios Públicos sobre Health Sciences */
+
+/* 1. Banner de la portada: foto de la casa del CEP con un velo oscuro suave para leer el texto */
+@media (min-width: 992px) {
+  .homepage-image-behind-issue { height: var(--ep-hero); max-height: none; }
+  .homepage-image-behind-issue img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+  .homepage-image-behind-issue:after { background: linear-gradient(90deg, rgba(15,15,15,.72) 0%, rgba(15,15,15,.35) 30%, rgba(15,15,15,.35) 70%, rgba(15,15,15,.72) 100%) !important; opacity: 1 !important; }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published {
+    color: #1B1C1E; text-shadow: none; background: #FFD200;
+    display: table; margin-left: auto; margin-right: auto; padding: 0 .5rem;
+  }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier { font-weight: 600; }
+}
+@media (max-width: 991.98px) {
+  .homepage-image img { height: 220px; object-fit: cover; object-position: center 80%; }
+}
+
+/* 2. Imagen de cada artículo en los índices */
+.article-summary.has-cover { display: flex; gap: 1.5rem; align-items: flex-start; }
+.article-summary-cover { flex: 0 0 200px; display: block; }
+.article-summary-cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: opacity .2s; }
+.article-summary-cover:hover img { opacity: .85; }
+.article-summary-body { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 575px) {
+  .article-summary.has-cover { flex-direction: column; gap: .75rem; }
+  .article-summary-cover { flex-basis: auto; width: 100%; }
+}
+
+/* 3. A los lados del banner: llamado a publicar (izq.) e indexaciones (der.).
+      Solo en pantallas anchas (>= 1400 px), donde hay espacio libre a ambos lados de la casa. */
+.ep-banner-lados { display: none; }
+@media (min-width: 992px) {
+  .container-homepage-issue { position: relative; }
+  .ep-banner-lados { display: block; position: absolute; top: 5rem; left: 15px; right: 15px; height: 0; pointer-events: none; }
+  .ep-banner-llamado, .ep-banner-index { position: absolute; top: 0; width: 240px; color: #fff; pointer-events: auto; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+  .ep-banner-llamado { left: 0; }
+  .ep-banner-index { right: 0; }
+  .ep-banner-etiqueta { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-bottom: 2px solid #FFD200; color: #FFD200; padding-bottom: .4rem; margin-bottom: .8rem; }
+  .ep-banner-llamado p { font-family: "Fira Sans", sans-serif; font-size: 1.35rem; line-height: 1.3; margin: 0 0 1.2rem; }
+  .ep-banner-boton { display: inline-block; background: #FFD200; color: #1B1C1E !important; text-shadow: none; font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem; text-decoration: none !important; transition: background .2s; }
+  .ep-banner-boton:hover, .ep-banner-boton:focus { background: #fff; }
+  .ep-banner-index ul { list-style: none; margin: 0 0 .8rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; font-size: 1.05rem; line-height: 1.8; font-weight: 600; }
+  .ep-banner-vermas { color: #fff !important; font-size: .85rem; text-decoration: underline; }
+}
+
+/* 4. Descripción de la revista completa en su cuadro, sin "Más" */
+.homepage-journal-description.long-text { max-height: none !important; overflow: visible !important; }
+.homepage-journal-description p:last-child { margin-bottom: 0; }
+#homepageDescriptionButtons, .homepage-description-buttons { display: none !important; }
+@media (min-width: 992px) {
+  .homepage-issue-description-wrapper { padding: 2.25rem 2.75rem; }
+  .homepage-journal-description { font-size: .95rem; line-height: 1.7; }
+  .homepage-journal-description p { margin: 0 0 .8rem; }
+}
+
+/* 5. Menos espacio entre el cuadro de la descripción y el índice del número */
+.homepage-issue-header { margin-bottom: 1.5rem; }
+.container-homepage-issue .issue-wrapper { margin-top: 1rem !important; }
+.container-homepage-issue .issue-toc-section:first-child .issue-toc-section-title { margin-top: 0; }
+
+/* 6. Banner alto: la casa completa con la fuente; el cuadro de la descripción parte bajo la foto */
+@media (min-width: 992px) {
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current { margin-top: 1.5rem; }
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published { margin-top: .6rem !important; margin-bottom: 1.4rem; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { margin-bottom: calc(var(--ep-hero) - 260px); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones + .homepage-issue-header { margin-top: 0; }
+}
+
+/* El banner ocupa justo la primera pantalla (bajo el encabezado): así la tapa del número nunca aparece cortada al abrir la página */
+:root { --ep-hero: max(640px, calc(100vh - 237px)); }
+
+
+
+/* 8. Más contenido en el banner: accesos al número, guía, buscador, Online First, franja de datos y pie de foto */
+.ep-banner-acciones, .ep-banner-franja, .ep-banner-pie, .ep-banner-enlace, .ep-banner-buscar, .ep-banner-etiqueta-2, .ep-banner-of { display: none; }
+@media (min-width: 992px) {
+  .ep-banner-acciones { display: flex; justify-content: center; gap: .75rem; position: relative; z-index: 3; }
+  .ep-banner-acciones + * { }
+  .ep-banner-boton-sec { background: transparent !important; color: #fff !important; box-shadow: inset 0 0 0 2px #FFD200; }
+  .ep-banner-boton-sec:hover { background: rgba(255,210,0,.15) !important; }
+  .ep-banner-enlace { display: inline-block; margin-top: .9rem; color: #fff !important; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .ep-banner-llamado .ep-banner-enlace { display: block; }
+  .ep-banner-buscar { display: flex; margin-top: 2.2rem; background: rgba(255,255,255,.95); }
+  .ep-banner-buscar input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .55rem .7rem; font-size: .85rem; color: #1B1C1E; text-shadow: none; }
+  .ep-banner-buscar input::placeholder { color: #6b6b6b; }
+  .ep-banner-buscar button { border: 0; background: #1B1C1E; color: #FFD200; font-weight: 600; font-size: .8rem; padding: 0 .8rem; }
+  .ep-banner-etiqueta-2 { display: block; margin-top: 2.2rem; }
+  .ep-banner-of { display: block; font-size: .95rem; line-height: 1.45; margin: 0; }
+  .ep-banner-franja { display: block; position: absolute; left: 0; right: 0; top: calc(var(--ep-hero) - 120px); pointer-events: none; }
+  .ep-banner-franja ul { list-style: none; margin: 0 auto; padding: .7rem 1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1.6rem;
+    color: #fff; font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+  .ep-banner-franja li + li:before { content: "·"; color: #FFD200; margin-right: 1.6rem; }
+  .ep-banner-pie { display: block; position: absolute; right: 15px; top: calc(var(--ep-hero) - 160px); color: rgba(255,255,255,.75); font-size: .72rem; font-style: italic; text-shadow: 0 1px 2px rgba(0,0,0,.7); }
+}
+
+/* 9. Páginas que juntan varias secciones: índice arriba y secciones separadas */
+.ep-indice-pagina ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0 0 1rem; margin: 0 0 2rem; border-bottom: 2px solid #FFD200; }
+.ep-indice-pagina a { font-weight: 600; color: #1B1C1E; text-decoration: underline; text-underline-offset: 3px; }
+.ep-seccion-pagina { scroll-margin-top: 1.5rem; margin-bottom: 3rem; }
+.ep-seccion-pagina > h2 { font-size: 1.6rem; margin-bottom: 1.2rem; padding-top: .5rem; }
+
+/* 10. Pie de página: marca, mapa del sitio y datos del CEP */
+.ep-pie { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem 3rem; color: #cfcfcf; font-size: .88rem; line-height: 1.6; text-align: left; padding: 1rem 0 .5rem; }
+.ep-pie p { margin: 0 0 .6rem; }
+.ep-pie-marca img { display: block; width: 190px; height: auto; margin-bottom: 1rem; }
+.ep-pie .ep-pie-titulo { color: #FFD200; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: .74rem; margin-bottom: .8rem; }
+.ep-pie ul { list-style: none; padding: 0; margin: 0; }
+.ep-pie li { margin-bottom: .35rem; }
+.ep-pie a { color: #fff !important; text-decoration: none; }
+.ep-pie a:hover, .ep-pie a:focus { text-decoration: underline; text-underline-offset: 3px; color: #FFD200 !important; }
+.ep-pie-base { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; border-top: 1px solid #555; padding-top: 1.5rem; margin-top: .5rem; font-size: .8rem; }
+.ep-pie-base p { margin: 0; }
+.ep-pie-base p:last-child { text-align: right; }
+.ep-pie-cep img { display: block; width: 170px; height: auto; }
+.site-footer .footer-brand-image { max-width: 90px; opacity: .7; }
+@media (max-width: 991px) { .ep-pie { grid-template-columns: 1fr 1fr; } .ep-pie-marca { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .ep-pie-base { grid-template-columns: 1fr; } .ep-pie-base p:last-child { text-align: left; } }
+
+/* 11. Banner más liviano: sin buscador, PDF como enlace de texto bajo el botón */
+@media (min-width: 992px) {
+  .ep-banner-buscar { display: none !important; }
+  .ep-banner-acciones { flex-direction: column; align-items: center; gap: .6rem; }
+  .ep-banner-boton-sec { box-shadow: none !important; padding: 0 !important; font-size: .85rem !important; text-decoration: underline !important; text-underline-offset: 3px; }
+}
+
+/* 12. Número actual con su tapa dentro del banner (pantallas anchas); abajo queda solo la descripción */
+.ep-banner-numero { display: none; }
+@media (min-width: 992px) {
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-current,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-identifier,
+  .homepage-image-behind-issue + .container-homepage-issue .homepage-issue-published,
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { display: none !important; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero {
+    display: flex; justify-content: center; align-items: flex-end; gap: 1.6rem;
+    position: relative; z-index: 3; margin: 1.6rem auto calc(var(--ep-hero) - 390px); width: 520px;
+  }
+  .ep-banner-tapa { flex: 0 0 auto; }
+  .ep-banner-tapa img { display: block; height: var(--ep-tapa); width: auto; box-shadow: 0 10px 30px rgba(0,0,0,.55); transition: transform .2s; }
+  .ep-banner-tapa:hover img { transform: translateY(-3px); }
+  .ep-banner-numero-texto { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-align: left; }
+  .ep-banner-numero-texto .ep-banner-etiqueta { display: inline-block; }
+  .ep-banner-numero-serie { font-family: "PT Serif", Georgia, serif; font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin: .2rem 0 .4rem; }
+  .ep-banner-numero-fecha { font-size: .9rem; margin-bottom: 1.1rem; opacity: .9; }
+  .ep-banner-numero-texto .ep-banner-enlace { display: block; }
+  /* abajo: sin la tapa repetida, la descripción ocupa el ancho */
+  .homepage-image-behind-issue ~ .container-homepage-issue .homepage-issue-header > .col-lg-3 { display: none; }
+  .homepage-image-behind-issue ~ .container-homepage-issue .homepage-issue-header > .col-lg-9 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* 13. Descripción de la revista a la derecha del banner; abajo ya no se repite */
+@media (min-width: 992px) {
+  .ep-banner-desc { width: 300px !important; }
+  .ep-banner-desc p { font-size: .98rem; line-height: 1.55; margin: 0 0 .9rem; }
+  .ep-banner-desc .ep-banner-enlace { display: inline-block; margin-top: 0; }
+  .homepage-image-behind-issue ~ .container-homepage-issue.ep-con-desc .homepage-issue-header { display: none; }
+}
+
+/* 14. Índice del número: lista de arriba hacia abajo (orden editorial), con títulos de sección y bloque «EP.» si falta la imagen */
+@media (min-width: 992px) {
+  .container-homepage-issue .issue-wrapper { padding-top: 4rem; }
+  .issue-wrapper > [class*="col-lg-9"] { flex: 0 0 100%; max-width: 1040px; margin-left: auto; margin-right: auto; }
+  .issue-toc-section { margin-bottom: 3.5rem; border-top: 0 !important; padding-top: 0 !important; }
+  .issue-toc-section > .issue-toc-section-title { margin: 0 0 2rem; padding-bottom: .5rem; border-bottom: 3px solid #FFD200;
+    font-size: .85rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; }
+  .issue-toc-section .article-summary { display: flex; gap: 2rem; align-items: flex-start; margin: 0 0 2.2rem; padding: 0 0 2.2rem; border-bottom: 1px solid #e6e6e6; }
+  .issue-toc-section .article-summary:last-child { border-bottom: 0; margin-bottom: 0; }
+  .issue-toc-section .article-summary-cover { flex: 0 0 260px; width: 260px; }
+  .issue-toc-section .article-summary-cover img { aspect-ratio: 3 / 2; }
+  .issue-toc-section .article-summary-body { flex: 1 1 auto; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { content: "EP."; flex: 0 0 260px; display: flex; align-items: center; justify-content: center;
+    height: 173px; background: #1B1C1E; color: #FFD200; font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 3rem; }
+  .issue-toc-section .article-summary-title { font-size: 1.35rem; line-height: 1.35; }
+  .issue-toc-section .article-summary-title a:hover, .issue-toc-section .article-summary-title a:focus { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
+}
+.issue-toc-section .article-summary-pages { white-space: nowrap; }
+
+/* 15. Botones amarillos sin borde negro (PDF y demás botones primarios del tema) */
+.btn-primary, .btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.galley-link, .obj_galley_link { border-color: transparent !important; box-shadow: none !important; }
+.btn-primary:hover, .btn-primary:focus { background-color: #1B1C1E !important; color: #FFD200 !important; }
+
+/* 16. Columna lateral de la portada: en este número, números anteriores y boletín */
+.ep-lateral { display: none; }
+@media (min-width: 992px) {
+  .container-homepage-issue .issue-wrapper { max-width: 1320px; margin-left: auto; margin-right: auto; display: flex; flex-wrap: nowrap; gap: 3.5rem; align-items: flex-start; }
+  .container-homepage-issue .issue-wrapper > [class*="col-lg-9"] { flex: 1 1 auto; max-width: none; margin: 0; padding-left: 0; }
+  .ep-lateral { display: block; flex: 0 0 280px; position: sticky; top: 1.5rem; }
+  html { scroll-behavior: smooth; }
+  .issue-toc-section { scroll-margin-top: 1.5rem; }
+}
+/* bloques de la columna: mismos estilos en todos los anchos */
+.ep-lateral-bloque { margin-bottom: 2.2rem; }
+.ep-lateral-titulo { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; padding-bottom: .5rem; border-bottom: 3px solid #FFD200; margin-bottom: .9rem; }
+.ep-lateral-secciones { list-style: none; padding: 0; margin: 0 0 .9rem; }
+.ep-lateral-secciones li { display: flex; justify-content: space-between; padding: .45rem 0; border-bottom: 1px solid #eee; font-size: .95rem; }
+.ep-lateral-secciones a { color: #1B1C1E; }
+.ep-lateral-secciones a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; }
+.ep-lateral-secciones span { color: #666; font-size: .85rem; }
+.ep-lateral-pdf, .ep-lateral-enlace { font-size: .88rem; font-weight: 600; color: #1B1C1E !important; text-decoration: underline; text-underline-offset: 3px; }
+.ep-lateral-tapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-bottom: .8rem; }
+.ep-lateral-tapas a { display: block; color: #1B1C1E; text-decoration: none; }
+.ep-lateral-tapas img { width: 100%; aspect-ratio: 17 / 24; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,.18); transition: transform .2s; }
+.ep-lateral-tapas a:hover img { transform: translateY(-2px); }
+.ep-lateral-sintapa { display: flex; align-items: center; justify-content: center; aspect-ratio: 17 / 24; background: #1B1C1E; color: #FFD200; font-size: .7rem; text-align: center; padding: .3rem; }
+.ep-lateral-num { display: block; font-size: .72rem; line-height: 1.3; color: #666; margin-top: .35rem; text-align: center; }
+.ep-lateral-suscribir p { font-size: .92rem; line-height: 1.5; margin: 0 0 .9rem; }
+/* en celular (bajo 992 px) la columna pasa debajo de los artículos, en dos columnas, sin "En este número" */
+@media (max-width: 991.98px) {
+  .ep-lateral { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 2.5rem 15px 0; }
+  .ep-lateral > .ep-lateral-bloque:nth-child(2) { display: none; }
+  .ep-lateral-scimago img { max-width: 280px; }
+}
+@media (max-width: 640px) { .ep-lateral { grid-template-columns: 1fr; } }
+
+/* 17. Páginas fusionadas: índice lateral fijo, secciones numeradas y bloques por tipo de contenido */
+.page-custom:has(.ep-pag) > .row > [class*="col-md-8"] { flex: 0 0 100%; max-width: 1180px; }
+.page-custom:has(.ep-pag) .page-header { margin-bottom: 0; }
+.page-custom:has(.ep-pag) .page-header h1 { font-size: 2.6rem; padding-bottom: .4rem; border-bottom: 4px solid #FFD200; display: inline-block; }
+.page-custom:has(.ep-pag) .page-header > div, .page-custom:has(.ep-pag) .page-header + .row > div { max-width: 1180px; flex-basis: 100%; }
+.ep-pag-bajada { font-size: 1.15rem; color: #555; margin: .2rem 0 2.5rem; max-width: 46rem; }
+.ep-pag-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+.ep-pag-indice { position: sticky; top: 1.5rem; }
+.ep-pag-indice > p { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #666; margin: 0 0 .8rem; }
+.ep-pag-indice ol { list-style: none; padding: 0; margin: 0; }
+.ep-pag-indice a { display: flex; gap: .7rem; padding: .45rem 1rem; color: #1B1C1E; text-decoration: none; font-weight: 600; font-size: .95rem; }
+.ep-pag-indice a span { color: #6b5a00; font-variant-numeric: tabular-nums; font-size: .8rem; padding-top: .12rem; }
+.ep-pag-indice a:hover, .ep-pag-indice a:focus { background: #fffbe6; }
+.ep-pag-sec { scroll-margin-top: 1.5rem; padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid #e6e6e6; }
+.ep-pag-sec:last-child { border-bottom: 0; }
+.ep-pag-sec > header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.4rem; }
+.ep-pag-num { font-size: 1rem; font-weight: 400; color: #1B1C1E; line-height: 1; letter-spacing: .08em; padding-bottom: .35rem; border-bottom: 3px solid #FFD200; font-variant-numeric: tabular-nums; }
+.ep-pag-sec > header h2 { font-size: 1.75rem; margin: 0; }
+.ep-pag-lead { font-family: "Fira Sans", sans-serif; font-size: 1.3rem; line-height: 1.55; }
+.ep-sub { font-size: 1.15rem; margin: 2rem 0 1rem; }
+/* cifras de la revista */
+.ep-datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #1B1C1E; border: 1px solid #1B1C1E; margin: 1.8rem 0; }
+.ep-dato { background: #FFD200; padding: 1.1rem 1rem; }
+.ep-dato strong { display: block; font-family: "Fira Sans", sans-serif; font-size: 1.5rem; line-height: 1.1; }
+.ep-dato span { font-size: .82rem; }
+/* tarjetas de secciones */
+.ep-tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+.ep-tarjeta, .ep-decision { border: 1px solid #e3e3e3; border-top: 4px solid #1B1C1E; padding: 18px 20px 16px; background: #fff; }
+.ep-tarjeta { display: flex; flex-direction: column; align-items: flex-start; }
+.ep-tarjeta h3 { font-size: 1.15rem; margin: 0 0 8px; }
+.ep-tarjeta-meta { display: inline-block; font-size: .75rem; font-weight: 700; background: #FFD200; padding: .1rem .5rem; margin-bottom: .6rem; }
+.ep-tarjeta p { font-size: .95rem; margin-bottom: .5rem; }
+.ep-pag details > summary { cursor: pointer; font-weight: 600; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+/* indexaciones */
+.ep-indices { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.ep-indices li { border: 1px solid #1B1C1E; padding: .9rem .6rem; text-align: center; font-weight: 700; font-size: .95rem; }
+.ep-indices li:first-child { background: #1B1C1E; color: #FFD200; }
+/* personas */
+.ep-personas { list-style: none; padding: 0; display: grid; gap: 1.6rem 1.4rem; }
+.ep-personas-equipo { grid-template-columns: repeat(2, 1fr); }
+.ep-personas-comite { grid-template-columns: repeat(3, 1fr); }
+.ep-persona { display: flex; gap: 1rem; align-items: flex-start; }
+.ep-persona img, .ep-persona-ini { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; filter: grayscale(1); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #FFD200; }
+.ep-personas-equipo .ep-persona img { width: 108px; height: 108px; }
+.ep-persona:hover img { filter: none; }
+.ep-persona-ini { display: flex; align-items: center; justify-content: center; background: #FFD200; font-weight: 700; }
+.ep-persona-nombre { font-weight: 700; font-size: 1.02rem; margin: .3rem 0 .15rem; }
+.ep-persona-cargo { font-size: .86rem; color: #555; margin: 0 0 .45rem; line-height: 1.35; }
+.ep-orcid { display: inline-block; font-size: .62rem; font-weight: 700; color: #1B1C1E !important; background: #A6CE39; border-radius: 50%; width: 1.25rem; height: 1.25rem; line-height: 1.25rem; text-align: center; text-decoration: none !important; vertical-align: middle; margin-left: .25rem; }
+.ep-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.ep-chips li { font-size: .72rem; background: #f3f3f3; padding: .12rem .5rem; border-radius: 2px; }
+/* llamado, documentos, lista de chequeo y botones */
+.ep-aviso { background: #f7f7f5; color: #333; padding: 28px 32px 30px; }
+.ep-aviso-tit { font-family: "PT Serif", Georgia, serif; font-size: 1.35rem; color: #1B1C1E; }
+.ep-boton { display: inline-block; background: #FFD200; color: #1B1C1E !important; font-weight: 700; padding: .7rem 1.4rem; text-decoration: none !important; margin-top: .4rem; }
+.ep-boton:hover, .ep-boton:focus-visible { background: #1B1C1E; color: #fff !important; }
+.ep-docs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+.ep-docs a { display: flex; align-items: center; gap: .9rem; border: 1px solid #ddd; padding: .9rem 1rem; color: #1B1C1E; text-decoration: none; height: 100%; }
+.ep-docs a:hover { border-color: #1B1C1E; background: #fffbe6; }
+.ep-doc-tipo { flex: 0 0 auto; background: #1B1C1E; color: #FFD200; font-size: .7rem; font-weight: 700; padding: .5rem .4rem; min-width: 3rem; text-align: center; }
+.ep-doc-tit { flex: 1; font-weight: 600; line-height: 1.3; }
+.ep-doc-acc { font-size: .8rem; text-decoration: underline; }
+.ep-check, .ep-pasos { list-style: none; padding: 0; counter-reset: ep; }
+.ep-check li, .ep-pasos li { position: relative; padding: .7rem 0 .7rem 3rem; border-bottom: 1px solid #eee; counter-increment: ep; }
+.ep-check li::before { content: "✓"; position: absolute; left: 0; top: .7rem; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; background: #FFD200; font-weight: 700; }
+.ep-pasos li { border-bottom: 0; }
+.ep-pasos li::before { content: counter(ep); position: absolute; left: 0; top: .55rem; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; background: #1B1C1E; color: #FFD200; font-weight: 700; font-size: .85rem; }
+.ep-decisiones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+/* revisores por año */
+.ep-anio { border-top: 1px solid #ddd; }
+.ep-anio:last-child { border-bottom: 1px solid #ddd; }
+.ep-pag .ep-anio > summary { display: flex; justify-content: space-between; padding: .9rem 0; list-style: none; text-decoration: none; font-family: "PT Serif", Georgia, serif; font-size: 1.25rem; }
+.ep-anio > summary::-webkit-details-marker { display: none; }
+.ep-anio > summary::after { content: "+"; font-family: sans-serif; font-weight: 700; margin-left: 1rem; }
+.ep-anio[open] > summary::after { content: "–"; }
+.ep-anio-n { margin-left: auto; font-family: sans-serif; font-size: .8rem; color: #666; align-self: center; }
+.ep-lista-col { columns: 2; column-gap: 2.5rem; font-size: .88rem; padding-left: 1.1rem; margin-bottom: 1.2rem; }
+.ep-lista-col li { break-inside: avoid; margin-bottom: .3rem; }
+@media (max-width: 991px) {
+  .ep-pag-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .ep-pag-indice { position: static; }
+  .ep-personas-comite { grid-template-columns: repeat(2, 1fr); }
+  .ep-datos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .ep-tarjetas, .ep-docs, .ep-decisiones, .ep-personas-equipo, .ep-personas-comite { grid-template-columns: 1fr; }
+  .ep-lista-col { columns: 1; }
+}
+.page-custom:has(.ep-pag) .page-header { justify-content: flex-start !important; text-align: left; border-bottom: 0; }
+.page-custom:has(.ep-pag) .page-header h1 { margin-bottom: .6rem; }
+.page-custom:has(.ep-pag) > .row { justify-content: flex-start !important; }
+.page-content .ep-pag-lead { font-family: "Fira Sans", sans-serif; font-size: 1.3rem; line-height: 1.55; }
+.page-custom:has(.ep-pag) .page-header { padding-bottom: 0; margin-bottom: 0; }
+.ep-pag-indice a.activo { background: #FFD200; }
+.ep-pag-indice a.activo span { color: #1B1C1E; }
+/* contacto dentro de Sobre la revista */
+.ep-contacto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1B1C1E; border: 1px solid #1B1C1E; }
+.ep-contacto > div { background: #fff; padding: 1.2rem 1.3rem; }
+.ep-contacto > div:first-child { background: #FFD200; }
+.ep-contacto p { margin: 0 0 .4rem; font-size: .95rem; }
+.ep-contacto-tit { font-size: .72rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+@media (max-width: 760px) { .ep-contacto { grid-template-columns: 1fr; } }
+/* menú de tres entradas: más aire entre ellas */
+@media (min-width: 992px) { #primaryNav-container .navbar-nav, .main-header .navbar-nav { justify-content: center; gap: 3.5rem; } }
+.ep-contacto a { color: #1B1C1E !important; text-decoration: underline; }
+@media (min-width: 992px) {
+  #primaryNav { justify-content: center !important; gap: 4rem; }
+  #primaryNav > .nav-item { flex: 0 0 auto !important; }
+}
+/* lupa de búsqueda en el menú */
+#primaryNav .nmi_type_search > a { font-size: 0; width: 2.4rem; height: 2.4rem; padding: 0 !important; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: no-repeat center / 1.15rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E"); }
+#primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus { background-color: #FFD200; }
+@media (max-width: 991px) { #primaryNav .nmi_type_search > a { font-size: inherit; width: auto; height: auto; background: none; border-radius: 0; } }
+@media (min-width: 992px) { #primaryNav { align-items: center; } #primaryNav .nmi_type_search > a { margin-top: -2px; } }
+
+/* 18. Buscador desplegable en el menú */
+#primaryNav .ep-buscar { position: relative; }
+.ep-buscar-panel { display: none; position: absolute; right: 0; top: calc(100% + .6rem); z-index: 50; width: 380px; background: #fff; border-top: 4px solid #FFD200; box-shadow: 0 12px 30px rgba(0,0,0,.18); padding: 1rem; text-align: left; }
+.ep-buscar.abierto .ep-buscar-panel { display: block; }
+.ep-buscar.abierto > a { background-color: #FFD200 !important; }
+.ep-buscar-panel form { display: flex; gap: .4rem; }
+.ep-buscar-panel input { flex: 1; border: 1px solid #1B1C1E; padding: .55rem .7rem; font-size: .95rem; min-width: 0; }
+.ep-buscar-panel input:focus { outline: 2px solid #FFD200; outline-offset: 0; }
+.ep-buscar-panel button { border: 0; background: #1B1C1E; color: #FFD200; font-weight: 700; padding: 0 1rem; }
+.ep-buscar-avanzada { display: inline-block; margin-top: .7rem; font-size: .82rem; color: #1B1C1E !important; text-decoration: underline !important; text-underline-offset: 3px; text-transform: none; }
+
+/* 19. Páginas simples (Online First, Números especiales, Audiovisual) y número */
+.page-custom:has(.ep-pag-simple) > .row > [class*="col-md-8"] { max-width: 920px; }
+.ep-of { list-style: none; padding: 0; margin: 0; }
+.ep-of li { padding: 1.4rem 0; border-bottom: 1px solid #e6e6e6; }
+.ep-of-sec { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #666; }
+.ep-of h3 { font-size: 1.3rem; line-height: 1.35; margin: .3rem 0 .35rem; }
+.ep-of h3 a { color: #1B1C1E; text-decoration: none; }
+.ep-of h3 a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
+.ep-of-aut { color: #555; font-size: .92rem; margin: 0 0 .4rem; }
+.ep-of-mas { font-size: .85rem; font-weight: 600; color: #1B1C1E !important; }
+.ep-esp { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e6e6e6; }
+.ep-esp-img img { width: 100%; height: auto; display: block; }
+.ep-esp-tapa { aspect-ratio: 5 / 4; background: #3a3a3c; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem 2rem; font-family: "PT Serif", Georgia, serif; }
+.ep-esp-tapa span { color: #FFD200; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; }
+.ep-esp-tapa strong { font-size: 2rem; line-height: 1.1; margin: .6rem 0; background: #FFD200; color: #1B1C1E; padding: .2rem .5rem; align-self: flex-start; }
+.ep-esp-tapa em { font-style: normal; font-size: .8rem; opacity: .8; }
+.ep-esp-num { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #666; margin: 0; }
+.ep-esp h2 { font-size: 1.6rem; margin: .3rem 0 .7rem; }
+.ep-av { list-style: none; padding: 0; margin: 0; }
+.ep-av a { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e6e6e6; color: #1B1C1E !important; text-decoration: none !important; }
+.ep-av a:hover { background: #fffbe6; }
+.ep-av-play { width: 3rem; height: 3rem; border-radius: 50%; background: #1B1C1E; position: relative; }
+.ep-av-play::after { content: ""; position: absolute; left: 1.2rem; top: .95rem; border-style: solid; border-width: .55rem 0 .55rem .9rem; border-color: transparent transparent transparent #FFD200; }
+.ep-av-tit { font-weight: 600; font-size: 1.05rem; }
+.ep-av-dur { font-size: .85rem; color: #666; font-variant-numeric: tabular-nums; }
+.page-issue-details { margin-bottom: 2.5rem; }
+@media (max-width: 640px) { .ep-esp { grid-template-columns: 1fr; } }
+.ep-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#primaryNav .nmi_type_search > a, #primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus, .ep-buscar.abierto > a {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: center !important; background-size: 1.15rem !important; }
+.page-issue .issue-wrapper { margin-top: 2.5rem !important; }
+.ep-buscar-panel input::placeholder { color: #666; opacity: 1; }
+
+/* 20. Columna lateral: indexaciones, métricas y suscripción */
+.ep-lateral-metricas { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #1B1C1E; border: 1px solid #1B1C1E; margin: 0 0 .8rem; }
+.ep-lateral-metricas > div { background: #FFD200; padding: .6rem .7rem; }
+.ep-lateral-metricas dd { margin: 0; font-family: "Fira Sans", sans-serif; font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+.ep-lateral-metricas dt { font-size: .7rem; font-weight: 600; }
+.ep-lateral-precios { margin: 0 0 1rem; }
+.ep-lateral-precios > div { display: flex; justify-content: space-between; border-bottom: 1px dashed #ccc; padding: .3rem 0; font-size: .88rem; }
+.ep-lateral-precios dt { font-weight: 400; } .ep-lateral-precios dd { margin: 0; font-weight: 700; }
+/* página de suscripción */
+.ep-planes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.ep-plan { border: 1px solid #1B1C1E; padding: 1.4rem 1.2rem; text-align: center; }
+.ep-plan-destacado { background: #FFD200; }
+.ep-plan h3 { font-size: 1.2rem; margin: .2rem 0 .6rem; }
+.ep-plan p { margin: 0; }
+.ep-plan-dur { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.ep-plan-precio { font-family: "Fira Sans", sans-serif; font-size: 1.8rem; font-weight: 700; }
+.ep-plan-usd { font-size: .85rem; color: #555; min-height: 1.3em; }
+.ep-plan-num { font-size: .85rem; margin-top: .5rem !important; }
+.ep-cuenta { margin-top: 1.5rem; }
+@media (max-width: 640px) { .ep-planes { grid-template-columns: 1fr; } }
+.page-content .ep-plan .ep-plan-precio { font-family: "Fira Sans", sans-serif; font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.page-content .ep-plan .ep-plan-dur { font-size: .72rem; }
+.ep-lateral-scimago { display: block; margin: 0 0 1rem; border: 1px solid #e3e3e3; }
+.ep-lateral-scimago img { display: block; width: 100%; height: auto; }
+
+/* 21. Banner: los tres bloques (llamado, número y descripción) centrados en altura
+       en el espacio entre el menú y la franja inferior, sea cual sea el alto de la pantalla */
+:root { --ep-hero: max(520px, calc(100vh - 237px)); --ep-banda: calc(var(--ep-hero) - 120px); --ep-tapa: 300px; --ep-ajuste-lados: 0px; }
+@media (min-width: 992px) {
+  .ep-banner-lados { top: calc(var(--ep-banda) / 2 - 16px); }
+  .ep-banner-llamado, .ep-banner-index { transform: translateY(-50%); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero {
+    align-items: center;
+    margin-top: calc(var(--ep-banda) / 2 - 64px - var(--ep-tapa) / 2);
+    margin-bottom: calc(var(--ep-hero) - var(--ep-banda) / 2 + 32px - var(--ep-tapa) / 2);
+  }
+}
+
+/* 22. Página de artículo: título más visible */
+@media (min-width: 992px) { .article-details-fulltitle { font-size: 2.1rem; line-height: 1.25; max-width: 52rem; margin-left: auto; margin-right: auto; } }
+.ep-lateral .ep-banner-boton { display: inline-block; background: #FFD200; color: #1B1C1E !important; font-weight: 700; padding: .6rem 1.2rem; text-decoration: none !important; font-size: .95rem; }
+.ep-lateral .ep-banner-boton:hover { background: #1B1C1E; color: #FFD200 !important; }
+.ep-lateral-scimago { max-width: 280px; }
+.ep-of li.ep-of-con-imagen { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: start; }
+.ep-of-img img { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .ep-of li.ep-of-con-imagen { grid-template-columns: 1fr; } }
+/* miniaturas de los videos */
+.ep-av a:has(.ep-av-mini) { grid-template-columns: 200px 1fr auto; gap: 1.4rem; }
+.ep-av-mini { position: relative; display: block; }
+.ep-av-mini img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.ep-av-mini .ep-av-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+@media (max-width: 640px) { .ep-av a:has(.ep-av-mini) { grid-template-columns: 120px 1fr; } .ep-av a:has(.ep-av-mini) .ep-av-dur { grid-column: 2; } }
+
+/* 23. Accesibilidad: enlaces del contenido en negro con subrayado amarillo (el dorado sobre blanco no tenía contraste) */
+a { color: #1B1C1E; }
+:is(p, li, dd, small, td) > a:not([class]) { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:is(p, li, dd, small, td) > a:not([class]):hover, :is(p, li, dd, small, td) > a:not([class]):focus { color: #000; text-decoration-color: #1B1C1E; }
+.ep-docs a, .ep-av a, .ep-lateral a, .ep-pag-indice a, .ep-pie a, .ep-lateral-tapas a { text-decoration: none !important; }
+.ep-pie a:hover { text-decoration: underline !important; }
+.search-filters label, .page-search label { color: #555; }
+.issue-toc-section > :is(h2, h3) { color: #1B1C1E; }
+.csl-entry a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 991px) {
+  #primaryNav .nmi_type_search > a, #primaryNav .nmi_type_search > a:hover, #primaryNav .nmi_type_search > a:focus { background-image: none !important; font-size: inherit; width: auto; height: auto; justify-content: flex-start; border-radius: 0; padding: 7px !important; font-size: 14px !important; }
+}
+
+/* 24. Foco visible al navegar con el teclado */
+:focus-visible { outline: 3px solid #1B1C1E !important; outline-offset: 2px; box-shadow: 0 0 0 6px #FFD200 !important; }
+.ep-pie :focus-visible, .ep-banner-lados :focus-visible, .ep-banner-numero :focus-visible { outline-color: #FFD200 !important; box-shadow: none !important; }
+
+/* 25. Compartir el artículo */
+.ep-compartir ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.ep-compartir a, .ep-compartir button { display: flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #1B1C1E; border: 0; padding: 0; cursor: pointer; text-decoration: none !important; }
+.ep-compartir svg { width: 1.1rem; height: 1.1rem; fill: #fff; }
+.ep-compartir a:hover, .ep-compartir button:hover, .ep-compartir a:focus-visible, .ep-compartir button:focus-visible { background: #FFD200; }
+.ep-compartir a:hover svg, .ep-compartir button:hover svg, .ep-compartir a:focus-visible svg, .ep-compartir button:focus-visible svg { fill: #1B1C1E; }
+.ep-compartir-aviso { font-size: .8rem; min-height: 1.2em; margin: .4rem 0 0; }
+
+/* 26. Cuarta revisión visual */
+/* Títulos de las páginas de OJS (archivo, contacto, entrar, registrarse, envíos, búsqueda) con el mismo estilo que las páginas propias */
+.page-header { text-align: left; }
+.row.page-header { justify-content: flex-start !important; }
+.page-header > [class*="col"] { flex: 0 0 100%; max-width: 1180px; }
+.page-header h1 { font-size: 2.3rem; display: inline-block; padding-bottom: .4rem; border-bottom: 4px solid #FFD200; text-align: left; }
+.page-issue .page-header, .page-issue .row.page-header { justify-content: center !important; text-align: center; }
+.page-issue .page-header h1 { border-bottom: 0; padding-bottom: 0; font-size: 2rem; }
+.page-header h1 { margin-bottom: .6rem; }
+/* avisos amarillos de OJS: enlaces legibles */
+.alert a, .alert-primary a, .alert-warning a, .cmp_notification a { color: #1B1C1E !important; text-decoration: underline !important; font-weight: 700; }
+/* botón "Ver todos los números" de la portada con el estilo de la revista */
+.homepage-issue-archive-link, .container-homepage-issue .btn-secondary, a.btn.btn-secondary { background: #fff; color: #1B1C1E !important; border: 2px solid #1B1C1E; border-radius: 0; font-weight: 700; padding: .55rem 1.2rem; }
+.homepage-issue-archive-link:hover, .container-homepage-issue .btn-secondary:hover, a.btn.btn-secondary:hover { background: #FFD200; border-color: #FFD200; }
+/* celular y tablet: menos aire entre la foto y el número, botones del número visibles, descripción breve */
+@media (max-width: 991.98px) {
+  .homepage-image-behind-issue + .container-homepage-issue { margin-top: 0; }
+  .homepage-issue-current { margin-top: 1.2rem !important; }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-acciones { display: flex !important; justify-content: center; gap: .6rem; flex-wrap: wrap; margin: .2rem 0 1.4rem; }
+  .ep-banner-acciones .ep-banner-boton { display: inline-block; background: #FFD200; color: #1B1C1E !important; font-weight: 700; padding: .6rem 1.1rem; text-decoration: none !important; }
+  .ep-banner-acciones .ep-banner-boton-sec { background: #fff; border: 2px solid #1B1C1E; padding: calc(.6rem - 2px) 1.1rem; }
+  .homepage-journal-description p:nth-of-type(n+2) { display: none; }
+}
+/* archivo en el celular: dos tapas por fila */
+@media (max-width: 575px) {
+  .page-archives .row.justify-content-around > [class*="col"] { flex: 0 0 50%; max-width: 50%; }
+}
+.page-header + .row .page-content, .page-header ~ .row > [class*="col"] > .page-content { border-top: 0; }
+label a:not([class]), .form-check a:not([class]) { font-weight: 700; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a.login, .form-group-login a, .form-group-register a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+
+/* 27. Índice con más aire: contenedor más ancho, imagen más grande, título arriba y autores debajo, páginas junto al PDF */
+@media (min-width: 1500px) { .container-homepage-issue { max-width: 1440px; } .container-homepage-issue .issue-wrapper { max-width: 1416px; } }
+@media (min-width: 992px) {
+  .issue-toc-section .article-summary { gap: 2.4rem; align-items: center; margin-bottom: 2.6rem; padding-bottom: 2.6rem; }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 300px; width: 300px; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { height: 200px; }
+  .issue-toc-section .article-summary-title { font-size: 1.5rem; line-height: 1.3; margin-bottom: .45rem; }
+}
+.article-summary-authors { color: #555; font-size: .95rem; margin: 0 0 .9rem; }
+.article-summary-galleys { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
+.article-summary-galleys .article-summary-pages { font-size: .82rem; color: #555; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 28. Página del artículo: sin la caja gris angosta, resumen a ancho de lectura, PDF arriba, datos en una línea */
+@media (min-width: 992px) {
+  .page-article .article-meta-mobile { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1rem; }
+  .page-article .article-details-issue-identifier { order: 1; width: auto; }
+  .page-article .article-details-issue-section { order: 2; width: auto; }
+  .page-article .article-details-published { order: 3; width: auto; }
+  .page-article .article-details-fulltitle { order: 4; flex: 0 0 100%; max-width: 60rem; font-size: 2.4rem; line-height: 1.22; margin: 1rem 0 1.2rem; }
+  .page-article .authors-string { order: 5; flex: 0 0 100%; }
+  .page-article .article-details-issue-identifier, .page-article .article-details-issue-section, .page-article .article-details-published { font-size: .85rem; margin: 0; }
+  .page-article .article-details-issue-section::before, .page-article .article-details-published::before { content: "·"; margin-right: 1rem; color: #999; }
+  .page-article .article-details-issue-section { text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: #1B1C1E; }
+}
+.page-article .page-header { margin-bottom: 1.5rem; border-bottom: 1px solid #e6e6e6; padding-bottom: 1.5rem; }
+.page-article .authors-string { font-size: 1.05rem; }
+.page-article .article-details-main { background: transparent; padding: 0; display: flex; flex-direction: column; }
+.page-article .article-details-galleys { order: -1; margin: 0 0 1.8rem; padding: 0; }
+.page-article .article-details-galleys .btn, .page-article .article-details-galleys a { font-size: 1rem; padding: .7rem 1.6rem; }
+.page-article .article-details-abstract { padding: 0; margin: 0; max-width: 50rem; }
+.page-article .article-details-abstract p { font-size: 1.06rem; line-height: 1.75; }
+.page-article .article-details-heading { font-family: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; padding-bottom: .5rem; border-bottom: 3px solid #FFD200; margin-bottom: .9rem; }
+.page-article .article-details-sidebar .article-details-block, .page-article .article-details-sidebar .item { margin-bottom: 2rem; }
+.page-article .article-details-cover img { width: 100%; height: auto; }
+.page-article .article-details-keywords-value { line-height: 1.7; }
+.page-article .article-details-main > .article-details-galleys { margin: 0 0 2.2rem !important; }
+.page-article .article-details-cover, .page-article .article-details-cover img { width: 100% !important; max-width: 100% !important; }
+.page-article .article-details-issue-identifier a { color: #555; }
+
+/* 29. Referencias al final del artículo: sangría francesa (APA), letra algo menor, separadas del resumen */
+.page-article .article-details-references { max-width: 50rem; margin-top: 2.8rem; padding-top: 2rem; border-top: 1px solid #e6e6e6; }
+.page-article .article-details-references-value { font-size: .92rem; line-height: 1.6; }
+.page-article .article-details-references-value p { padding-left: 2em; text-indent: -2em; margin: 0 0 .6rem; }
+.page-article .article-details-references-value a { word-break: break-all; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* 30. Palabras clave debajo del resumen */
+.page-article .article-details-main > .article-details-keywords { max-width: 50rem; margin: 1.6rem 0 0; }
+.ep-palabras-clave { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ep-palabras-clave li { border: 1px solid #1B1C1E; padding: .25rem .7rem; font-size: .88rem; }
+
+/* 31. Autores con institución y ORCID siempre visibles */
+.page-article .article-details-authors { order: 5; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: .9rem 2.4rem; margin: .2rem 0 0; }
+.page-article .ep-autor { display: block !important; margin: 0; padding: 0; border: 0; }
+.page-article .ep-autor-nombre { display: block !important; font-size: 1.08rem; font-weight: 600; color: #1B1C1E; }
+.page-article .article-details-author-affiliation { font-size: .9rem; color: #555; margin-top: .1rem; }
+.page-article .article-details-bio-toggle { background: none; border: 0; padding: 0; font-size: .82rem; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; color: #1B1C1E; margin-top: .2rem; }
+.page-article .ep-autor .ep-orcid { margin-left: .35rem; }
+
+/* 32. DOI en vez de páginas (lista) y al lado del PDF (artículo) */
+.article-summary-galleys { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; }
+.article-summary-doi { font-size: .82rem; color: #444; text-decoration: none; word-break: break-all; }
+.article-summary-doi:hover, .article-summary-doi:focus-visible { color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD400; }
+.page-article .article-details-galleys-btm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; }
+.page-article .article-details-galleys a.ep-doi { padding: 0; font-size: .92rem; color: #1B1C1E; background: none; border: 0; text-decoration: none; text-decoration-color: #FFD400; text-underline-offset: 3px; word-break: break-all; }
+.page-article .article-details-galleys a.ep-doi span { font-weight: 700; letter-spacing: .04em; margin-right: .25rem; }
+.page-article .article-details-galleys a.ep-doi:hover, .page-article .article-details-galleys a.ep-doi:focus-visible { text-decoration: underline; text-decoration-color: #FFD400; }
+
+/* 33. Índice compacto en la portada y en los números (pedido de la editora): imagen de 200 px, menos aire, PDF más chico */
+@media (min-width: 992px) {
+  .issue-toc-section .article-summary { gap: 1.6rem; align-items: center; margin-bottom: 1.3rem; padding-bottom: 1.3rem; }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 200px; width: 200px; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { height: 133px; }
+  .issue-toc-section .article-summary-title { font-size: 1.25rem; line-height: 1.3; margin-bottom: .3rem; }
+}
+.issue-toc-section .article-summary-authors { font-size: .9rem; margin: 0 0 .55rem; }
+.issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link { padding: .3rem .9rem; font-size: .85rem; min-height: 0; }
+
+/* 34. Un solo bloque PDF/DOI también en celulares (el del tema base quedaba duplicado y encima del segundo autor) */
+.page-article .article-details-galleys-sidebar { display: none !important; }
+.page-article .article-details-galleys-btm { display: flex !important; }
+@media (max-width: 991.98px) {
+  /* en celular la columna de datos es vertical: el 100% de "flex" estiraba la altura de los autores */
+  .page-article .article-details-authors { flex: 0 0 auto; align-content: flex-start; }
+}
+
+/* 35. Comentarios de Aldo (16-12): líneas del banner alineadas, Registrarse/Entrar visibles como el idioma, «Número actual» antes del índice */
+@media (min-width: 992px){ .ep-banner-llamado, .ep-banner-index { transform: none; } .ep-banner-lados { top: calc(var(--ep-banda) / 2 - 111px + var(--ep-ajuste-lados)); } }
+@media (min-width: 992px) {
+  #languageLargeNav > .btn, #userNav .nav-link {
+    font-size: .85rem !important; font-weight: 600; letter-spacing: .02em; color: #1B1C1E !important;
+    border: 1.5px solid #1B1C1E; border-radius: 0; padding: .4rem .95rem !important; line-height: 1.2; background: transparent; text-decoration: none !important;
+  }
+  #languageLargeNav > .btn:hover, #userNav .nav-link:hover { background: #1B1C1E; color: #FFD200 !important; }
+  #languageLargeNav > .btn::before { content: ""; display: inline-block; width: 15px; height: 15px; margin-right: .45rem; vertical-align: -3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E") no-repeat center/contain; }
+  #languageLargeNav > .btn:hover::before { filter: invert(80%) sepia(80%) saturate(1000%) hue-rotate(0deg); }
+  #userNav { gap: .5rem; }
+  #userNav .nmi_type_user_register .nav-link { background: #FFD200; border-color: #FFD200; }
+  #userNav .nmi_type_user_register .nav-link:hover { background: #1B1C1E; border-color: #1B1C1E; }
+}
+.ep-num-actual { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.2rem; margin: 0 0 2.6rem; }
+.ep-num-actual-etiqueta { flex: 0 0 100%; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b5a00; }
+.ep-num-actual h2.ep-num-actual-titulo { margin: 0 !important; padding: 0; font-family: "PT Serif", Georgia, serif; font-size: 2.2rem; font-weight: 400; line-height: 1.15; }
+.ep-num-actual-titulo a { color: #1B1C1E; text-decoration: none; }
+.ep-num-actual-titulo a:hover { text-decoration: underline; text-decoration-color: #FFD200; }
+.ep-num-actual-ver { font-size: .9rem; font-weight: 600; color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
+@media (max-width: 991.98px) { .ep-num-actual { margin: 1.5rem 0 1.8rem; } .ep-num-actual-titulo { font-size: 1.7rem; } }
+
+
+
+/* 36. El banner de tres bloques también en notebooks (992–1399 px): mismo diseño, columnas y letra más chicas.
+       Antes, bajo 1400 px aparecía el diseño base con el recuadro blanco encima de la foto. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  /* el tema base solo pone la foto detrás del contenido desde 1200 px */
+  .homepage-image-behind-issue { position: absolute; z-index: -1; width: 100%; overflow: hidden; }
+  .homepage-image-behind-issue:after { content: ""; position: absolute; inset: 0; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .homepage-image-behind-issue img { width: 100% !important; height: 100% !important; object-fit: cover; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) { .ep-banner-acciones { display: none !important; } }
+/* en celular el número y su portada ya están arriba: no repetir el título «Número actual» sobre el índice */
+@media (max-width: 991.98px) { .ep-num-actual { display: none; } }
+
+/* 37. Banner adaptativo. Referencia: la pantalla del editor (1512 px de ancho). Ahí se ve con los tamaños de diseño;
+       en pantallas más angostas todo se achica de forma continua hasta 1024 px. Sobre 1512 px no crece. */
+@media (min-width: 992px) {
+  :root { --ep-tapa: clamp(220px, calc(52.13px + 16.393vw), 300px); --ep-ajuste-lados: clamp(0px, calc(18.59px + -1.230vw), 6px); --ep-hero: max(510px, calc(100vh - 237px)); --ep-hero-b: var(--ep-hero); --ep-k: 1; --ep-sube: 0px; }
+  .ep-banner-lados, .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { --ep-hero: var(--ep-hero-b); --ep-banda: calc(var(--ep-hero-b) - 120px - 2 * var(--ep-sube)); zoom: var(--ep-k); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { top: calc(50px - 50px / var(--ep-k)); }
+  .ep-banner-llamado { width: clamp(170px, calc(23.11px + 14.344vw), 240px); }
+  .ep-banner-llamado p { font-size: clamp(16px, calc(4.25px + 1.148vw), 21.6px); }
+  .ep-banner-desc { width: clamp(200px, calc(-9.84px + 20.492vw), 300px) !important; }
+  .ep-banner-desc p { font-size: clamp(12.8px, calc(6.76px + 0.590vw), 15.68px); }
+  .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { width: clamp(380px, calc(86.23px + 28.689vw), 520px); gap: clamp(18px, calc(2.05px + 1.557vw), 25.6px); }
+  .ep-banner-numero-serie { font-size: clamp(21.6px, calc(3.13px + 1.803vw), 30.4px); }
+  .ep-banner-franja ul { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(11.2px, calc(7.17px + 0.393vw), 13.12px); letter-spacing: .03em; gap: 0 clamp(9.6px, calc(-23.97px + 3.279vw), 25.6px); }
+  .ep-banner-franja li + li:before { margin-right: clamp(9.6px, calc(-23.97px + 3.279vw), 25.6px); }
+}
+
+/* 38. Toda la web adaptativa desde la pantalla de referencia (1512 px): títulos, imágenes del índice y ancho del contenido
+       se achican de forma continua hasta 992 px. Bajo 992 px rige el diseño de celular. */
+@media (min-width: 992px) {
+  /* contenedores proporcionales a la pantalla de referencia: 1320 de 1512 px (y 1440 en la portada), sin saltos en 1200 y 1400 px */
+  .container { max-width: min(1320px, 87.3vw) !important; }
+  .container-homepage-issue { max-width: min(1440px, 95.2vw) !important; }
+  .ep-compartir ul { flex-wrap: nowrap; gap: clamp(3px, calc(-5.01px + 0.808vw), 7.2px); }
+  .ep-compartir a, .ep-compartir button { width: clamp(30px, calc(13.98px + 1.615vw), 38.4px); height: clamp(30px, calc(13.98px + 1.615vw), 38.4px); flex: 0 0 auto; }
+  .container-homepage-issue .issue-wrapper { max-width: 100%; }
+  .page-header h1 { font-size: clamp(30px, calc(17.03px + 1.308vw), 36.8px); }
+  .page-custom:has(.ep-pag) .page-header h1 { font-size: clamp(33px, calc(16.59px + 1.654vw), 41.6px); }
+  .page-issue .page-header h1 { font-size: clamp(27px, calc(17.46px + 0.962vw), 32px); }
+  .page-article .article-details-fulltitle { font-size: clamp(31px, calc(16.88px + 1.423vw), 38.4px); }
+  .issue-toc-section .article-summary-title { font-size: clamp(17.6px, calc(13.02px + 0.462vw), 20px); }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: clamp(170px, calc(112.77px + 5.769vw), 200px); width: clamp(170px, calc(112.77px + 5.769vw), 200px); }
+  .issue-toc-section .article-summary:not(.has-cover)::before { height: clamp(113px, calc(74.85px + 3.846vw), 133px); }
+  .ep-num-actual h2.ep-num-actual-titulo { font-size: clamp(28px, calc(14.26px + 1.385vw), 35.2px); }
+  .ep-pag-sec > header h2 { font-size: clamp(24px, calc(16.37px + 0.769vw), 28px); }
+  .ep-seccion-pagina > h2, .ep-esp h2 { font-size: clamp(22px, calc(15.13px + 0.692vw), 25.6px); }
+  .ep-sub { font-size: clamp(16.8px, calc(13.75px + 0.308vw), 18.4px); }
+}
+@media (min-width: 992px) and (max-width: 1010px) { .ep-compartir ul { gap: 2px; } }
+@media (min-width: 992px) {
+  .ep-lateral { flex-basis: clamp(210px, calc(76.46px + 13.462vw), 280px); }
+  .container-homepage-issue .issue-wrapper { gap: clamp(28px, calc(-25.42px + 5.385vw), 56px); }
+}
+
+/* 39. Escala general: la letra base (y todo lo que se mide en rem) baja de 16 px en la pantalla de referencia (1512 px)
+       a 14 px en 992 px, para que en notebooks se vea como en la referencia, solo más chico. No baja de 14 px para que se siga leyendo bien. */
+@media (min-width: 992px) {
+  html { font-size: clamp(14px, calc(10.18px + 0.385vw), 16px); }
+  header .navbar-brand img, .pkp_site_name img, header a img.img-fluid { width: clamp(290px, calc(179.35px + 11.154vw), 348px); height: auto; }
+}
+/* buscador: títulos con contraste suficiente también cuando la letra se achica */
+.page-search h2 { color: #1B1C1E; }
+
+/* 40. Misma escala en todas las páginas: en computadores, la página se dibuja con las medidas de una pantalla de 1693 px
+       de ancho y el navegador la achica en bloque según el ANCHO de la ventana (script epZoom del plugin): 89 % en la pantalla
+       del editor (1512 px), entre 85 % y 100 % en las demás.
+       El alto de la ventana solo cambia la altura de la foto de la portada (--ep-hero), nunca la escala: así el logo, el menú
+       y la letra no saltan al pasar de la portada a otra página.
+       Estas reglas fijan los tamaños adaptativos en su valor de referencia mientras rige el zoom. */
+@media (min-width: 992px) {
+  html.ep-zoom { --ep-tapa: 300px; --ep-ajuste-lados: 0px; }
+  html.ep-zoom .ep-banner-llamado { width: 240px; }
+  html.ep-zoom .ep-banner-llamado p { font-size: 21.6px; }
+  html.ep-zoom .ep-banner-desc { width: 300px !important; }
+  html.ep-zoom .ep-banner-desc p { font-size: 15.68px; }
+  html.ep-zoom .homepage-image-behind-issue + .container-homepage-issue .ep-banner-numero { width: 520px; gap: 25.6px; }
+  html.ep-zoom .ep-banner-numero-serie { font-size: 30.4px; }
+  html.ep-zoom .ep-banner-franja ul { flex-wrap: nowrap; white-space: nowrap; font-size: 13.12px; letter-spacing: .03em; gap: 0 25.6px; }
+  html.ep-zoom .ep-banner-franja li + li:before { margin-right: 25.6px; }
+  html.ep-zoom .container { max-width: 1320px !important; }
+  html.ep-zoom .container.page-issue, html.ep-zoom .container.page-custom:has(.ep-of) { max-width: 1016px !important; }
+  html.ep-zoom .container-homepage-issue { max-width: 1440px !important; }
+  html.ep-zoom .ep-compartir ul { flex-wrap: nowrap; gap: 7.2px; }
+  html.ep-zoom .ep-compartir a, html.ep-zoom .ep-compartir button { width: 38.4px; height: 38.4px; flex: 0 0 auto; }
+  html.ep-zoom .page-header h1 { font-size: 36.8px; }
+  html.ep-zoom .page-custom:has(.ep-pag) .page-header h1 { font-size: 41.6px; }
+  html.ep-zoom .page-issue .page-header h1 { font-size: 32px; }
+  html.ep-zoom .page-article .article-details-fulltitle { font-size: 38.4px; }
+  html.ep-zoom .issue-toc-section .article-summary-title { font-size: 20px; }
+  html.ep-zoom .issue-toc-section .article-summary-cover, html.ep-zoom .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 200px; width: 200px; }
+  html.ep-zoom .issue-toc-section .article-summary:not(.has-cover)::before { height: 133px; }
+  html.ep-zoom .ep-num-actual h2.ep-num-actual-titulo { font-size: 35.2px; }
+  html.ep-zoom .ep-pag-sec > header h2 { font-size: 28px; }
+  html.ep-zoom .ep-seccion-pagina > h2, html.ep-zoom .ep-esp h2 { font-size: 25.6px; }
+  html.ep-zoom .ep-sub { font-size: 18.4px; }
+  html.ep-zoom .ep-lateral { flex-basis: 280px; }
+  html.ep-zoom .container-homepage-issue .issue-wrapper { gap: 56px; }
+  html.ep-zoom { font-size: 16px; }
+  html.ep-zoom header .navbar-brand img, html.ep-zoom .pkp_site_name img, html.ep-zoom header a img.img-fluid { width: 348px; height: auto; }
+}
+
+/* ==========================================================================
+   41. Página del artículo (escritorio, desde 992 px)
+   - Título y texto en una columna de 820 px; imagen, Compartir y Cómo citar
+     a la derecha, a la altura del título.
+   - Solo dos líneas amarillas arriba (título y Resumen); sin línea gris bajo
+     los autores ni líneas en la columna derecha.
+   - Botón "Descargar PDF" amarillo, bajo los autores (con el DOI al lado).
+   ========================================================================== */
+@media (min-width: 992px) {
+  .page-article .article-details { display: grid; grid-template-columns: minmax(0, 820px) 306px; justify-content: space-between; column-gap: 56px; margin-top: 40px; }
+  .page-article .article-details > .page-header { grid-column: 1; grid-row: 1; margin: 0 !important; border-bottom: 0 !important; padding-bottom: 0; }
+  .page-article .article-details > .page-header > * { max-width: 100% !important; flex: 1 1 100% !important; padding-left: 0; padding-right: 0; }
+  .page-article #mainArticleContent { display: contents; }
+  .page-article #articleDetailsWrapper { grid-column: 2; grid-row: 1 / span 2; max-width: none !important; width: auto !important; padding: 0; }
+  .page-article #articleMainWrapper { grid-column: 1; grid-row: 2; max-width: none !important; width: auto !important; padding: 0; }
+  .page-article .article-footer-hook { grid-column: 1 / -1; }
+  .page-article .article-details-fulltitle { margin-right: 0; }
+  .page-article .article-details-main { display: flex; flex-direction: column; width: 100%; }
+  .page-article .article-details-block { max-width: none !important; width: 100%; }
+  .page-article .article-details-abstract p { font-size: 18px !important; line-height: 1.75; }
+  .page-article #articleDetails .article-details-heading { border-bottom: 0 !important; padding-bottom: 0; margin-bottom: 12px; }
+  .page-article .article-details-galleys-btm { order: -1; margin-top: 20px !important; padding-top: 18px !important; }
+}
+/* Botón de descarga (todas las pantallas) */
+.page-article .article-details-galleys-btm .btn { background: #FFD200 !important; color: #1B1C1E !important; border: 0 !important; padding: 8px 18px 8px 14px !important; font-size: 14px !important; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; min-height: 0; border-radius: 0; }
+.page-article .article-details-galleys-btm .btn::before { content: "Descargar"; padding-left: 22px; background: no-repeat left center / 14px 14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E"); }
+html:lang(en) .page-article .article-details-galleys-btm .btn::before { content: "Download"; }
+.page-article .article-details-galleys-btm .btn:hover { background: #1B1C1E !important; color: #fff !important; }
+.page-article .article-details-galleys-btm .btn:hover::before { filter: invert(1); }
+
+
+/* ==========================================================================
+   43. Página del número (escritorio): tapa a la izquierda con el título y la
+   fecha al lado; índice más compacto; botón PDF chico con ícono (igual que en
+   el artículo, también en la portada).
+   ========================================================================== */
+@media (min-width: 992px) {
+  .page-issue { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 40px; align-items: center; max-width: min(1016px, 87.3vw) !important; }
+  .page-issue > * { grid-column: 1 / -1; }
+  .page-issue > .page-issue-details { grid-column: 1; grid-row: 1; margin: 48px 0 0 !important; display: block; }
+  .page-issue > .page-issue-details > div { max-width: none; width: 100%; flex: none; padding: 0; }
+  .page-issue > .page-issue-details .page-issue-cover { width: 170px; max-width: 170px; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+  .page-issue > .page-issue-header { grid-column: 2; grid-row: 1; text-align: left; margin: 48px 0 0 !important; padding: 0; border: 0; }
+  .page-issue > .page-issue-header h1 { font-size: 2.6rem !important; margin: 0 0 .5rem; padding-bottom: .9rem; border-bottom: 4px solid #FFD200; display: inline-block; }
+  .page-issue > .page-issue-header .page-issue-date { margin: 0; }
+  .page-issue > .issue-wrapper, .page-issue > .row:not(.page-issue-details) { margin-top: 48px; }
+  .page-issue .issue-wrapper > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+  .page-issue .issue-toc-section .article-summary { gap: 1.4rem; margin-bottom: 1rem; padding-bottom: 1rem; }
+  .page-issue .issue-toc-section .article-summary-cover, .page-issue .issue-toc-section .article-summary:not(.has-cover)::before { flex-basis: 160px; width: 160px; }
+  .page-issue .issue-toc-section .article-summary:not(.has-cover)::before { height: 107px; }
+  .page-issue .issue-toc-section .article-summary-title { font-size: 1.2rem; }
+}
+.issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link {
+  background: #FFD200 !important; color: #1B1C1E !important; border: 0 !important; border-radius: 0;
+  padding: 4px 12px 4px 10px !important; font-size: 13px !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.issue-toc-section .article-summary-galleys .btn::before, .issue-toc-section .article-summary-galleys a.obj_galley_link::before {
+  content: ""; width: 12px; height: 12px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E"); }
+.issue-toc-section .article-summary-galleys .btn:hover { background: #1B1C1E !important; color: #fff !important; }
+.issue-toc-section .article-summary-galleys .btn:hover::before { filter: invert(1); }
+
+/* ==========================================================================
+   44. Todos los números: agrupados por año, 6 tapas por fila con la misma
+   proporción, saltos por década; pie con menos franja vacía arriba.
+   ========================================================================== */
+.ep-arch-decadas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.ep-arch-decadas a { padding: 5px 14px; border: 1.5px solid #1B1C1E; color: #1B1C1E; font-size: 14px; font-weight: 600; text-decoration: none; }
+.ep-arch-decadas a:hover { background: #FFD200; border-color: #FFD200; }
+.ep-arch-anio { scroll-margin-top: 24px; }
+.page-archives h2.ep-arch-anio-titulo { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1B1C1E; margin: 36px 0 18px; padding-bottom: 8px; border-bottom: 3px solid #FFD200; font-family: inherit; }
+.ep-arch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+@media (min-width: 768px) { .ep-arch-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .ep-arch-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.ep-arch-item .issue-summary { border: 0; background: none; margin: 0; }
+.ep-arch-item .issue-summary-cover { width: 100%; aspect-ratio: 0.65; object-fit: cover; box-shadow: 0 3px 10px rgba(0,0,0,.10); transition: transform .15s; }
+.ep-arch-item a:hover .issue-summary-cover { transform: translateY(-3px); }
+.ep-arch-item .card-body { padding: 10px 0 0; }
+.ep-arch-item .issue-summary-series { font-size: 15px; margin: 0 0 2px; font-weight: 600; }
+.ep-arch-item .issue-summary-series a { color: #1B1C1E; text-decoration: none; }
+.ep-arch-item .issue-summary-date { font-size: 12.5px; margin: 0; }
+.site-footer { padding-top: 32px !important; }
+.site-footer-sidebar:not(:has(.row > *)) { display: none; }
+
+/* ==========================================================================
+   45. Online First y Reseñas con el mismo aspecto que el índice de un número:
+   mismo ancho de página, imagen de 160 × 107, título en PT Serif de 19,2 px,
+   autores debajo y, al final, el número o la sección en letra chica.
+   ========================================================================== */
+.page-custom:has(.ep-of) { max-width: min(1016px, 87.3vw) !important; }
+.page-custom:has(.ep-of) > .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+.ep-of li, .ep-of li.ep-of-con-imagen { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 22.4px; align-items: start; padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid #e6e6e6; }
+.ep-of li:not(.ep-of-con-imagen) { grid-template-columns: minmax(0, 1fr); }
+.ep-of-img img { width: 160px; height: 107px; object-fit: cover; }
+.ep-of li > div { display: flex; flex-direction: column; }
+.ep-of h3 { order: 1; font-family: "PT Serif", serif; font-size: 19.2px; line-height: 1.3; font-weight: 400; margin: 0 0 4.8px; }
+.ep-of h3 a { color: #333; }
+.ep-of-aut { order: 2; font-size: 14.4px; color: #555; margin: 0 0 6px; }
+.ep-of-sec { order: 3; font-size: 11.5px; color: #595959; margin-top: 2px; }
+.ep-of-mas { display: none !important; }
+@media (max-width: 640px) { .ep-of li.ep-of-con-imagen { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; } .ep-of-img img { width: 110px; height: 74px; } }
+.page-content .ep-of p.ep-of-aut { margin: 0 0 6px; font-size: 14.4px; line-height: 1.5; }
+.page-content .ep-of .ep-of-sec { font-size: 11.5px; line-height: 1.4; }
+.page-content .ep-pag-bajada:has(+ .ep-of) { margin-bottom: 28px; }
+@media (min-width: 641px) {
+  .ep-of li:not(.ep-of-con-imagen) { grid-template-columns: 160px minmax(0, 1fr); }
+  .ep-of li:not(.ep-of-con-imagen)::before { content: "EP."; width: 160px; height: 107px; display: flex; align-items: center; justify-content: center;
+    background: #1B1C1E; color: #FFD200; font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 2rem; }
+}
+
+/* ==========================================================================
+   46. Página del número: descargas del número completo (PDF, Kindle, E-book)
+   bajo la fecha, como botones chicos con ícono; título o descripción del número.
+   ========================================================================== */
+.page-issue .page-issue-description { margin: 12px 0 0; font-size: 15px; color: #444; background: none; padding: 0; }
+.page-issue .page-issue-title { font-weight: 600; margin: 0 0 4px; }
+.page-issue .page-issue-galleys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 0; padding: 0; background: none; }
+.page-issue-galleys-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #1B1C1E; margin-right: 4px; width: 100%; }
+@media (min-width: 992px) { .page-issue-galleys-label { width: auto; } }
+.page-issue .page-issue-galleys .btn { background: #FFD200 !important; color: #1B1C1E !important; border: 0 !important; border-radius: 0; margin: 0 !important;
+  padding: 5px 12px 5px 10px !important; font-size: 13px !important; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.page-issue .page-issue-galleys .btn::before { content: ""; width: 12px; height: 12px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E"); }
+.page-issue .page-issue-galleys .btn:hover { background: #1B1C1E !important; color: #fff !important; }
+.page-issue .page-issue-galleys .btn:hover::before { filter: invert(1); }
+@media (max-width: 991.98px) { .page-issue .page-issue-galleys { justify-content: center; } .page-issue-galleys-label { text-align: center; } }
+
+/* ==========================================================================
+   47. Una sola tipografía para las etiquetas con línea amarilla ("huinchas"),
+   la de "Número actual": Fira Sans 12,48 px, negrita, mayúsculas, espaciado .14em.
+   ========================================================================== */
+.issue-toc-section-title, .issue-toc-section h3.issue-toc-section-title, .ep-lateral-titulo, .ep-num-actual-etiqueta,
+.page-archives h2.ep-arch-anio-titulo, .page-issue-galleys-label {
+  font-family: "Fira Sans", sans-serif !important; font-size: 12.48px !important; font-weight: 700 !important;
+  letter-spacing: .14em !important; text-transform: uppercase !important; line-height: 1.4 !important; }
+.issue-toc-section-title, .ep-lateral-titulo, .page-archives h2.ep-arch-anio-titulo { color: #1B1C1E; }
+html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-zoom .ep-num-actual-etiqueta { font-size: 12.48px !important; }
+.ep-banner-etiqueta { letter-spacing: .14em !important; }
+
+/* ==========================================================================
+   48. Páginas de contenido: menos aire bajo el título; cifras de "Sobre la
+   revista" en blanco con línea amarilla arriba (sin bloque amarillo).
+   ========================================================================== */
+.page-content:has(> .ep-pag) { padding-top: 20px !important; }
+.ep-pag > .ep-pag-bajada:first-child { margin-top: 0 !important; margin-bottom: 28px; }
+.ep-datos { background: none !important; border: 0 !important; gap: 0 24px !important; margin: 2rem 0 !important; }
+.ep-dato { background: none !important; padding: 12px 0 0 !important; border-top: 3px solid #FFD200; }
+.ep-dato strong { color: #1B1C1E; font-size: 1.6rem !important; margin-bottom: 4px; }
+.ep-dato span { color: #555; }
+@media (max-width: 991.98px) { .ep-datos { gap: 20px 24px !important; } }
+
+/* 49. Ajustes de la auditoría visual */
+.page-content .btn.btn-link, form .btn.btn-link { color: #1B1C1E !important; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+@media (max-width: 991.98px) { .page-issue .page-issue-cover { margin-left: auto !important; margin-right: auto !important; } }
+
+/* ==========================================================================
+   50. Resultados de búsqueda con el mismo formato de lista que el número,
+   Online First y Reseñas.
+   ========================================================================== */
+.search-results .article-summary { display: flex; align-items: flex-start; gap: 22.4px; margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid #e6e6e6; }
+.search-results .article-summary-cover, .search-results .article-summary:not(.has-cover)::before { flex: 0 0 160px; width: 160px; }
+.search-results .article-summary-cover img { width: 160px; height: 107px; object-fit: cover; display: block; }
+.search-results .article-summary:not(.has-cover)::before { content: "EP."; height: 107px; display: flex; align-items: center; justify-content: center;
+  background: #1B1C1E; color: #FFD200; font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 2rem; }
+.search-results .article-summary-title { font-family: "PT Serif", serif; font-size: 19.2px; line-height: 1.3; margin: 0 0 4.8px; }
+.search-results .article-summary-title a { color: #333; }
+.search-results .article-summary-authors { font-size: 14.4px; color: #555; margin: 0 0 6px; }
+.search-results .article-summary-date { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #595959; margin: 0; }
+@media (max-width: 640px) {
+  .search-results .article-summary { gap: 14px; }
+  .search-results .article-summary-cover, .search-results .article-summary:not(.has-cover)::before { flex-basis: 110px; width: 110px; }
+  .search-results .article-summary-cover img, .search-results .article-summary:not(.has-cover)::before { width: 110px; height: 74px; }
+  .search-results .article-summary:not(.has-cover)::before { font-size: 1.3rem; }
+  .search-results .article-summary-title { font-size: 16px; }
+}
+.search-results .article-summary { flex-direction: row !important; }
+.search-results .article-summary-date { font-family: "Fira Sans", sans-serif; }
+.search-results .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
+
+/* ==========================================================================
+   51. Celular: listas de artículos (portada y número) con miniatura a la
+   izquierda, como en Reseñas y en la búsqueda.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .issue-toc-section .article-summary { display: flex !important; flex-direction: row !important; align-items: flex-start; gap: 14px; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid #e6e6e6; }
+  .issue-toc-section .article-summary-cover, .issue-toc-section .article-summary:not(.has-cover)::before { flex: 0 0 110px !important; width: 110px !important; max-width: 110px; margin: 0 !important; }
+  .issue-toc-section .article-summary-cover img, .issue-toc-section .article-summary:not(.has-cover)::before { width: 110px !important; height: 74px !important; object-fit: cover; display: block; }
+  .issue-toc-section .article-summary:not(.has-cover)::before { font-size: 1.3rem; }
+  .issue-toc-section .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0 !important; }
+  .issue-toc-section .article-summary-title { font-size: 16px !important; line-height: 1.3; margin: 0 0 4px; }
+  .issue-toc-section .article-summary-authors { font-size: 13.5px; margin: 0 0 6px; }
+  .issue-toc-section .article-summary-galleys { margin-top: 4px; }
+}
+@media (max-width: 640px) { .issue-toc-section .article-summary:last-child { border-bottom: 0; } }
+
+/* 52. Portada: franja de indexación en Scopus, arriba, entre el banner y el número actual */
+.ep-franja-scopus { display: grid; grid-template-columns: 420px minmax(0, 1fr); align-items: center; background: #f1e3c8; margin: 0 0 44px; color: #111 !important; text-decoration: none !important; }
+.ep-franja-scopus img { width: 100%; height: auto; display: block; }
+.ep-franja-scopus-texto { display: block; padding: 20px 40px; }
+.ep-franja-scopus-etiqueta { display: inline-block; font: 700 12.48px "Fira Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; border-bottom: 3px solid #ffd200; padding-bottom: 6px; }
+.ep-franja-scopus-titulo { display: block; font: 26px/1.25 "PT Serif", serif; margin: 14px 0 10px; }
+.ep-franja-scopus-enlace { display: inline-block; font: 15px "Fira Sans", sans-serif; text-decoration: underline; text-decoration-color: #ffd200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ep-franja-scopus:hover .ep-franja-scopus-titulo, .ep-franja-scopus:focus .ep-franja-scopus-titulo { text-decoration: underline; }
+@media (max-width: 767px) {
+  .ep-franja-scopus { grid-template-columns: 1fr; margin: 0 0 30px; }
+  .ep-franja-scopus-texto { padding: 18px 20px 22px; }
+  .ep-franja-scopus-titulo { font-size: 21px; }
+}
+
+/* 53. Portada en celular: "Número completo" con los mismos botones chicos de la página del número; DOI compacto */
+.homepage-issue-galleys .h3 { font: 700 12.48px "Fira Sans", sans-serif !important; letter-spacing: .14em; text-transform: uppercase; margin: 6px 0 10px; }
+.homepage-issue-galleys .btn { display: inline-flex; align-items: center; gap: 7px; font: 700 13px/1 "Fira Sans", sans-serif; padding: 8px 11px; margin: 0 6px 6px 0; background: #FFD200; border: 0; color: #111; }
+.homepage-issue-galleys .btn:hover, .homepage-issue-galleys .btn:focus-visible { background: #1B1C1E; color: #fff; }
+@media (max-width: 640px) { .issue-toc-section .article-summary-body a[href*="doi.org"] { line-height: 1.4; display: inline-block; } }
+.homepage-issue-galleys { text-align: center; }
+
+/* ==========================================================================
+   54. Auditoría del 22-12: arreglos visuales y de uso
+   ========================================================================== */
+/* 54a. Banner: etiquetas legibles sobre la foto (velo más parejo y sombra en las etiquetas) */
+@media (min-width: 992px) {
+  .homepage-image-behind-issue:after { background: linear-gradient(90deg, rgba(15,15,15,.74) 0%, rgba(15,15,15,.50) 28%, rgba(15,15,15,.50) 66%, rgba(15,15,15,.76) 100%) !important; }
+  .ep-banner-etiqueta { text-shadow: 0 0 5px rgba(0,0,0,.95), 0 1px 2px rgba(0,0,0,.95); }
+}
+/* 54b. Portada en celular: sin el rótulo "Número completo" (igual que en la página del número) */
+.homepage-issue-galleys .page-issue-galleys-label { display: none; }
+/* 54c. Reseñas y Online First en celular: mismos márgenes que las demás páginas; el DOI no se sale */
+@media (max-width: 991.98px) { .page-custom:has(.ep-of) { max-width: 100% !important; } }
+.ep-of-aut a { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .ep-of h3 { font-size: 16px; } .page-content .ep-of p.ep-of-aut { font-size: 13.5px; } }
+/* 54d. Menú del celular: "Números" legible al abrirlo, filas más altas y separadas */
+@media (max-width: 991.98px) {
+  #main-navbar { padding: 6px 0 14px; }
+  #main-navbar .nav-link { padding: 11px 4px; border-bottom: 1px solid #e2e2e2; color: #1B1C1E !important; font-size: 15px; }
+  #main-navbar .nav-link:hover, #main-navbar .nav-link:focus, #main-navbar .nav-link:active, #main-navbar .show > .nav-link { background: transparent !important; color: #1B1C1E !important; }
+  #main-navbar .nav-link[aria-expanded="true"] { border-bottom: 3px solid #FFD200; font-weight: 600; }
+  #main-navbar .dropdown-menu { background: #fff; border: 0; margin: 0; padding: 4px 0; border-radius: 0; }
+  #main-navbar .dropdown-menu .dropdown-item { padding: 10px 16px; font-size: 14px; color: #1B1C1E; }
+  #main-navbar .dropdown-toggle::after { float: right; margin-top: 9px; }
+  #primaryNav-userNav { flex-direction: row; gap: 10px; margin: 16px 0 12px; }
+  #primaryNav-userNav .nav-item { flex: 1 1 0; }
+  #primaryNav-userNav .nav-link { border: 1.5px solid #1B1C1E; text-align: center; font-weight: 600; }
+  #primaryNav-userNav .nmi_type_user_register .nav-link { background: #FFD200 !important; border-color: #FFD200; }
+}
+/* 54e. DOI en las listas del celular: corto y sin cortarse a la mitad */
+@media (max-width: 640px) {
+  .issue-toc-section .ep-doi-web, .search-results .ep-doi-web { display: none; }
+  .search-results .article-summary-doi a { white-space: nowrap; font-size: 12px; }
+  .search-results .article-summary-doi a::before { content: "DOI "; font-weight: 600; }
+  .issue-toc-section a.article-summary-doi { white-space: nowrap; font-size: 12px; }
+  .issue-toc-section a.article-summary-doi::before { content: "DOI "; font-weight: 600; }
+}
+/* 54f. Pie: el logo de OJS queda alineado con la última línea y la raya ocupa todo el ancho; en celular, enlaces más fáciles de tocar */
+@media (min-width: 992px) {
+  .site-footer-content > .row { position: relative; }
+  .site-footer-content > .row > .site-footer-content { flex: 0 0 100%; max-width: 100%; }
+  .site-footer-content > .row > .text-right { position: absolute; right: 12px; bottom: 8px; width: auto; flex: none; padding: 0; }
+  .site-footer-content .ep-pie-base { padding-right: 124px; }
+  .site-footer .footer-brand-image { max-width: 84px; display: block; }
+}
+@media (max-width: 991.98px) { .ep-pie li { margin-bottom: 0; } .ep-pie li a { display: inline-block; padding: 7px 0; } }
+/* 54g. Visor de PDF: título en una sola línea */
+.page-view-pdf .pdf-return-article { min-width: 0; overflow: hidden; }
+.page-view-pdf .pdf-return-article .btn { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* DOI en los resultados de búsqueda: una sola vez y con el mismo aspecto que en el número */
+.search-results .article-summary-doi { margin-top: 4px; }
+.search-results .article-summary-doi a { font-size: 13px; font-weight: 400; color: #333; }
+/* 54h. Buscador: en celular los filtros van antes de los resultados */
+.ep-buscar-inicio { color: #444; font-size: 17px; margin: 0 0 24px; }
+@media (max-width: 991.98px) { .page-search .search-col-filters { order: -1; margin-bottom: 28px; } }
+@media (max-width: 640px) {
+  .page-search .search-filters { padding: 16px; }
+  .page-search .search-filters .form-group { margin-bottom: 12px; }
+}
+.ep-filtros-abrir { display: none; }
+@media (max-width: 991.98px) {
+  .page-search .search-filters h2 { display: none; }
+  .ep-filtros-abrir { display: block; background: none; border: 0; padding: 8px 0; margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ep-filtros-abrir[aria-expanded="false"] + .ep-filtros-extra { display: none; }
+}
+/* 54i. Página de dirección no encontrada */
+.ep-404 .page-header { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.ep-404 .page-content { border-top: 0; padding-top: 20px; margin-top: 0; }
+.ep-404 .page-header h1 { display: inline-block; font-size: 2.6rem; padding-bottom: .4rem; border-bottom: 4px solid #FFD200; }
+.ep-404-texto { font-size: 1.15rem; max-width: 46rem; margin: 0 0 24px; }
+.ep-404-buscar { display: flex; max-width: 34rem; border: 1.5px solid #1B1C1E; margin: 0 0 28px; }
+.ep-404-buscar input { flex: 1; min-width: 0; border: 0; padding: 12px 14px; font-size: 16px; }
+.ep-404-buscar button { border: 0; font-size: 15px; background: #FFD200; color: #1B1C1E; font-weight: 600; padding: 0 20px; }
+.ep-404-enlaces { list-style: none; padding: 0; margin: 0 0 60px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.ep-404-enlaces a { color: #1B1C1E; font-weight: 600; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* 54j. Accesibilidad: "Saltar al contenido" (aparece al usar el teclado) */
+.ep-saltar { position: absolute; left: 12px; top: -80px; z-index: 2000; background: #FFD200; color: #1B1C1E !important; padding: 10px 16px; font-weight: 600; }
+.ep-saltar:focus { top: 12px; }
+@media (max-width: 991.98px) { #main-navbar .nmi_type_search .nav-link { padding: 11px 4px !important; margin: 0; } }
+/* 54k. Tablet horizontal angosta (992–1060 px): el menú no se sale del ancho */
+@media (min-width: 992px) and (max-width: 1060px) { html:not(.ep-zoom) #primaryNav { gap: 3rem; } }
+/* 54l. Métricas de Scopus: dos recuadros y la fuente */
+.ep-lateral-metricas dd { font-size: 1.7rem; }
+.ep-lateral-metricas dt { font-size: 13px; line-height: 1.25; }
+.ep-metricas-fuente { display: inline-block; margin-bottom: 1.1rem; }
+
+/* ==========================================================================
+   55. Una sola medida para todas las listas de artículos: portada, número,
+   Online First, Reseñas y búsqueda. Para cambiarla en todas a la vez, basta
+   con editar las variables --ep-foto-*. En el celular: 110 × 74 px.
+   ========================================================================== */
+:root { --ep-foto-ancho: 200px; --ep-foto-alto: 133px; }
+@media (min-width: 641px) {
+  html .container .issue-toc-section .article-summary, html .search-results .article-summary { display: flex; flex-direction: row; align-items: center; gap: 25.6px; margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid #e6e6e6; }
+  html .container .issue-toc-section .article-summary-cover, html .container .issue-toc-section .article-summary:not(.has-cover)::before,
+  html .search-results .article-summary-cover, html .search-results .article-summary:not(.has-cover)::before { flex: 0 0 var(--ep-foto-ancho); width: var(--ep-foto-ancho); max-width: var(--ep-foto-ancho); margin: 0; }
+  html .container .issue-toc-section .article-summary-cover img, html .container .issue-toc-section .article-summary:not(.has-cover)::before,
+  html .search-results .article-summary-cover img, html .search-results .article-summary:not(.has-cover)::before { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); object-fit: cover; }
+  html .container .issue-toc-section .article-summary-body, html .search-results .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
+  html .container .issue-toc-section .article-summary-title, html .search-results .article-summary-title, html .ep-of h3 { font-size: 20px; line-height: 1.3; margin: 0 0 4.8px; }
+  html .container .issue-toc-section .article-summary-authors, html .search-results .article-summary-authors { font-size: 14.4px; line-height: 1.5; margin: 0 0 6px; }
+  html .ep-of li, html .ep-of li.ep-of-con-imagen, html .ep-of li:not(.ep-of-con-imagen) { grid-template-columns: var(--ep-foto-ancho) minmax(0, 1fr); align-items: center; gap: 25.6px; margin: 0 0 20px; padding: 0 0 20px; }
+  html .ep-of-img img, html .ep-of li:not(.ep-of-con-imagen)::before { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); }
+}
+@media (max-width: 640px) {
+  html .container .issue-toc-section .article-summary { margin-bottom: 16px; padding-bottom: 16px; }
+  .search-results .article-summary-authors { font-size: 13.5px; }
+}
+
+/* 56. Diagrama del proceso de revisión (el del sitio anterior, con el diseño nuevo) */
+.ep-flujo { margin: 1.6rem 0 2.2rem; }
+.ep-flujo img { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
+
+/* ==========================================================================
+   57. Segunda ronda de cambios de estilo (26-12-2026).
+   Regla de diseño: ningún bloque lleva una línea de color a la izquierda.
+   ========================================================================== */
+/* 57a. La portada empieza y termina donde el encabezado y el pie; el mismo espacio arriba y abajo de la franja de Scopus */
+@media (min-width: 992px) {
+  .container.container-homepage-issue { max-width: min(1320px, 87.3vw) !important; padding-bottom: 24px; }
+  html.ep-zoom .container.container-homepage-issue { max-width: 1320px !important; }
+  .container-homepage-issue .issue-wrapper { margin: 0 !important; padding-top: 0 !important; }
+  .container-homepage-issue .issue-wrapper > [class*="col-lg-9"], .container-homepage-issue .issue-wrapper > .ep-lateral { padding-right: 0; }
+  .ep-franja-scopus { margin-bottom: 48px; }
+}
+/* 57b. El menú marca la sección en que está el lector y acompaña al bajar (en computadores queda solo la fila del menú; el logo se va) */
+@media (min-width: 992px) {
+  #primaryNav > li > a.ep-aqui { background: linear-gradient(#FFD200, #FFD200) no-repeat center calc(100% - 9px) / calc(100% - 32px) 3px !important; color: #1B1C1E !important; }
+  header.main-header { position: sticky; top: calc(-1 * (237px - 88px)); z-index: 1000; box-shadow: 0 1px 0 #e3e3e3; }
+  .ep-pag-indice, .ep-lateral { top: 112px !important; }
+  .ep-pag-sec, .ep-seccion-pagina, .issue-toc-section, .ep-arch-anio { scroll-margin-top: 112px !important; }
+}
+@media (max-width: 991.98px) {
+  #main-navbar #primaryNav > li > a.ep-aqui { font-weight: 700; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  header.main-header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 1px 0 #e3e3e3; }
+  #main-navbar.show, #main-navbar.collapsing { max-height: calc(100vh - 58px); max-height: calc(100dvh - 58px); overflow-y: auto; overscroll-behavior: contain; }
+  #languageSmallNav .dropdown-menu.show { position: static !important; transform: none !important; margin: 6px 0 0 !important; }
+  #languageSmallNav .btn.show, #languageSmallNav .btn:active { color: #1B1C1E !important; border-color: #1B1C1E !important; }
+  .ep-pag-sec, .ep-seccion-pagina, .issue-toc-section, .ep-arch-anio { scroll-margin-top: 72px !important; }
+}
+/* 57c. Títulos: un solo tamaño en todas las páginas y repartidos en líneas parejas, sin una palabra sola al final */
+@media (min-width: 992px) {
+  html .page-header h1, html .page-search .page-header h1, html .page-archives .page-header h1 { font-size: clamp(33px, calc(16.59px + 1.654vw), 41.6px); }
+  html.ep-zoom .page-header h1 { font-size: 41.6px; }
+}
+.article-summary-title, .article-summary-title a, .ep-of h3, .page-header h1, .article-details-fulltitle, .ep-esp h2, .ep-pag-sec h2 { text-wrap: balance; }
+.page-content p, .article-details-abstract p { text-wrap: pretty; }
+/* 57d. Texto corrido con las líneas más juntas (de 1,9 a 1,6) */
+.page-custom .page-content p, .page-custom .page-content li, .page-custom .page-content dd,
+.page-submissions .page-content p, .page-submissions .page-content li, .homepage-journal-description, .homepage-journal-description p { line-height: 1.6; }
+.page-content .ep-pag-lead { line-height: 1.5; }
+.page-content .ep-tarjeta p, .page-content .ep-decision p, .page-content .ep-tarjeta details p { line-height: 1.55; }
+.page-article .article-details-abstract p { line-height: 1.65 !important; }
+.page-content .ep-check li, .page-content .ep-pasos li { line-height: 1.55; }
+/* 57e. Dos tamaños de botón: uno para las acciones y otro para las descargas de las listas. Los enlaces con flecha, todos iguales */
+.ep-banner-boton, .ep-lateral .ep-banner-boton, .ep-boton, .page-content .ep-boton, .ep-esp .ep-boton, .page-404 button, .ep-404 button,
+.btn-primary, .page-search .btn-primary, form .btn.btn-primary, form button[type="submit"].btn, .page-article .article-details-galleys-btm .btn {
+  font: 700 15px/1.2 "Fira Sans", sans-serif !important; padding: 13px 20px !important; min-height: 0 !important; letter-spacing: 0; border-radius: 0; }
+.page-article .article-details-galleys-btm .btn { padding: 13px 20px 13px 16px !important; }
+.issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link, .homepage-issue-galleys .btn, .page-issue-galleys .btn, .page-issue .btn { font: 700 13px/1.2 "Fira Sans", sans-serif !important; }
+.ep-num-actual-ver, .ep-lateral .ep-lateral-enlace, .ep-franja-scopus-enlace, .ep-lateral a.ep-lateral-pdf {
+  font: 700 14.4px/1.4 "Fira Sans", sans-serif !important; color: #1B1C1E !important; border: 0 !important; padding: 0;
+  text-decoration: underline !important; text-decoration-color: #FFD200 !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px !important; }
+/* 57f. Un solo estilo para los rótulos en mayúsculas; la letra chica no baja de 13,5 px */
+.ep-pag-indice > p, .page-content .ep-contacto-tit, .page-content p.ep-contacto-tit, .ep-plan-dur, .page-content .ep-plan-dur, .ep-pie-titulo, .ep-banner-etiqueta, .ep-franja-scopus-etiqueta,
+.ep-num-actual-etiqueta, html .issue-toc-section-title, html .issue-toc-section h3.issue-toc-section-title, html .ep-lateral-titulo, html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-zoom .ep-num-actual-etiqueta,
+html .page-archives h2.ep-arch-anio-titulo, html .page-article .article-details-heading, .page-content .ep-esp-num {
+  font: 700 13.5px/1.4 "Fira Sans", sans-serif !important; letter-spacing: .1em !important; }
+.page-content .ep-contacto-tit, .page-content .ep-plan-dur, .ep-pag-indice > p { color: #1B1C1E !important; }
+.page-content .ep-tarjeta-meta, .ep-lateral-num, .issue-summary-date, .ep-pie-base, .ep-pie-base p, .ep-pie-base a, .ep-anio-n, .page-content .ep-doc-acc, .page-content .ep-dato span,
+html .issue-toc-section .article-summary-doi, .ep-lateral-metricas dt { font-size: 13.8px !important; }
+.page-content .ep-doc-tipo { font-size: 12.5px !important; }
+@media (max-width: 640px) { html .issue-toc-section a.article-summary-doi { font-size: 12.5px !important; } }
+/* 57g. La misma línea de datos en Online First, Reseñas y la búsqueda: PDF, DOI y fecha */
+.ep-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; order: 3; margin-top: 2px; }
+.ep-fila-pdf { background: #FFD200; color: #1B1C1E !important; font: 700 13px/1.2 "Fira Sans", sans-serif; padding: 6px 12px 6px 10px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.ep-fila-pdf::before { content: ""; width: 12px; height: 12px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1C1E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M6 10l6 6 6-6M4 21h16'/%3E%3C/svg%3E"); }
+.ep-fila-pdf:hover, .ep-fila-pdf:focus-visible { background: #1B1C1E; color: #fff !important; }
+.ep-fila-pdf:hover::before, .ep-fila-pdf:focus-visible::before { filter: invert(1); }
+.ep-fila-doi { font-size: 13.8px; color: #444 !important; text-decoration: none; }
+.ep-fila-doi:hover, .ep-fila-doi:focus-visible { color: #1B1C1E !important; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
+.ep-fila-fecha { font-size: 13.8px; color: #595959; }
+@media (max-width: 860px) {
+  .ep-fila .ep-doi-web { display: none; }
+  .ep-fila-doi::before { content: "DOI "; font-weight: 600; }
+}
+@media (max-width: 640px) {
+  .ep-fila { gap: 5px 10px; line-height: 1.4; }
+  .ep-fila-doi, .ep-fila-fecha { font-size: 12.5px; }
+  .ep-fila-doi { order: 3; flex-basis: 100%; }
+}
+/* 57h. Audiovisual con la misma forma que las listas de artículos */
+.ep-av li { margin: 0; }
+.ep-av a, .ep-av a:has(.ep-av-mini) { grid-template-columns: 200px minmax(0, 1fr); gap: 0 25.6px; padding: 0 0 20px; margin: 0 0 20px; }
+.ep-av-mini { grid-row: 1 / span 2; }
+.ep-av-mini img { aspect-ratio: 200 / 118; }
+.ep-av-tit { font: 400 20px/1.3 "PT Serif", serif; color: #333; align-self: end; margin-bottom: 5px; text-wrap: balance; }
+.ep-av a:hover { background: none; }
+.ep-av a:hover .ep-av-tit { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ep-av-dur { grid-column: 2; align-self: start; font-size: 14.4px; line-height: 1.5; color: #555; }
+.ep-av-mini .ep-av-play { width: 2.4rem; height: 2.4rem; }
+.ep-av-play::after { left: .95rem; top: .72rem; border-width: .48rem 0 .48rem .78rem; }
+@media (max-width: 640px) {
+  .ep-av a:has(.ep-av-mini) { grid-template-columns: 110px minmax(0, 1fr); gap: 0 14px; padding: 0 0 16px; margin: 0 0 16px; }
+  .ep-av-tit { font-size: 16px; }
+  .ep-av-dur { font-size: 13.5px; }
+  .ep-av-mini .ep-av-play { width: 1.9rem; height: 1.9rem; }
+  .ep-av-play::after { left: .74rem; top: .58rem; border-width: .38rem 0 .38rem .6rem; }
+}
+/* 57i. Fechas del buscador: cada casilla dice qué se elige (Año, Mes, Día) */
+.form-control-date { display: grid !important; grid-template-columns: 1fr 1.5fr 1fr; gap: 10px; }
+.form-control-date select { width: 100% !important; max-width: none !important; margin: 0 !important; color: #444; font-size: 15px; cursor: pointer; appearance: none; padding-right: 18px; background: no-repeat right 2px center / 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%231B1C1E' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") !important; }
+/* 57j. Equipo y comité: nombre en negrita, universidad pegada al nombre y temas en una línea de texto; el ícono de ORCID no cae a otra línea */
+.ep-personas { gap: 28px 22px; }
+.page-content .ep-persona-nombre { font: 700 16.3px/1.3 "Fira Sans", sans-serif; margin: 6px 0 2px; position: relative; padding-right: 26px; }
+.page-content .ep-persona-nombre .ep-orcid { margin: -3px -26px 0 2px; }
+.page-content .ep-persona-cargo { font-size: 14.4px; line-height: 1.35; margin: 0 0 6px; color: #555; }
+.page-content .ep-chips { display: block; font-size: 13.8px; line-height: 1.4; color: #595959; }
+.page-content .ep-chips li { display: inline; background: none; padding: 0; font-size: 13.8px; line-height: 1.4; }
+.page-content .ep-chips li:not(:last-child)::after { content: "\00a0· "; }
+@media (min-width: 641px) { .ep-personas-equipo .ep-persona { align-items: center; } }
+/* 57k. Doce indexaciones en filas completas: 6 × 2 en computadores y 3 × 4 en celulares */
+.page-content .ep-indices li { padding: 14px 4px; line-height: 1.3; font-size: 15px; }
+@media (min-width: 992px) { .page-content .ep-indices { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 991.98px) {
+  .page-content .ep-indices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .page-content .ep-indices li { padding: 11px 4px; font-size: 13.5px; }
+}
+/* 57l. Tarjetas de "Secciones" y "Decisiones posibles" con la misma forma (ver sección 17) */
+.page-content .ep-tarjeta h3 { margin: 0 0 8px; line-height: 1.3; }
+.page-content .ep-tarjeta-meta { line-height: 1.4; padding: 2px 8px; margin: 0 0 12px; }
+.page-content .ep-tarjeta p { margin: 0 0 8px; }
+.page-content .ep-tarjeta details { margin-top: auto; }
+.page-content .ep-tarjeta details p { margin-top: 10px; }
+.page-content .ep-decision strong { font: 400 18.4px/1.3 "PT Serif", serif; color: #333; display: block; }
+.page-content .ep-decision p { margin: 6px 0 0; font-size: 15.2px; }
+/* 57m. Convocatoria en claro (ver .ep-aviso en la sección 17) */
+.page-content .ep-aviso .ep-aviso-tit { font-size: 21px; line-height: 1.35; margin-top: 0; text-wrap: balance; }
+.page-content .ep-aviso p:last-child { margin-bottom: 0; }
+/* 57n. Artículo: la primera línea en una sola letra, "Más formatos de cita" separado del DOI e íconos de compartir en línea fina */
+.page-article .article-details-issue-identifier, .page-article .article-details-issue-identifier a, .page-article .article-details-issue-section, .page-article .article-details-published {
+  font: 400 14.4px/1.5 "Fira Sans", sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #555 !important; }
+.page-article .article-details-issue-identifier a, .page-article .article-details-issue-section.small-screen a { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; color: #1B1C1E !important; }
+.page-article .article-details-issue-section::before { margin-right: 10px !important; color: #777 !important; }
+.page-article .article-details-published::before { margin-right: 6px !important; color: #777 !important; }
+@media (min-width: 992px) { .page-article .page-header > .col-lg-9, .page-article .page-header > div { column-gap: 10px !important; } }
+.page-article .article-details-how-to-cite .dropdown { margin-top: 16px; }
+.page-article #cslCitationFormatsButton { font: 600 14px/1.2 "Fira Sans", sans-serif !important; padding: 9px 14px !important; border: 1.5px solid #1B1C1E !important; color: #1B1C1E !important; background: #fff !important; }
+.page-article .csl-entry a { text-decoration-thickness: 1px; }
+.ep-compartir a, .ep-compartir button { background: #fff; border: 1.5px solid #c9c9c9; }
+.ep-compartir svg { fill: #1B1C1E; }
+.ep-compartir a:hover, .ep-compartir button:hover, .ep-compartir a:focus-visible, .ep-compartir button:focus-visible { background: #FFD200; border-color: #FFD200; }
+/* 57o. Celular: títulos proporcionados a la pantalla e índice de la página en dos columnas parejas */
+@media (max-width: 991.98px) {
+  html .page-header h1, html .page-custom:has(.ep-pag) .page-header h1 { font-size: clamp(29px, 7.7vw, 38px); border-bottom-width: 3px; }
+  .page-article .article-details-fulltitle, .page-article h1.article-details-fulltitle { font-size: clamp(25px, 6.7vw, 34px) !important; line-height: 1.25 !important; margin-top: 10px !important; }
+  .page-article .article-details { margin-top: 0; }
+  .page-content .ep-pag-lead { font-size: 18.5px; line-height: 1.5; }
+  .ep-pag-indice ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; border-top: 1px solid #e6e6e6; }
+  .ep-pag-indice li { border-bottom: 1px solid #e6e6e6; }
+  .ep-pag-indice a, .ep-pag-indice a.activo { padding: 9px 0; background: none; line-height: 1.35; font-size: 14.5px; gap: 9px; align-items: baseline; }
+  .ep-pag-indice a.activo span { color: #6b5a00; }
+}
+/* 57p. Celular: el número actual en una sola pantalla. Tapa a la izquierda, datos y botones a la derecha; debajo, el llamado a enviar artículos */
+@media (max-width: 991.98px) {
+  .homepage-image { overflow: hidden; }
+  .homepage-image img { height: 150px; transform: scale(1.38); transform-origin: 50% 62%; }
+  .container-homepage-issue { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 20px; padding-top: 26px; }
+  .container-homepage-issue > * { grid-column: 1 / -1; min-width: 0; }
+  .homepage-issue-header, .homepage-issue-header > .col-lg-9, .homepage-issue-description-wrapper { display: contents !important; }
+  .homepage-issue-header > .col-lg-3 { grid-column: 1; grid-row: 1 / span 6; padding: 0; width: auto; max-width: none; margin: 0; }
+  .homepage-issue-header img.homepage-issue-cover { width: 132px; max-width: 132px; margin: 0; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  html .container-homepage-issue > .homepage-issue-current, html .container-homepage-issue > .homepage-issue-identifier, html .container-homepage-issue > .homepage-issue-published,
+  html .container-homepage-issue > .ep-banner-acciones, .homepage-issue-galleys { grid-column: 2; text-align: left !important; justify-content: flex-start !important; margin: 0 !important; padding: 0; }
+  html .container-homepage-issue > .homepage-issue-current { grid-row: 1; font: 700 12px/1.4 "Fira Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #6b5a00; }
+  html .container-homepage-issue > .homepage-issue-identifier { grid-row: 2; font-size: 25px; line-height: 1.25; margin: 2px 0 2px !important; }
+  html .container-homepage-issue > .homepage-issue-published { grid-row: 3; font-size: 14px; margin: 0 0 12px !important; color: #555; }
+  html .container-homepage-issue > .ep-banner-acciones { grid-row: 4; margin: 0 0 12px !important; }
+  html .container-homepage-issue > .ep-banner-acciones .ep-banner-boton { padding: 11px 18px !important; }
+  .homepage-issue-galleys { grid-row: 5; }
+  .homepage-issue-galleys .btn.btn { background: #fff !important; border: 1.5px solid #1B1C1E !important; padding: 7px 11px !important; }
+  .homepage-journal-description { grid-column: 1 / -1; grid-row: 8; margin: 0 0 24px; }
+  .homepage-journal-description p { font-size: 15.5px; line-height: 1.55; margin: 0; }
+  .homepage-description-buttons { display: none; }
+  .container-homepage-issue > .ep-banner-lados { display: contents; }
+  .ep-banner-lados > .ep-banner-desc, .ep-banner-lados .ep-banner-buscar, .ep-banner-llamado .ep-banner-etiqueta { display: none; }
+  .ep-banner-lados > .ep-banner-llamado { grid-column: 1 / -1; grid-row: 7; width: auto; margin: 24px 0; padding: 16px 0 18px; border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .ep-banner-llamado p { flex: 0 0 100%; margin: 0; font-size: 16px; line-height: 1.45; color: #1B1C1E; }
+  .ep-banner-llamado .ep-banner-boton { padding: 11px 18px !important; background: #FFD200; color: #1B1C1E !important; text-decoration: none; }
+  .ep-banner-llamado .ep-banner-enlace { display: inline-block !important; margin: 0; font-weight: 600; font-size: 14.5px; color: #1B1C1E !important; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+/* 57q. Celular: página del número con la tapa a la izquierda, igual que en el computador */
+@media (max-width: 991.98px) {
+  .container.page-issue { display: grid; grid-template-columns: 132px minmax(0, 1fr); column-gap: 20px; align-items: center; padding-top: 28px; }
+  .page-issue > * { grid-column: 1 / -1; min-width: 0; }
+  .page-issue > .page-issue-details { grid-column: 1; grid-row: 1; margin: 0; display: block; }
+  .page-issue-details > div { padding: 0; width: auto; }
+  .page-issue-details img.page-issue-cover { width: 132px; max-width: 132px; margin: 0; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  .page-issue > .page-issue-header.page-issue-header { grid-column: 2; grid-row: 1; text-align: left; margin: 0; padding: 0; border: 0; }
+  .page-issue > .page-issue-header h1 { font-size: 25px; margin: 0 0 6px; padding: 0; text-align: left; }
+  .page-issue-header .page-issue-date { text-align: left; font-size: 14px; color: #555; margin: 0; }
+  .page-issue .page-issue-galleys { justify-content: flex-start; }
+}
+/* 57r. Pantallas de menos de 360 px: el DOI pasa a otra línea y el visor del PDF no se sale por la derecha */
+@media (max-width: 359.98px) {
+  html .issue-toc-section a.article-summary-doi, .ep-fila-doi { white-space: normal; overflow-wrap: anywhere; }
+  .pdf-header { display: flex; }
+  .pdf-header .pdf-return-article { flex: 1 1 0; min-width: 0; max-width: none; }
+  .pdf-header .pdf-download-button { flex: none; max-width: none; }
+}
+
+/* 58. Páginas al medio (27-12). Todas las páginas de texto y listas usan la misma columna central, así el título parte
+       siempre en el mismo punto. El índice "En esta página" va en el margen izquierdo y acompaña al bajar.
+       El artículo, Todos los números y la búsqueda llevan una segunda columna o una grilla: usan el ancho completo. */
+@media (min-width: 992px) {
+  html .container:is(.page-custom, .page-login, .page-lost-password, .page-register, .page-register-complete, .page-contact, .page-message, .page-error, .page-privacy, .page-information, .page-about, .page-about-publishing-system, .page-editorial-team, .page-announcement, .page-static, .page-submissions, .page-section, .page-subscriptions, .page-my-subscriptions, .page-author-index, .page-author-details) { max-width: 1016px !important; }
+  html .container:is(.page-custom, .page-login, .page-lost-password, .page-register, .page-register-complete, .page-contact, .page-message, .page-error, .page-privacy, .page-information, .page-about, .page-about-publishing-system, .page-editorial-team, .page-announcement, .page-static, .page-submissions, .page-section, .page-subscriptions, .page-my-subscriptions, .page-author-index, .page-author-details) > .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+  html.ep-zoom .ep-pag-grid { grid-template-columns: 190px minmax(0, 1fr); column-gap: 44px; margin-left: -234px; }
+  html.ep-zoom .ep-pag-indice a { padding-left: .8rem; padding-right: .6rem; }
+}
+@media (min-width: 1500px) {
+  html .ep-pag-grid { grid-template-columns: 190px minmax(0, 1fr); column-gap: 44px; margin-left: -234px; }
+  html .ep-pag-indice a { padding-left: .8rem; padding-right: .6rem; }
+}
