@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="183"/>
 <meta name="citation_firstpage" content="113"/>
 <meta name="citation_lastpage" content="151"/>
+<meta name="citation_doi" content="10.38178/07183089/0800250212"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/36.html"/>
 <meta name="citation_abstract" xml:lang="es" content="En este artículo se analiza la obra intelectual de Andreas Reckwitz, uno de los sociólogos alemanes más destacados del presente siglo, con amplia presencia en la esfera pública. En diálogo con una miríada de científicos sociales que incluyen a Simmel, Lyotard, Habermas, Bourdieu, Luhmann, Beck, Giddens, Latour y Sennett, Andreas Reckwitz propone una teoría general de la modernidad y en particular de la modernidad tardía. Se describen los conceptos de subjetivación, formas, culturas y órdenes de sujeto. Esta última noción, entendida como constelaciones complejas de personas tipificadas, como son los órdenes de género, la relación entre identidades étnicas diferentes o entre clases o sujetos que permiten evaluar qué órdenes de sujetos contradictorios han producido la modernidad burguesa, la modernidad organizada y la modernidad tardía. La creatividad ya no es un mero fenómeno semántico superficial, sino el centro de un catálogo de criterios sociales que en los últimos treinta años se ha convertido en una fuerza cada vez más determinante. Así se constituye la sociedad de las singularidades, en la cual los intereses y los esfuerzos de las instituciones y de los individuos no se centran en lo estandarizado y regulado, sino en lo único y singular. En lugar de llevar al ‘reino de libertad’ posmoderno después del ‘reino de necesidad’ de la modernidad industrial, estos procesos han producido una formación social contradictoria y conflictiva, caracterizada simultáneamente por el crecimiento y el declive social, por la valoración y la devaluación cultural y, en última instancia, por fuertes procesos de polarización. Esto, en esencia, ha creado una política altamente explosiva."/>
 <meta name="citation_keywords" xml:lang="es" content="Andreas Reckwitz"/>
@@ -49,6 +50,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="36"/>
 <meta name="DC.Identifier.pageNumber" content="113-151"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/0800250212"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/36.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -302,7 +304,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Rivera Urrutia, E. (2026). Prácticas sociales, creatividad, singularidad y polarización en la modernidad tardía según Andreas Reckwitz. <i>Estudios Públicos</i>, <i>183</i>, 113-151. <a href="36.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/36.html</a></div>
+  <div class="csl-entry">Rivera Urrutia, E. (2026). Prácticas sociales, creatividad, singularidad y polarización en la modernidad tardía según Andreas Reckwitz. <i>Estudios Públicos</i>, <i>183</i>, 113-151. <a href="https://doi.org/10.38178/07183089/0800250212">https://doi.org/10.38178/07183089/0800250212</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -451,7 +453,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/0800250212"><span>DOI</span> https://doi.org/10.38178/07183089/0800250212</a>					</div>
 				
 								
 																								
@@ -547,7 +549,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -626,7 +628,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

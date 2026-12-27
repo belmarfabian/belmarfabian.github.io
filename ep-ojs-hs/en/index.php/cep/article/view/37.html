@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="183"/>
 <meta name="citation_firstpage" content="155"/>
 <meta name="citation_lastpage" content="168"/>
+<meta name="citation_doi" content="10.38178/07183089/1724260513"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/37.html"/>
 <meta name="citation_abstract" xml:lang="es" content="La función directiva escolar en México enfrenta una paradoja estructural: se demanda liderazgo pedagógico transformacional mientras se imponen cargas burocráticas que lo imposibilitan. Este hallazgo cobra relevancia porque visibiliza las contradicciones entre las políticas educativas y las condiciones reales de trabajo directivo, abriendo líneas de exploración sobre la profesionalización de esta función. Por medio de entrevistas en profundidad a diez directores escolares (hombres y mujeres) de diversos contextos —urbanos, rurales, públicos y privados—, en esta nota de investigación se analiza la experiencia vivencial de quienes ejercen la dirección escolar, identificando significados, desafíos y estrategias que caracterizan su práctica cotidiana. Los principales resultados de este análisis indican que los directores experimentan una transición identitaria compleja al pasar de la docencia a la dirección sin formación específica, construyendo conocimiento mediante ensayo y error. La sobrecarga administrativa fragmenta su tiempo y relega el liderazgo pedagógico a espacios intersticiales, generando frustración profesional. No obstante, desarrollan estrategias de resistencia pedagógica —visitas a aulas, círculos de estudio, redes informales de apoyo— que les permiten mantener su identidad educativa. La conclusión principal de esta nota de investigación es que la función directiva requiere reconceptualización institucional que alinee expectativas con posibilidades reales, reduciendo cargas burocráticas y estableciendo programas sistemáticos de formación e inducción para directores. Dado su diseño cualitativo con una muestra reducida, los hallazgos de esta nota tienen carácter exploratorio y no son generalizables al conjunto de la dirección escolar en México; su valor reside en la profundidad interpretativa y en abrir líneas para investigaciones posteriores de mayor alcance."/>
 <meta name="citation_keywords" xml:lang="es" content="dirección escolar"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="37"/>
 <meta name="DC.Identifier.pageNumber" content="155-168"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1724260513"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/37.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Alberto Sánchez Valtierra, J. (2026). Voces desde la dirección escolar: tensiones entre liderazgo pedagógico y sobrecarga burocrática en México. <i>Estudios Públicos</i>, <i>183</i>, 155-168. <a href="37.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/37.html</a></div>
+  <div class="csl-entry">Sánchez Valtierra, J. A. (2026). Voces desde la dirección escolar: tensiones entre liderazgo pedagógico y sobrecarga burocrática en México. <i>Estudios Públicos</i>, <i>183</i>, 155-168. <a href="https://doi.org/10.38178/07183089/1724260513">https://doi.org/10.38178/07183089/1724260513</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1724260513"><span>DOI</span> https://doi.org/10.38178/07183089/1724260513</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

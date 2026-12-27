@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="180"/>
 <meta name="citation_firstpage" content="101"/>
 <meta name="citation_lastpage" content="218"/>
+<meta name="citation_doi" content="10.38178/07183089/0749250731"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/5.html"/>
 <meta name="citation_abstract" xml:lang="es" content="La construcción de una nación no es un resultado aleatorio ni un encuentro fortuito de casualidades históricas. Por el contrario, depende de la forma en que, consciente y premeditadamente, quienes están en posiciones de poder, desplieguen acciones que perfilen la cultura y las instituciones del Estado y la nación. La obra escrita y práctica de Andrés Bello en el siglo XIX ha sido la más influyente, en cuanto a contenido y método, para la construcción de las naciones americanas, sus subsiguientes transformaciones y el ritmo con que debían aplicarse las innovaciones y desarrollarse las continuidades. Este ensayo revisa aquella influencia de Bello en el contexto histórico de la formación de repúblicas, en su aspecto lingüístico-cultural, en la creación y adaptación del derecho, en el escenario de codificación a nivel global y en la relevancia del caso chileno para la codificación civil a nivel hispanoamericano. El ensayo concluye destacando la originalidad del trabajo de Bello como una labor de compilación de legislación útil y vigente del ámbito local junto a su reforma y adaptación a criterios de codificación empleados en otras latitudes, combinando consolidación y cambio en el ejercicio del poder público."/>
 <meta name="citation_keywords" xml:lang="es" content="Andrés Bello"/>
@@ -49,6 +50,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="5"/>
 <meta name="DC.Identifier.pageNumber" content="101-218"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/0749250731"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/5.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -302,7 +304,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Muñoz Machado, S. (2025). Andrés Bello: constructor de naciones. <i>Estudios Públicos</i>, <i>180</i>, 101-218. <a href="5.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/5.html</a></div>
+  <div class="csl-entry">Muñoz Machado, S. (2025). Andrés Bello: constructor de naciones. <i>Estudios Públicos</i>, <i>180</i>, 101-218. <a href="https://doi.org/10.38178/07183089/0749250731">https://doi.org/10.38178/07183089/0749250731</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -451,7 +453,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/0749250731"><span>DOI</span> https://doi.org/10.38178/07183089/0749250731</a>					</div>
 				
 								
 																								
@@ -547,7 +549,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -626,7 +628,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="180"/>
 <meta name="citation_firstpage" content="149"/>
 <meta name="citation_lastpage" content="188"/>
+<meta name="citation_doi" content="10.38178/07183089/1858240319"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/4.html"/>
 <meta name="citation_abstract" xml:lang="es" content="Este artículo aborda la acumulación de tensiones socio-ambientales en la provincia El Loa, Región de Antofagasta, durante los gobiernos de la Concertación de Partidos por la Democracia (1990-2010), que reconocieron nuevos derechos étnicos y ambientales en resguardo de la estructura jurídica neoliberal de la dictadura. Durante este período nacieron al menos nueve grandes operaciones mineras, además de otros proyectos extractivos, mientras que en forma paralela se implementaba la Ley Indígena (1993) y la Ley de Bases Generales del Medio Ambiente (1994), que entregaron nuevas herramientas jurídicas a las comunidades locales para su defensa de los recursos naturales. Mediante una metodología cualitativa basada en la revisión de archivos de prensa, trabajo de campo y entrevistas, narramos esta trama de contradicciones, asimetrías y complejidades entre empresas, Estado y comunidades indígenas. Concluimos que este período fue clave en la zona, pues se configuró un sistema interétnico inexistente en las décadas pasadas, que modificó las relaciones en este campo social. En tal escenario, si la minería y otras actividades extractivas aumentaron e intensificaron la explotación de la naturaleza (agua, minerales y energía), además de provocar importantes episodios de contaminación, las comunidades asumieron su identidad indígena, elaboraron una demanda étnica y defendieron sus recursos naturales, mediante la judicialización de casos y/o la protesta social, emergiendo nuevas relaciones interétnicas."/>
 <meta name="citation_keywords" xml:lang="es" content="extractivismo"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="4"/>
 <meta name="DC.Identifier.pageNumber" content="149-188"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1858240319"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/4.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Azócar Duarte, R. (2025). Tensiones socioambientales en la provincia El Loa: expansión extractiva y etnicidad en territorio atacameño (1990-2010). <i>Estudios Públicos</i>, <i>180</i>, 149-188. <a href="4.html">https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/4.html</a></div>
+  <div class="csl-entry">Azócar Duarte, R. (2025). Tensiones socioambientales en la provincia El Loa: expansión extractiva y etnicidad en territorio atacameño (1990-2010). <i>Estudios Públicos</i>, <i>180</i>, 149-188. <a href="https://doi.org/10.38178/07183089/1858240319">https://doi.org/10.38178/07183089/1858240319</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1858240319"><span>DOI</span> https://doi.org/10.38178/07183089/1858240319</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

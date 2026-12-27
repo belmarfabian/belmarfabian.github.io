@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="181"/>
 <meta name="citation_firstpage" content="177"/>
 <meta name="citation_lastpage" content="186"/>
+<meta name="citation_doi" content="10.38178/071830891604250124"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/17.html"/>
 <meta name="citation_abstract" xml:lang="es" content="Este artículo examina la noción de relatos sociológicos propuesta por Claudio Ramos en su análisis de la obra de tres sociólogos chilenos cuya producción se desarrolló a lo largo de las últimas cuatro décadas del siglo XX, proyectándose hasta el presente. Analizo, en veta sociológica-autobiográfica, algunas dimensiones fundamentales del desenvolvimiento de dichos relatos: su carácter disciplinario e híbrido a la vez; su carácter competitivo; su inserción en la sociedad civil e imbricación con los medios de comunicación. Además, a la manera de un metarrelato, propongo un enfoque que permite estudiar los relatos analizados por Ramos desde el punto de vista de los roles que entrelazadamente van asumiendo los sociólogos protagonistas: como investigadores académicos, como productores de conocimiento transdisciplinario, como practicantes reflexivos formadores de sucesores, y en tanto contendientes en el campo sociológico y como participantes en la deliberación pública."/>
 <meta name="citation_keywords" xml:lang="es" content="sociología"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="17"/>
 <meta name="DC.Identifier.pageNumber" content="177-186"/>
+<meta name="DC.Identifier.DOI" content="10.38178/071830891604250124"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/17.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Joaquín Brunner, J. (2026). Relatos sociológicos y biográficos. <i>Estudios Públicos</i>, <i>181</i>, 177-186. <a href="17.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/17.html</a></div>
+  <div class="csl-entry">Brunner, J. J. (2026). Relatos sociológicos y biográficos. <i>Estudios Públicos</i>, <i>181</i>, 177-186. <a href="https://doi.org/10.38178/071830891604250124">https://doi.org/10.38178/071830891604250124</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/071830891604250124"><span>DOI</span> https://doi.org/10.38178/071830891604250124</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

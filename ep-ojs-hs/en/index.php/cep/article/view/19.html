@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="181"/>
 <meta name="citation_firstpage" content="195"/>
 <meta name="citation_lastpage" content="207"/>
+<meta name="citation_doi" content="10.38178/071830891603250124"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/19.html"/>
 <meta name="citation_abstract" xml:lang="es" content="En diálogo con los comentarios recibidos, el artículo coincide en señalar la potencial contribución del libro a la reflexividad disciplinar y destaca elementos centrales de la ‘meta-perspectiva’ del autor para indagar en la construcción investigativa realizada por Tomás Moulian, José Joaquín Brunner y Pedro Morandé, expresada en sus relatos sociológicos; de tal modo, presenta fundamentos para el armado del metarrelato del libro. Entre tales elementos están el análisis de redes híbridas integradas por actores humanos y textos; la orientación pragmática, que atiende los procesos productivos de las obras y relatos, así como de difusión y uso de ellas; el carácter de narrativas científicas sustentadas en conexiones evidenciales que distinguen a estos relatos de otros, como los ideológicos; la performatividad limitada, en contraste con la mayor fuerza que esta tiende a lograr en el caso de narrativas positivistas vinculadas estrechamente al Estado como muchas del área de la economía. La extensión del texto, que todos mencionan, fue un derivado de los objetivos comparativos e integrativos buscados. En cuanto a la situación nacional, actual y futura, se plantea que en los últimos 15 años han emergido nuevos relatos, aunque en un cuadro de mayor fragmentación."/>
 <meta name="citation_keywords" xml:lang="es" content="relato sociológico"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="19"/>
 <meta name="DC.Identifier.pageNumber" content="195-207"/>
+<meta name="DC.Identifier.DOI" content="10.38178/071830891603250124"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/19.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Ramos Zincke, C. (2026). Sobre la construcción de un metarrelato sociológico. <i>Estudios Públicos</i>, <i>181</i>, 195-207. <a href="19.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/19.html</a></div>
+  <div class="csl-entry">Ramos Zincke, C. (2026). Sobre la construcción de un metarrelato sociológico. <i>Estudios Públicos</i>, <i>181</i>, 195-207. <a href="https://doi.org/10.38178/071830891603250124">https://doi.org/10.38178/071830891603250124</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/071830891603250124"><span>DOI</span> https://doi.org/10.38178/071830891603250124</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

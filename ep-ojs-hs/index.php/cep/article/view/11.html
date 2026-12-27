@@ -30,6 +30,7 @@
 <meta name="citation_issue" content="181"/>
 <meta name="citation_firstpage" content="39"/>
 <meta name="citation_lastpage" content="75"/>
+<meta name="citation_doi" content="10.38178/071830892106251606"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/11.html"/>
 <meta name="citation_abstract" xml:lang="es" content="Este artículo argumenta que el historiador, educador y político liberal chileno Miguel Luis Amunátegui (1828-1888) no solo poseía un pensamiento político de fondo, que permite explicar su adhesión a la causa emancipatoria de las mujeres, sino incluso una utopía que, siguiendo a John Rawls, calificamos en primer término de realista, y luego de liberal y feminista. El artículo combina la historia intelectual y la filosofía política, en la medida en que, por una parte, explora el pensamiento político de un protagonista de siglo XIX chileno y, por otra, lo estudia a la luz de ciertas categorías de la filosofía política, como las de utopía, utopía realista, utopía liberal y utopía feminista. El estudio aborda un tema poco estudiado y, sobre todo, desde una perspectiva poco adoptada: los orígenes intelectuales del feminismo chileno, anteriores a su configuración como movimiento asociativo, desde la perspectiva de la utopía, en los términos indicados. Además, problematiza la crítica de algunas autoras (teóricas e historiadoras), según la cual el liberalismo supondría un universalismo abstracto, que excluiría a las mujeres y a otros grupos históricamente subordinados. Por último, el artículo concluye que las medidas de Miguel Luis Amunátegui en favor del acceso de las mujeres a la educación solo pueden explicarse a partir de una concepción política de fondo, que los autores califican de utópico en un triple sentido —realista, liberal y feminista—, aunque situado en un determinado contexto histórico."/>
 <meta name="citation_keywords" xml:lang="es" content="Miguel Luis Amunátegui"/>
@@ -49,6 +50,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="11"/>
 <meta name="DC.Identifier.pageNumber" content="39-75"/>
+<meta name="DC.Identifier.DOI" content="10.38178/071830892106251606"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/11.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -307,7 +309,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Schwember Augiera, F. y Verbal, V. (2026). Estado, libertad y educación de las mujeres: la utopía realista de Miguel Luis Amunátegui. <i>Estudios Públicos</i>, <i>181</i>, 39-75. <a href="11.html">https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/11.html</a></div>
+  <div class="csl-entry">Schwember Augiera, F. y Verbal, V. (2026). Estado, libertad y educación de las mujeres: la utopía realista de Miguel Luis Amunátegui. <i>Estudios Públicos</i>, <i>181</i>, 39-75. <a href="https://doi.org/10.38178/071830892106251606">https://doi.org/10.38178/071830892106251606</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -456,7 +458,7 @@
 	PDF
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/071830892106251606"><span>DOI</span> https://doi.org/10.38178/071830892106251606</a>					</div>
 				
 								
 																								
@@ -552,7 +554,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -631,7 +633,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

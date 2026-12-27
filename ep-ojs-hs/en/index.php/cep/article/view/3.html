@@ -30,6 +30,7 @@
 <meta name="citation_issue" content="180"/>
 <meta name="citation_firstpage" content="99"/>
 <meta name="citation_lastpage" content="148"/>
+<meta name="citation_doi" content="10.38178/07183089/1746241021"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/3.html"/>
 <meta name="citation_abstract" xml:lang="es" content="Este artículo estima para Chile la magnitud de los empleos verdes y marrones en el contexto de la transición hacia una economía medioambientalmente sostenible. El artículo propone una metodología de medición de este tipo de empleos construida en base a los clasificadores de ocupaciones y actividad económica para Chile (CIUO08.CL y CAENES). Las estimaciones indican que en 2022 el 16,7% de los empleos corresponden a empleos verdes, mientras que el 6,5% son empleos marrones, es decir, corren el riesgo de ser destruidos. Solo el 13,3% de los empleos marrones tiene educación superior completa, mientras que en el caso de los empleos verdes el 30,7% cuenta con este nivel educativo. Los campos de estudio en los que se formaron los ocupados con educación superior completa que ejercen empleos verdes se concentran en ingeniería y profesiones afines, educación comercial y administración, y arquitectura y construcción. La destrucción de empleos marrones afectará fundamentalmente a ocupados que ejercen ocupaciones de mediana o baja calificación, dado que apenas el 6,1% de los ocupados en empleos marrones ejerce ocupaciones de alta calificación, lo que contrasta con el 28,8% de los empleos verdes que corresponden a esta categoría. En base a un modelo logit, se muestra que, para la muestra de empleos verdes y marrones, utilizar frecuentemente las habilidades de destreza manual, habilidades numéricas simples y complejas, planificación de tiempo propio y de otros, resolución de problemas complejos y trabajar en equipo, aumenta la probabilidad de tener un empleo verde respecto de alguien que no utiliza frecuentemente estas habilidades."/>
 <meta name="citation_keywords" xml:lang="es" content="economía laboral"/>
@@ -49,6 +50,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="3"/>
 <meta name="DC.Identifier.pageNumber" content="99-148"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1746241021"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/3.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -307,7 +309,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Acuña, J., &#38; Bravo, J. (2025). Mercado laboral para la transición hacia una economía verde: un estudio para Chile. <i>Estudios Públicos</i>, <i>180</i>, 99-148. <a href="3.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/3.html</a></div>
+  <div class="csl-entry">Acuña, J., &#38; Bravo, J. (2025). Mercado laboral para la transición hacia una economía verde: un estudio para Chile. <i>Estudios Públicos</i>, <i>180</i>, 99-148. <a href="https://doi.org/10.38178/07183089/1746241021">https://doi.org/10.38178/07183089/1746241021</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -456,7 +458,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1746241021"><span>DOI</span> https://doi.org/10.38178/07183089/1746241021</a>					</div>
 				
 								
 																								
@@ -552,7 +554,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -631,7 +633,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

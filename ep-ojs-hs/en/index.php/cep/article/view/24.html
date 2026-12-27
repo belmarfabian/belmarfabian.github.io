@@ -32,6 +32,7 @@
 <meta name="citation_issue" content="182"/>
 <meta name="citation_firstpage" content="11"/>
 <meta name="citation_lastpage" content="57"/>
+<meta name="citation_doi" content="10.38178/071830891745250319"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/24.html"/>
 <meta name="citation_abstract" xml:lang="es" content="La desaceleración en el crecimiento económico de Chile ha generado un amplio debate en el ámbito público y académico. Este artículo busca cuantificar la magnitud y describir las características de este decepcionante crecimiento, utilizando metodologías independientes pero complementarias. En particular, se combina la evidencia comparada entre países, el análisis de la productividad total de factores entre sectores económicos, la estimación de regresiones de crecimiento y la aplicación de contrafactuales sintéticos. Estos métodos permiten evidenciar que: (i) la desaceleración del crecimiento en Chile ha ido más allá del efecto de convergencia económica, y no se observa un efecto incremental de reformas estructurales en décadas recientes; (ii) las particularidades sectoriales en Chile contribuyen de forma importante a la desaceleración de la productividad total de factores, particularmente en minería, construcción y energía; y (iii) los ejercicios contrafactuales sugieren que la desaceleración respecto de tendencias previas se explica en partes similares por factores internos y externos. En conjunto, los distintos enfoques metodológicos coinciden en que una tasa de crecimiento per cápita coherente con el nivel actual de desarrollo de Chile, se ubica en torno al 3%. Ello permitiría retomar una senda acorde con la convergencia a niveles de ingreso mayor en el futuro."/>
 <meta name="citation_keywords" xml:lang="es" content="Chile"/>
@@ -52,6 +53,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="24"/>
 <meta name="DC.Identifier.pageNumber" content="11-57"/>
+<meta name="DC.Identifier.DOI" content="10.38178/071830891745250319"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/24.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -318,7 +320,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">García, P., Magendzo, I., &#38; Toni, E. (2026). Convergencia interrumpida: Chile y su decepcionante crecimiento. <i>Estudios Públicos</i>, <i>182</i>, 11-57. <a href="24.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/24.html</a></div>
+  <div class="csl-entry">García, P., Magendzo, I., &#38; Toni, E. (2026). Convergencia interrumpida: Chile y su decepcionante crecimiento. <i>Estudios Públicos</i>, <i>182</i>, 11-57. <a href="https://doi.org/10.38178/071830891745250319">https://doi.org/10.38178/071830891745250319</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -467,7 +469,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/071830891745250319"><span>DOI</span> https://doi.org/10.38178/071830891745250319</a>					</div>
 				
 								
 																								
@@ -563,7 +565,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -642,7 +644,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

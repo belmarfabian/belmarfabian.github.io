@@ -30,6 +30,7 @@
 <meta name="citation_issue" content="183"/>
 <meta name="citation_firstpage" content="43"/>
 <meta name="citation_lastpage" content="76"/>
+<meta name="citation_doi" content="10.38178/07183089/1342251005"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/34.html"/>
 <meta name="citation_abstract" xml:lang="es" content="En las últimas décadas, Chile ha experimentado una acelerada transición demográfica, alcanzando en 2025 un mínimo histórico en la Tasa Global de Fecundidad de 0,99 hijos por mujer. Este artículo analiza las causas de esta marcada disminución de la natalidad evaluando la aplicabilidad del enfoque de Claudia Goldin —centrado en los ‘trabajos codiciosos’ y en la penalización de la carrera profesional— frente a la perspectiva de la ‘crisis de cuidados’ y la precarización de la reproducción social en un contexto neoliberal. A través de una metodología cualitativa exploratoria, basada en cuestionarios semiestructurados a 77 mujeres (madres y no madres residentes en Chile, con un contraste exploratorio en Austria), el estudio que presenta este artículo investiga las decisiones reproductivas y la conciliación entre vida laboral y familiar. Los resultados indican que, aunque la brecha salarial y la desaceleración profesional están presentes, la caída de la natalidad en Chile no responde primordialmente a una maximización de expectativas profesionales o al sacrificio de carreras intensivas. Emerge, en cambio, como una respuesta racional frente a la sobrecarga del cuidado, la pérdida de autonomía y la existencia de un sistema institucional que privatiza los costos de la crianza, exponiendo la maternidad a severos riesgos económicos y sociales."/>
 <meta name="citation_keywords" xml:lang="es" content="caída de la natalidad"/>
@@ -50,6 +51,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="34"/>
 <meta name="DC.Identifier.pageNumber" content="43-76"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1342251005"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/34.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -309,7 +311,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Palacios, P. y Elena Tobar, M. (2026). Caída de la natalidad en Chile: ¿carrera o crisis de cuidados?. <i>Estudios Públicos</i>, <i>183</i>, 43-76. <a href="34.html">https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/34.html</a></div>
+  <div class="csl-entry">Palacios, P. y Tobar, M. E. (2026). Caída de la natalidad en Chile: ¿carrera o crisis de cuidados? <i>Estudios Públicos</i>, <i>183</i>, 43-76. <a href="https://doi.org/10.38178/07183089/1342251005">https://doi.org/10.38178/07183089/1342251005</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -458,7 +460,7 @@
 	PDF
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1342251005"><span>DOI</span> https://doi.org/10.38178/07183089/1342251005</a>					</div>
 				
 								
 																								
@@ -554,7 +556,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -633,7 +635,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

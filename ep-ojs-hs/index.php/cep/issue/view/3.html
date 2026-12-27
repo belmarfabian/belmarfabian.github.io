@@ -223,7 +223,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/071830891745250319"><span class="ep-doi-web">https://doi.org/</span>10.38178/071830891745250319</a>		</div>
 	
 	
 </div></div>
@@ -256,7 +256,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/071830890928250512"><span class="ep-doi-web">https://doi.org/</span>10.38178/071830890928250512</a>		</div>
 	
 	
 </div></div>
@@ -275,7 +275,7 @@
 		</a>
 	</div>
 
-				<div class="article-summary-authors">Nikolás Dejbord  Sawan, Gabriel Ugarte</div>
+				<div class="article-summary-authors">Nikolás Dejbord Sawan, Gabriel Ugarte</div>
 	
 	
 						
@@ -289,7 +289,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1729241227"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1729241227</a>		</div>
 	
 	
 </div></div>
@@ -308,7 +308,7 @@
 		</a>
 	</div>
 
-				<div class="article-summary-authors">Ricardo Paredes,  Nicolás  Rojas Covarrubias</div>
+				<div class="article-summary-authors">Ricardo Paredes, Nicolás Rojas Covarrubias</div>
 	
 	
 						
@@ -322,7 +322,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0918241210"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0918241210</a>		</div>
 	
 	
 </div></div>
@@ -358,7 +358,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1530241231"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1530241231</a>		</div>
 	
 	
 </div></div>
@@ -394,7 +394,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1846241202"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1846241202</a>		</div>
 	
 	
 </div></div>
@@ -427,7 +427,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0900250929"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0900250929</a>		</div>
 	
 	
 </div></div>
@@ -460,7 +460,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1730241206"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1730241206</a>		</div>
 	
 	
 </div></div>
@@ -493,7 +493,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0801250813"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0801250813</a>		</div>
 	
 	
 </div></div>
@@ -580,7 +580,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -659,7 +659,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

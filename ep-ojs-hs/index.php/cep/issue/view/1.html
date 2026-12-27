@@ -223,7 +223,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1157240905"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1157240905</a>		</div>
 	
 	
 </div></div>
@@ -256,7 +256,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0800250208"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0800250208</a>		</div>
 	
 	
 </div></div>
@@ -289,7 +289,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1746241021"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1746241021</a>		</div>
 	
 	
 </div></div>
@@ -322,7 +322,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1858240319"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1858240319</a>		</div>
 	
 	
 </div></div>
@@ -358,7 +358,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0749250731"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0749250731</a>		</div>
 	
 	
 </div></div>
@@ -394,7 +394,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0857250818"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0857250818</a>		</div>
 	
 	
 </div></div>
@@ -427,7 +427,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1036250423"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1036250423</a>		</div>
 	
 	
 </div></div>
@@ -460,7 +460,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/0929240730"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/0929240730</a>		</div>
 	
 	
 </div></div>
@@ -493,7 +493,7 @@
 		
 	PDF
 </a>
-								</div>
+						<a class="article-summary-doi" href="https://doi.org/10.38178/07183089/1052241003"><span class="ep-doi-web">https://doi.org/</span>10.38178/07183089/1052241003</a>		</div>
 	
 	
 </div></div>
@@ -580,7 +580,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -659,7 +659,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

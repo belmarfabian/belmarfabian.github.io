@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="180"/>
 <meta name="citation_firstpage" content="9"/>
 <meta name="citation_lastpage" content="53"/>
+<meta name="citation_doi" content="10.38178/07183089/1157240905"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/1.html"/>
 <meta name="citation_abstract" xml:lang="es" content="El artículo revisa antecedentes históricos y conceptuales a fin de precisar si el Sistema de Pensiones chileno, posreforma previsional de 2025, puede ser calificado como un modelo previsional que combina elementos neoliberales con otros que se oponen a este ideario. Describe la capitalización individual obligatoria como su elemento vertebrador y plantea que la misma se vio fortalecida con dicha reforma. Expone que el sistema fue diseñado en base a elementos que tienen un claro correlato en el ideario neoliberal como la noción de responsabilidad individual de la previsión, la preferencia de la empresa privada como administrador del ahorro y beneficios, y la capitalización en el mercado financiero, sin fines sociales. Argumenta que el Sistema de Pensiones también incorpora desde su origen elementos que colisionan de modo significativo con las ideas neoliberales y que son, fundamentalmente, el carácter coercitivo del ahorro, y otras que derivan de ella. Concluye que la reforma no produce una modificación estructural al Sistema de Pensiones chileno, a pesar de su gran magnitud y de las diversas novedades institucionales que incorpora y, en consecuencia, el sistema mantiene su identidad teórica."/>
 <meta name="citation_keywords" xml:lang="es" content="Sistema de Pensiones"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="1"/>
 <meta name="DC.Identifier.pageNumber" content="9-53"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1157240905"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/1.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Vela, J. (2025). El Sistema de Pensiones chileno posreforma 2025: ¿cuánto queda de neoliberalismo?. <i>Estudios Públicos</i>, <i>180</i>, 9-53. <a href="1.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/1.html</a></div>
+  <div class="csl-entry">Vela, J. (2025). El Sistema de Pensiones chileno posreforma 2025: ¿cuánto queda de neoliberalismo? <i>Estudios Públicos</i>, <i>180</i>, 9-53. <a href="https://doi.org/10.38178/07183089/1157240905">https://doi.org/10.38178/07183089/1157240905</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1157240905"><span>DOI</span> https://doi.org/10.38178/07183089/1157240905</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

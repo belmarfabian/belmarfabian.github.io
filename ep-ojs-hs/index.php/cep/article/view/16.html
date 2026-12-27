@@ -28,6 +28,7 @@
 <meta name="citation_issue" content="181"/>
 <meta name="citation_firstpage" content="167"/>
 <meta name="citation_lastpage" content="176"/>
+<meta name="citation_doi" content="10.38178/071830891602250124"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/16.html"/>
 <meta name="citation_abstract" xml:lang="es" content="Este artículo discute el libro Relatos sociológicos y sociedad, de Claudio Ramos, definiéndolo como una obra indispensable para la comprensión de la sociología chilena. El libro es un análisis pragmático de los relatos sociológicos de tres autores fundamentales de la sociología chilena (Moulian, Brunner y Morandé) y sus redes de producción (personales, textuales e institucionales). Su principal contribución teórica es la noción de ‘relato sociológico’, pues entrega una nueva clave analítica para entender cómo ciertas formas de conocimiento adquieren un uso práctico, dándole sentido al mundo social. De esta manera, se muestran las dimensiones de estos relatos, señalando las condiciones que permiten que algunos de ellos adquieran más difusión y preeminencia pública, así como fuerza de realidad. A partir de una lectura crítica, se interpela a la disciplina al cuestionar cómo los relatos sociológicos interactúan con otras narrativas disciplinarias, así como el papel colectivo en su producción y las restricciones potenciales para la generación de nuevos relatos en un contexto disciplinario más especializado y escéptico ante las intervenciones públicas."/>
 <meta name="citation_keywords" xml:lang="es" content="relatos sociológicos"/>
@@ -46,6 +47,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="16"/>
 <meta name="DC.Identifier.pageNumber" content="167-176"/>
+<meta name="DC.Identifier.DOI" content="10.38178/071830891602250124"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/16.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -296,7 +298,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Cortés, A. (2026). El relato sociológico de Claudio Ramos. <i>Estudios Públicos</i>, <i>181</i>, 167-176. <a href="16.html">https://belmarfabian.github.io/ep-ojs-hs/index.php/cep/article/view/16.html</a></div>
+  <div class="csl-entry">Cortés, A. (2026). El relato sociológico de Claudio Ramos. <i>Estudios Públicos</i>, <i>181</i>, 167-176. <a href="https://doi.org/10.38178/071830891602250124">https://doi.org/10.38178/071830891602250124</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -445,7 +447,7 @@
 	PDF
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/071830891602250124"><span>DOI</span> https://doi.org/10.38178/071830891602250124</a>					</div>
 				
 								
 																								
@@ -541,7 +543,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
+	<input type="hidden" name="csrfToken" value="92e44fa47dd99ba96c3d436c3e3e50b6" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -620,7 +622,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

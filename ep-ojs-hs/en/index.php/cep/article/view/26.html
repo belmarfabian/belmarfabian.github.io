@@ -20,7 +20,7 @@
 <meta name="citation_journal_title" content="Estudios Públicos"/>
 <meta name="citation_journal_abbrev" content="EP"/>
 <meta name="citation_issn" content="0718-3089"/> 
-<meta name="citation_author" content="Nikolás Dejbord  Sawan"/>
+<meta name="citation_author" content="Nikolás Dejbord Sawan"/>
 <meta name="citation_author_institution" content="Deloitte, US"/>
 <meta name="citation_author" content="Gabriel Ugarte"/>
 <meta name="citation_author_institution" content="Centro de Estudios Públicos"/>
@@ -30,6 +30,7 @@
 <meta name="citation_issue" content="182"/>
 <meta name="citation_firstpage" content="107"/>
 <meta name="citation_lastpage" content="151"/>
+<meta name="citation_doi" content="10.38178/07183089/1729241227"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/26.html"/>
 <meta name="citation_abstract" xml:lang="es" content="La efectividad del sistema regulatorio de un país para promover el desarrollo económico sostenible no se caracteriza solo por el alcance de su regulación, sino también por la consistencia, la rendición de cuentas y la transparencia de sus instituciones y procesos de gobernanza. Este artículo evalúa el impacto económico de la burocracia regulatoria (red tape policy) sobre la inversión en Chile. Mediante la aplicación de una metodología innovadora, basada en microdatos provenientes de una encuesta empresarial de alcance nacional, hallamos evidencia de una distorsión significativa que afecta a las empresas que declaran enfrentar a la burocracia regulatoria como una restricción para su crecimiento. Nuestro escenario base indica que el costo de la burocracia regulatoria asciende a un 7,4% del PIB y proviene tanto de la subinversión como de la asignación ineficiente de capital. Los resultados refuerzan la importancia de implementar de manera efectiva mejoras regulatorias. De modo más general, esta evaluación amplía el alcance de la literatura existente sobre los factores que generan ineficiencias en la asignación de recursos y sienta las bases para un análisis más profundo del impacto de la burocracia regulatoria en las economías en desarrollo del sur global."/>
 <meta name="citation_keywords" xml:lang="es" content="burocracia regulatoria"/>
@@ -40,7 +41,7 @@
 <meta name="citation_keywords" xml:lang="es" content="regulación"/>
 <meta name="citation_pdf_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/download/26/26.html"/>
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
-<meta name="DC.Creator.PersonalName" content="Nikolás Dejbord  Sawan"/>
+<meta name="DC.Creator.PersonalName" content="Nikolás Dejbord Sawan"/>
 <meta name="DC.Creator.PersonalName" content="Gabriel Ugarte"/>
 <meta name="DC.Date.created" scheme="ISO8601" content="2026-01-09"/>
 <meta name="DC.Date.dateSubmitted" scheme="ISO8601" content="2026-01-09"/>
@@ -50,6 +51,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="26"/>
 <meta name="DC.Identifier.pageNumber" content="107-151"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/1729241227"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/26.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -241,7 +243,7 @@
 																							<div class="article-details-authors">
 											<div class="article-details-author ep-autor" id="author-38">
 							<div class="article-details-author-name ep-autor-nombre">
-								Nikolás Dejbord  Sawan
+								Nikolás Dejbord Sawan
 															</div>
 															<div class="article-details-author-affiliation">
 									Deloitte, US
@@ -309,7 +311,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Dejbord Sawan, N., &#38; Ugarte, G. (2026). El costo económico de la burocracia regulatoria en Chile. <i>Estudios Públicos</i>, <i>182</i>, 107-151. <a href="26.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/26.html</a></div>
+  <div class="csl-entry">Dejbord Sawan, N., &#38; Ugarte, G. (2026). El costo económico de la burocracia regulatoria en Chile. <i>Estudios Públicos</i>, <i>182</i>, 107-151. <a href="https://doi.org/10.38178/07183089/1729241227">https://doi.org/10.38178/07183089/1729241227</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -458,7 +460,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/1729241227"><span>DOI</span> https://doi.org/10.38178/07183089/1729241227</a>					</div>
 				
 								
 																								
@@ -554,7 +556,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -633,7 +635,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });

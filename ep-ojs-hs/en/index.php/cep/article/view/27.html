@@ -22,7 +22,7 @@
 <meta name="citation_issn" content="0718-3089"/> 
 <meta name="citation_author" content="Ricardo Paredes"/>
 <meta name="citation_author_institution" content="TDLC"/>
-<meta name="citation_author" content=" Nicolás  Rojas Covarrubias"/>
+<meta name="citation_author" content="Nicolás Rojas Covarrubias"/>
 <meta name="citation_author_institution" content="Tribunal para la libre competencia y Universidad de Chile"/>
 <meta name="citation_title" content="El propósito de la legislación de la libre competencia en Chile"/>
 <meta name="citation_language" content="es"/>
@@ -30,13 +30,14 @@
 <meta name="citation_issue" content="182"/>
 <meta name="citation_firstpage" content="153"/>
 <meta name="citation_lastpage" content="181"/>
+<meta name="citation_doi" content="10.38178/07183089/0918241210"/>
 <meta name="citation_abstract_html_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/27.html"/>
 <meta name="citation_abstract" xml:lang="es" content="A partir de la revisión de la ley, de la opinión de expertos y de la jurisprudencia, deducimos el propósito de la legislación de la libre competencia en Chile, un aspecto clave para dar certeza jurídica en un área consolidada en los EE. UU. y Europa, y de creciente importancia en los países en desarrollo. Reconociendo que distintos objetivos pueden ser contradictorios, nos enfocamos en identificar la forma en que la jurisprudencia se ha inclinado por alguno de ellos. Revisamos en qué medida se ha aumentado el número y tipo de objetivos. Concluimos que, aunque ha habido consideraciones que denotan la preocupación por objetivos tales como la autonomía y la no discriminación, ellos no han sido contradictorios con uno de “bienestar general”. Adicionalmente, mostramos que ha existido cierta ambigüedad si el estándar seguido es el de bienestar total o aquel del consumidor, sin perjuicio que no identificamos que ello haya tenido consecuencias prácticas. Finalmente, concluimos que la norma actual y la jurisprudencia es consistente con la inclusión de consideraciones tales como la no discriminación, de algunos aspectos relativos al mercado del trabajo, y equidad distributiva, sin que ello haya comprometido el estándar de bienestar que ha sido el más consensuado para la legislación chilena."/>
 <meta name="citation_keywords" xml:lang="es" content="Libre competencia; estándares; Brandais"/>
 <meta name="citation_pdf_url" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/download/27/27.html"/>
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
 <meta name="DC.Creator.PersonalName" content="Ricardo Paredes"/>
-<meta name="DC.Creator.PersonalName" content=" Nicolás  Rojas Covarrubias"/>
+<meta name="DC.Creator.PersonalName" content="Nicolás Rojas Covarrubias"/>
 <meta name="DC.Date.created" scheme="ISO8601" content="2026-05-24"/>
 <meta name="DC.Date.dateSubmitted" scheme="ISO8601" content="2026-05-24"/>
 <meta name="DC.Date.issued" scheme="ISO8601" content="2026-05-24"/>
@@ -45,6 +46,7 @@
 <meta name="DC.Format" scheme="IMT" content="application/pdf"/>
 <meta name="DC.Identifier" content="27"/>
 <meta name="DC.Identifier.pageNumber" content="153-181"/>
+<meta name="DC.Identifier.DOI" content="10.38178/07183089/0918241210"/>
 <meta name="DC.Identifier.URI" content="https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/27.html"/>
 <meta name="DC.Language" scheme="ISO639-1" content="es"/>
 <meta name="DC.Source" content="Estudios Públicos"/>
@@ -239,7 +241,7 @@
 																				</div>
 											<div class="article-details-author ep-autor" id="author-41">
 							<div class="article-details-author-name ep-autor-nombre">
-								 Nicolás  Rojas Covarrubias
+								Nicolás Rojas Covarrubias
 															</div>
 															<div class="article-details-author-affiliation">
 									Tribunal para la libre competencia y Universidad de Chile
@@ -299,7 +301,7 @@
 		</h2>
 		<div id="citationOutput" class="article-details-how-to-cite-citation" role="region" aria-live="polite">
             <div class="csl-bib-body">
-  <div class="csl-entry">Paredes, R., &#38; Nicolás Rojas Covarrubias, . (2026). El propósito de la legislación de la libre competencia en Chile. <i>Estudios Públicos</i>, <i>182</i>, 153-181. <a href="27.html">https://belmarfabian.github.io/ep-ojs-hs/en/index.php/cep/article/view/27.html</a></div>
+  <div class="csl-entry">Paredes, R., &#38; Rojas Covarrubias, N. (2026). El propósito de la legislación de la libre competencia en Chile. <i>Estudios Públicos</i>, <i>182</i>, 153-181. <a href="https://doi.org/10.38178/07183089/0918241210">https://doi.org/10.38178/07183089/0918241210</a></div>
 </div>
 		</div>
 		<div class="dropdown">
@@ -448,7 +450,7 @@
 	PDF (Spanish)
 </a>
 							</div>
-																													</div>
+																								<a class="ep-doi" href="https://doi.org/10.38178/07183089/0918241210"><span>DOI</span> https://doi.org/10.38178/07183089/0918241210</a>					</div>
 				
 								
 																								
@@ -544,7 +546,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="6d5b6a2479ae9402773e3c8b58543ef5" />
+	<input type="hidden" name="csrfToken" value="a00c329391a139f2978df4218997fcb9" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -623,7 +625,8 @@
     entradas.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
     var actual = null;
     document.querySelectorAll('.ep-pag-sec').forEach(function (s) { if (!actual && visibles[s.id]) actual = s.id; });
-    if (!actual) return;
+    var primera = document.querySelector('.ep-pag-sec');
+    if (!actual && primera.getBoundingClientRect().top < 0) return;
     enlaces.forEach(function (a) { a.classList.remove('activo'); });
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });
