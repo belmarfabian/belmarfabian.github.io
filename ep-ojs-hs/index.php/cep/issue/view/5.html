@@ -21,7 +21,7 @@
 <link rel="alternate" type="application/atom+xml" href="#">
 <link rel="alternate" type="application/rdf+xml" href="#">
 <link rel="alternate" type="application/rss+xml" href="#">
-	<link rel="stylesheet" href="../../../../plugins/themes/healthSciences/libs/app.min.css" type="text/css" /><link rel="stylesheet" href="../../../../tema.css?v=3ccdfc57" type="text/css" /><link rel="stylesheet" href="../../../../plugins/themes/estudiosPublicosHS/styles/ep.css?v=3ccdfc57" type="text/css" />
+	<link rel="stylesheet" href="../../../../plugins/themes/healthSciences/libs/app.min.css" type="text/css" /><link rel="stylesheet" href="../../../../tema.css?v=687a12dc" type="text/css" /><link rel="stylesheet" href="../../../../plugins/themes/estudiosPublicosHS/styles/ep.css?v=687a12dc" type="text/css" />
 </head>
 <body dir="ltr">
 
@@ -602,7 +602,7 @@
 					<span aria-hidden="true">&times;</span>
 				</button>
 								<form class="form-login" id="loginModalForm" method="post" action="#">
-	<input type="hidden" name="csrfToken" value="640fd74b2d7ea67dd4c42419ead7dd74" />
+	<input type="hidden" name="csrfToken" value="dc5722a2ebfee2b07877ce6d54a18dc0" />
 	<input type="hidden" name="source" value=""/>
 
 	<fieldset>
@@ -686,6 +686,19 @@
     if (porId[actual]) porId[actual].classList.add('activo');
   }, { rootMargin: '-15% 0px -60% 0px' });
   document.querySelectorAll('.ep-pag-sec').forEach(function (s) { obs.observe(s); });
+})();
+
+/* Menú: marca la sección en que está el lector. "Números" se marca también en el archivo, los especiales y los videos. */
+(function () {
+  function ruta(p) { return p.replace(/\.html$/, '').replace(/\/$/, ''); }
+  var aqui = ruta(location.pathname), numeros = /\/(issue(\/|$)|numeros-especiales|audiovisual)/;
+  document.querySelectorAll('#primaryNav > li:not(.nmi_type_search) > a').forEach(function (a) {
+    var igual = !!a.pathname && ruta(a.pathname) === aqui;
+    if (igual || (a.parentElement.querySelector('.dropdown-menu') && numeros.test(aqui))) {
+      a.classList.add('ep-aqui');
+      a.setAttribute('aria-current', igual ? 'page' : 'true');
+    }
+  });
 })();
 
 /* Lupa del menú: abre un buscador desplegable; el enlace lleva a la búsqueda avanzada. */
