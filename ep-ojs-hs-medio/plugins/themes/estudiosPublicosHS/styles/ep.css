@@ -1232,3 +1232,9 @@ html .issue-toc-section .article-summary-doi, .ep-lateral-metricas dt { font-siz
   .pdf-header .pdf-return-article { flex: 1 1 0; min-width: 0; max-width: none; }
   .pdf-header .pdf-download-button { flex: none; max-width: none; }
 }
+@media (min-width: 992px) {
+ html .container.page-custom, html.ep-zoom .container.page-custom, html .container.page-login, html .container.page-register, html .container.page-contact { max-width: min(1016px, 87.3vw) !important; }
+ .page-custom > .row > [class*="col-"], .page-login > .row > [class*="col-"], .page-register > .row > [class*="col-"], .page-contact > .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+ .ep-pag .ep-pag-grid { grid-template-columns: 190px minmax(0, 1fr); column-gap: 44px; margin-left: -234px; }
+ .ep-pag-indice a { padding-left: .8rem; padding-right: .6rem; }
+}
