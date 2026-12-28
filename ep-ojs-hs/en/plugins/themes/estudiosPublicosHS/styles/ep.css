@@ -356,9 +356,9 @@
 .ep-of { list-style: none; padding: 0; margin: 0; }
 .ep-of li { padding: 1.4rem 0; border-bottom: 1px solid #e6e6e6; }
 .ep-of-sec { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #666; }
-.ep-of h3 { font-size: 1.3rem; line-height: 1.35; margin: .3rem 0 .35rem; }
-.ep-of h3 a { color: #1B1C1E; text-decoration: none; }
-.ep-of h3 a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
+.ep-of :is(h2, h3) { font-size: 1.3rem; line-height: 1.35; margin: .3rem 0 .35rem; }
+.ep-of :is(h2, h3) a { color: #1B1C1E; text-decoration: none; }
+.ep-of :is(h2, h3) a:hover { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 3px; }
 .ep-of-aut { color: #555; font-size: .92rem; margin: 0 0 .4rem; }
 .ep-of-mas { font-size: .85rem; font-weight: 600; color: #1B1C1E !important; }
 .ep-esp { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e6e6e6; }
@@ -794,8 +794,8 @@ html:lang(en) .page-article .article-details-galleys-btm .btn::before { content:
 .ep-of li, .ep-of li.ep-of-con-imagen { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 22.4px; align-items: start; padding: 0 0 16px; margin: 0 0 16px; border-bottom: 1px solid #e6e6e6; }
 .ep-of-img img { width: 160px; height: 107px; object-fit: cover; }
 .ep-of li > div { display: flex; flex-direction: column; }
-.ep-of h3 { order: 1; font-family: "PT Serif", serif; font-size: 19.2px; line-height: 1.3; font-weight: 400; margin: 0 0 4.8px; }
-.ep-of h3 a { color: #333; }
+.ep-of :is(h2, h3) { order: 1; font-family: "PT Serif", serif; font-size: 19.2px; line-height: 1.3; font-weight: 400; margin: 0 0 4.8px; }
+.ep-of :is(h2, h3) a { color: #333; }
 .ep-of-aut { order: 2; font-size: 14.4px; color: #555; margin: 0 0 6px; }
 .ep-of-sec { order: 3; font-size: 11.5px; color: #595959; margin-top: 2px; }
 .ep-of-mas { display: none !important; }
@@ -918,7 +918,7 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 /* 54c. Reseñas y Online First en celular: mismos márgenes que las demás páginas; el DOI no se sale */
 @media (max-width: 991.98px) { .page-custom:has(.ep-of) { max-width: 100% !important; } }
 .ep-of-aut a { overflow-wrap: anywhere; }
-@media (max-width: 640px) { .ep-of h3 { font-size: 16px; } .page-content .ep-of p.ep-of-aut { font-size: 13.5px; } }
+@media (max-width: 640px) { .ep-of :is(h2, h3) { font-size: 16px; } .page-content .ep-of p.ep-of-aut { font-size: 13.5px; } }
 /* 54d. Menú del celular: "Números" legible al abrirlo, filas más altas y separadas */
 @media (max-width: 991.98px) {
   #main-navbar { padding: 6px 0 14px; }
@@ -1001,7 +1001,7 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
   html .container .issue-toc-section .article-summary-cover img,
   html .search-results .article-summary-cover img { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); object-fit: cover; }
   html .container .issue-toc-section .article-summary-body, html .search-results .article-summary-body { flex: 1 1 0; min-width: 0; padding: 0; }
-  html .container .issue-toc-section .article-summary-title, html .search-results .article-summary-title, html .ep-of h3 { font-size: 20px; line-height: 1.3; margin: 0 0 4.8px; }
+  html .container .issue-toc-section .article-summary-title, html .search-results .article-summary-title, html .ep-of :is(h2, h3) { font-size: 20px; line-height: 1.3; margin: 0 0 4.8px; }
   html .container .issue-toc-section .article-summary-authors, html .search-results .article-summary-authors { font-size: 14.4px; line-height: 1.5; margin: 0 0 6px; }
   html .ep-of li, html .ep-of li.ep-of-con-imagen { grid-template-columns: var(--ep-foto-ancho) minmax(0, 1fr); align-items: center; gap: 25.6px; margin: 0 0 20px; padding: 0 0 20px; }
   html .ep-of-img img { width: var(--ep-foto-ancho); height: var(--ep-foto-alto); }
@@ -1047,7 +1047,7 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
   html .page-header h1, html .page-search .page-header h1, html .page-archives .page-header h1 { font-size: clamp(33px, calc(16.59px + 1.654vw), 41.6px); }
   html.ep-zoom .page-header h1 { font-size: 41.6px; }
 }
-.article-summary-title, .article-summary-title a, .ep-of h3, .page-header h1, .article-details-fulltitle, .ep-esp h2, .ep-pag-sec h2 { text-wrap: balance; }
+.article-summary-title, .article-summary-title a, .ep-of :is(h2, h3), .page-header h1, .article-details-fulltitle, .ep-esp h2, .ep-pag-sec h2 { text-wrap: balance; }
 .page-content p, .article-details-abstract p { text-wrap: pretty; }
 /* 57d. Texto corrido con las líneas más juntas (de 1,9 a 1,6) */
 .page-custom .page-content p, .page-custom .page-content li, .page-custom .page-content dd,
