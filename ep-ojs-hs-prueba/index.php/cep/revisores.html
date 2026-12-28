@@ -500,5 +500,5 @@ document.querySelectorAll('.ep-lista-col li').forEach(li=>{const o=li.querySelec
 document.querySelectorAll('.ep-contacto p').forEach(p=>{if(/^Monseñor/.test(p.textContent))p.innerHTML=p.innerHTML.replace('Monseñor Sótero Sanz 162, Providencia<br>','<span style="white-space:nowrap">Monseñor Sótero Sanz 162</span><br>Providencia, ').replace('Santiago de Chile, CP 7500011','Santiago de Chile<br>CP 7500011')});
 
 }
-try{var epY=sessionStorage.getItem(epK+"-y");if(epY!==null){sessionStorage.removeItem(epK+"-y");document.documentElement.style.scrollBehavior="auto";scrollTo(0,+epY);document.documentElement.style.scrollBehavior=""}}catch(e){}})();</script></body>
+try{var epY=sessionStorage.getItem(epK+"-y");if(epY!==null){sessionStorage.removeItem(epK+"-y");document.documentElement.style.scrollBehavior="auto";scrollTo(0,+epY);document.documentElement.style.scrollBehavior=""}else if(location.hash&&document.querySelector(location.hash)){var epD=document.querySelector(location.hash);epD.style.scrollMarginTop="120px";document.documentElement.style.scrollBehavior="auto";epD.scrollIntoView();document.documentElement.style.scrollBehavior=""}}catch(e){}})();</script></body>
 </html>

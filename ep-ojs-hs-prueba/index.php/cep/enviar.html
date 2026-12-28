@@ -556,5 +556,5 @@ if(epO==="1"){var epS=document.createElement("style");epS.textContent=".ep-envia
 (()=>{const h=document.querySelector('.page-header');const p=document.createElement('div');p.className='ep-enviar-aviso';p.innerHTML='<p>Para enviar un artículo necesita una cuenta en la revista. Si ya la tiene, entre aquí abajo. Si es su primera vez, créela: toma un par de minutos.</p><a class="ep-boton" href="#">Crear una cuenta</a>';h.after(p)})();
 
 }
-try{var epY=sessionStorage.getItem(epK+"-y");if(epY!==null){sessionStorage.removeItem(epK+"-y");document.documentElement.style.scrollBehavior="auto";scrollTo(0,+epY);document.documentElement.style.scrollBehavior=""}}catch(e){}})();</script></body>
+try{var epY=sessionStorage.getItem(epK+"-y");if(epY!==null){sessionStorage.removeItem(epK+"-y");document.documentElement.style.scrollBehavior="auto";scrollTo(0,+epY);document.documentElement.style.scrollBehavior=""}else if(location.hash&&document.querySelector(location.hash)){var epD=document.querySelector(location.hash);epD.style.scrollMarginTop="120px";document.documentElement.style.scrollBehavior="auto";epD.scrollIntoView();document.documentElement.style.scrollBehavior=""}}catch(e){}})();</script></body>
 </html>
