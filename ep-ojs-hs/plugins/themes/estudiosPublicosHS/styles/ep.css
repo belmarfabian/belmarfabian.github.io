@@ -551,7 +551,6 @@ a.login, .form-group-login a, .form-group-register a { text-decoration: underlin
 .page-article .ep-autor { display: block !important; margin: 0; padding: 0; border: 0; }
 .page-article .ep-autor-nombre { display: block !important; font-size: 1.08rem; font-weight: 600; color: #1B1C1E; }
 .page-article .article-details-author-affiliation { font-size: .9rem; color: #555; margin-top: .1rem; }
-.page-article .article-details-bio-toggle { background: none; border: 0; padding: 0; font-size: .82rem; text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; color: #1B1C1E; margin-top: .2rem; }
 .page-article .ep-autor .ep-orcid { margin-left: .35rem; }
 
 /* 32. DOI en vez de páginas (lista) y al lado del PDF (artículo) */
@@ -1246,3 +1245,12 @@ html .issue-toc-section .article-summary-doi, .ep-lateral-metricas dt { font-siz
   html .ep-pag-grid { grid-template-columns: 190px minmax(0, 1fr); column-gap: 44px; margin-left: -234px; }
   html .ep-pag-indice a { padding-left: .8rem; padding-right: .6rem; }
 }
+
+/* 59. Biografías (27-12): a la vista en la columna derecha, debajo de "Cómo citar". En el celular, después de "Cómo citar". */
+.page-article .ep-sobre { order: 11; }
+.page-article .ep-sobre-autor { font-size: 14px; line-height: 1.6; color: #444; margin: 0 0 16px; }
+.page-article .ep-sobre-autor:last-child { margin-bottom: 0; }
+.page-article .ep-sobre-autor p { font-size: inherit; line-height: inherit; margin: 0 0 8px; }
+.page-article .ep-sobre-autor p:last-child { margin-bottom: 0; }
+.page-article .ep-sobre-autor strong { font-weight: 600; color: #1B1C1E; }
+@media (max-width: 991.98px) { .page-article .ep-sobre { order: 8; } .page-article .ep-sobre-autor { font-size: 16px; } }
