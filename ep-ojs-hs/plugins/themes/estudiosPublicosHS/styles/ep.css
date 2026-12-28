@@ -216,10 +216,10 @@
 .ep-lateral-sintapa { display: flex; align-items: center; justify-content: center; aspect-ratio: 17 / 24; background: #1B1C1E; color: #FFD200; font-size: .7rem; text-align: center; padding: .3rem; }
 .ep-lateral-num { display: block; font-size: .72rem; line-height: 1.3; color: #666; margin-top: .35rem; text-align: center; }
 .ep-lateral-suscribir p { font-size: .92rem; line-height: 1.5; margin: 0 0 .9rem; }
-/* en celular (bajo 992 px) la columna pasa debajo de los artículos, en dos columnas, sin "En este número" */
+/* en celular (bajo 992 px) la columna pasa debajo de los artículos, en dos columnas. "En este número" (que solo sale si no hay Online First) no va */
 @media (max-width: 991.98px) {
   .ep-lateral { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 2.5rem 15px 0; }
-  .ep-lateral > .ep-lateral-bloque:nth-child(2) { display: none; }
+  .ep-lateral-numero { display: none; }
   .ep-lateral-scimago img { max-width: 280px; }
 }
 @media (max-width: 640px) { .ep-lateral { grid-template-columns: 1fr; } }
@@ -983,8 +983,6 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 .ep-saltar { position: absolute; left: 12px; top: -80px; z-index: 2000; background: #FFD200; color: #1B1C1E !important; padding: 10px 16px; font-weight: 600; }
 .ep-saltar:focus { top: 12px; }
 @media (max-width: 991.98px) { #main-navbar .nmi_type_search .nav-link { padding: 11px 4px !important; margin: 0; } }
-/* 54k. Tablet horizontal angosta (992–1060 px): el menú no se sale del ancho */
-@media (min-width: 992px) and (max-width: 1060px) { html:not(.ep-zoom) #primaryNav { gap: 3rem; } }
 /* 54l. Métricas de Scopus: dos recuadros y la fuente */
 .ep-lateral-metricas dd { font-size: 1.7rem; }
 .ep-lateral-metricas dt { font-size: 13px; line-height: 1.25; }
@@ -1032,7 +1030,7 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
 /* 57b. El menú marca la sección en que está el lector y acompaña al bajar (en computadores queda solo la fila del menú; el logo se va) */
 @media (min-width: 992px) {
   #primaryNav > li > a.ep-aqui { background: linear-gradient(#FFD200, #FFD200) no-repeat center calc(100% - 9px) / calc(100% - 32px) 3px !important; color: #1B1C1E !important; }
-  header.main-header { position: sticky; top: calc(-1 * (237px - 88px)); z-index: 1000; box-shadow: 0 1px 0 #e3e3e3; }
+  header.main-header { position: sticky; z-index: 1000; box-shadow: 0 1px 0 #e3e3e3; }
   .ep-pag-indice, .ep-lateral { top: 112px !important; }
   .ep-pag-sec, .ep-seccion-pagina, .issue-toc-section, .ep-arch-anio { scroll-margin-top: 112px !important; }
 }
@@ -1064,7 +1062,7 @@ html.ep-zoom .issue-toc-section-title, html.ep-zoom .ep-lateral-titulo, html.ep-
   font: 700 15px/1.2 "Fira Sans", sans-serif !important; padding: 13px 20px !important; min-height: 0 !important; letter-spacing: 0; border-radius: 0; }
 .page-article .article-details-galleys-btm .btn { padding: 13px 20px 13px 16px !important; }
 .issue-toc-section .article-summary-galleys .btn, .issue-toc-section .article-summary-galleys a.obj_galley_link, .homepage-issue-galleys .btn, .page-issue-galleys .btn, .page-issue .btn { font: 700 13px/1.2 "Fira Sans", sans-serif !important; }
-.ep-num-actual-ver, .ep-lateral .ep-lateral-enlace, .ep-franja-scopus-enlace, .ep-lateral a.ep-lateral-pdf {
+.ep-num-actual-ver, .ep-lateral .ep-lateral-enlace, .ep-muro .ep-lateral-enlace, .ep-enlace-flecha, .ep-franja-scopus-enlace, .ep-lateral a.ep-lateral-pdf {
   font: 700 14.4px/1.4 "Fira Sans", sans-serif !important; color: #1B1C1E !important; border: 0 !important; padding: 0;
   text-decoration: underline !important; text-decoration-color: #FFD200 !important; text-decoration-thickness: 2px !important; text-underline-offset: 4px !important; }
 /* 57f. Un solo estilo para los rótulos en mayúsculas; la letra chica no baja de 13,5 px */
@@ -1085,14 +1083,16 @@ html .issue-toc-section .article-summary-doi, .ep-lateral-metricas dt { font-siz
 .ep-fila-pdf:hover::before, .ep-fila-pdf:focus-visible::before { filter: invert(1); }
 .ep-fila-doi { font-size: 13.8px; color: #444 !important; text-decoration: none; }
 .ep-fila-doi:hover, .ep-fila-doi:focus-visible { color: #1B1C1E !important; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
-.ep-fila-fecha { font-size: 13.8px; color: #595959; }
+.ep-fila-fecha, .page-content a.ep-fila-numero { font-size: 13.8px; color: #595959; }
+.page-content a.ep-fila-numero { text-decoration: none; }
+.page-content a.ep-fila-numero:hover, .page-content a.ep-fila-numero:focus-visible { color: #1B1C1E; text-decoration: underline; text-decoration-color: #FFD200; text-underline-offset: 3px; }
 @media (max-width: 860px) {
   .ep-fila .ep-doi-web { display: none; }
   .ep-fila-doi::before { content: "DOI "; font-weight: 600; }
 }
 @media (max-width: 640px) {
   .ep-fila { gap: 5px 10px; line-height: 1.4; }
-  .ep-fila-doi, .ep-fila-fecha { font-size: 12.5px; }
+  .ep-fila-doi, .ep-fila-fecha, .page-content a.ep-fila-numero { font-size: 12.5px; }
   .ep-fila-doi { order: 3; flex-basis: 100%; }
 }
 /* 57h. Audiovisual con la misma forma que las listas de artículos */
@@ -1329,3 +1329,101 @@ html .container .ep-sin-fotos .article-summary:last-child { margin-bottom: 0; pa
 /* 65. Privacidad (enlazada desde el pie): el texto parte bajo el título, como en las demás páginas */
 .page-privacy .page-content { padding-top: 0; }
 .page-privacy .page-content > :first-child { margin-top: 0; }
+
+/* 66. Menú al bajar (28-12): conserva su alto y muestra el logo, que lleva a la portada. El guion agrega el logo y mide el encabezado (--ep-cab),
+       que es más bajo en las ventanas angostas: así la fila del menú queda siempre de 88 px. */
+.ep-barra-logo { display: none; }
+@media (min-width: 992px) {
+  header.main-header > .container { position: relative; }
+  header.main-header { top: calc(88px - var(--ep-cab, 237px)); }
+  .ep-barra-logo { display: block; position: absolute; left: 12px; bottom: 30.5px; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .ep-barra-logo img { display: block; width: 139px !important; height: 30px !important; max-width: none; }
+  header.main-header.ep-fija .ep-barra-logo { opacity: 1; visibility: visible; }
+}
+@media (min-width: 992px) and (max-width: 1269.98px) {
+  header.main-header { top: calc(88px - var(--ep-cab, calc(147.8px + 5.77vw))); }
+  #primaryNav.navbar-nav { gap: clamp(16px, calc(16px + (100vw - 992px) * .16), 28.8px); }
+  .ep-barra-logo { bottom: calc(24.6px + (100vw - 992px) * .013); }
+  .ep-barra-logo img { width: 54px !important; object-fit: cover; object-position: left; }
+}
+@media print { .ep-barra-logo { display: none; } }
+
+/* 67. Portada (28-12): Online First en la columna lateral y franja con todas las tapas (una columna por año, una fila por estación) */
+.ep-lateral-of { list-style: none; margin: 0 0 14px; padding: 0; }
+.ep-lateral-of li { padding: 11px 0; border-bottom: 1px solid #e3e3e3; }
+.ep-lateral-of li:first-child { padding-top: 2px; }
+.ep-lateral-of a { display: block; font: 400 16px/1.36 "PT Serif", Georgia, serif; color: #1B1C1E; text-decoration: none; text-wrap: pretty; }
+.ep-lateral-of a:hover, .ep-lateral-of a:focus-visible { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.ep-lateral-of span { display: block; font-size: 14px; line-height: 1.4; color: #555; margin-top: 5px; }
+.ep-muro { display: none; }
+@media (min-width: 992px) {
+  .ep-lateral-anteriores { display: none; }
+  .ep-muro { display: block; margin: 56px 0 44px; }
+  .ep-muro header { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 16px; }
+  .ep-muro h2 { font: 400 26px/1.2 "PT Serif", Georgia, serif; margin: 0; }
+  /* Las tapas son una sola imagen (Fotos::franja): cada una mide 66 × 102 y hay 9 entre ellas. Los enlaces van encima, en la misma grilla */
+  .ep-muro-tapas { position: relative; padding-bottom: 28px; }
+  .ep-muro-tapas img { display: block; width: 100%; height: auto; }
+  .ep-muro-tapas > div { position: absolute; inset: 0 0 28px; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(var(--n), minmax(0, 1fr)); column-gap: calc(900% / var(--w)); row-gap: calc(900% / var(--h)); }
+  .ep-muro-tapas a { transition: transform .12s; }
+  .ep-muro-tapas a:hover { transform: scale(2.4); position: relative; z-index: 3; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    background: var(--m) no-repeat calc(var(--x) * 100% / (var(--n) - 1)) calc(var(--y) * 100% / 3) / calc(var(--w) * 100% / 66) calc(var(--h) * 100% / 102); }
+  .ep-muro-tapas > .ep-muro-anios { inset: auto 0 0; height: 20px; grid-template-rows: 1fr; font-size: 14px; line-height: 20px; color: #555; }
+  .ep-muro-anios span { white-space: nowrap; }
+}
+
+/* 68. Entrar (28-12): aviso para quien llega desde "Enviar un artículo" */
+.ep-enviar-aviso { display: flex; gap: 30px; align-items: center; justify-content: space-between; background: #f7f7f5; padding: 20px 24px; margin: 0 0 6px; }
+.ep-enviar-aviso p { margin: 0; max-width: 62ch; line-height: 1.6; }
+.ep-enviar-aviso .ep-boton { flex: none; }
+@media (max-width: 767.98px) { .ep-enviar-aviso { display: block; } .ep-enviar-aviso .ep-boton { margin-top: 14px; } }
+
+/* 69. Políticas y ética (28-12): cada tema con su nombre al lado */
+.ep-politicas { display: grid; grid-template-columns: 200px minmax(0, 1fr); margin: 0 0 22px; }
+.page-content .ep-politicas dt, .page-content .ep-politicas dd { margin: 0; padding: 14px 0; border-top: 1px solid #e3e3e3; line-height: 1.6; }
+.page-content .ep-politicas dt { font-weight: 600; font-size: 16px; color: #1B1C1E; }
+.page-content .ep-politicas dd { padding-left: 28px; }
+.page-content .ep-politicas dd p { margin: 0; }
+.page-content .ep-politicas dt:first-of-type, .page-content .ep-politicas dd:first-of-type { border-top: 0; padding-top: 4px; }
+@media (max-width: 767.98px) {
+  .ep-politicas { display: block; }
+  .page-content .ep-politicas dt { padding-bottom: 4px; }
+  .page-content .ep-politicas dd, .page-content .ep-politicas dd:first-of-type { border-top: 0; padding: 0 0 14px; }
+}
+
+/* 70. Revisores (28-12): el ícono de ORCID va junto al nombre y no se separa del apellido */
+.ep-junto { white-space: nowrap; }
+.ep-lista-col .ep-orcid { margin: 0 0 0 1px; }
+.page-content .ep-anio-n { font-family: "Fira Sans", sans-serif; font-weight: 400; }
+
+/* 71. Autores y Por sección (28-12) */
+.ep-letras { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 30px; }
+.ep-letras a, .ep-letras span { min-width: 33px; padding: 5px 0; border: 1.5px solid #1B1C1E; color: #1B1C1E; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; }
+.ep-letras span { border-color: #ddd; color: #767676; font-weight: 400; }
+.ep-letras a:hover, .ep-letras a:focus-visible { background: #FFD200; border-color: #FFD200; }
+.ep-letra { display: grid; grid-template-columns: 90px minmax(0, 1fr); border-top: 1px solid #ddd; padding: 18px 0; scroll-margin-top: 112px; }
+.page-content .ep-letra h2 { font: 400 30px/1 "PT Serif", Georgia, serif; margin: 0; }
+.page-content .ep-letra ul { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 30px; }
+.page-content .ep-letra li { break-inside: avoid; margin: 0 0 7px; padding: 0; }
+.page-content .ep-letra li::before { content: none; }
+.page-content .ep-letra a { color: #1B1C1E; text-decoration: none; }
+.page-content .ep-letra a:hover, .page-content .ep-letra a:focus-visible { text-decoration: underline; text-decoration-color: #FFD200; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ep-letra li span { color: #666; font-size: 14px; margin-left: 4px; white-space: nowrap; }
+html .ep-of li.ep-of-texto { display: block; }
+.ep-tipos { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 28px; }
+.page-content .ep-tipos a { border: 1.5px solid #1B1C1E; padding: 7px 14px; font-size: 16px; color: #1B1C1E; font-weight: 600; text-decoration: none; }
+.ep-tipos a span { font-weight: 400; color: #666; margin-left: 4px; }
+.page-content .ep-tipos a:hover, .page-content .ep-tipos a:focus-visible, .page-content .ep-tipos .ep-activo { background: #FFD200; border-color: #FFD200; }
+.ep-tipos a:hover span, .ep-tipos .ep-activo span { color: #1B1C1E; }
+.ep-paginas { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: baseline; margin-top: 30px; font-size: 14.4px; color: #555; }
+.ep-paginas > :last-child { justify-self: end; }
+@media (max-width: 991.98px) { .ep-letra { scroll-margin-top: 72px; } }
+@media (max-width: 767.98px) {
+  .ep-letra { grid-template-columns: 44px minmax(0, 1fr); }
+  .page-content .ep-letra ul { columns: 1; }
+  .page-content .ep-letra li { margin: 0; }
+  .page-content .ep-letra li a { display: inline-block; padding: 5px 0; }
+  .ep-letras { gap: 6px; }
+  .ep-letras a, .ep-letras span { min-width: 38px; padding: 8px 0; }
+  .page-content .ep-tipos a { padding: 8px 12px; font-size: 14.5px; }
+}
