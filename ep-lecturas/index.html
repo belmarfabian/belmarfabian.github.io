@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>Lecturas de la revista | Estudios Públicos</title>
+<meta name="description" content="Lecturas de los textos de la revista Estudios Públicos desde junio de 2020: rankings, evolución y cruces por sección, número, autor y época.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fuentes/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/pt-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css?v=20261230">
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header class="cab">
+  <div class="ancho cab-in">
+    <a class="cab-logo" href="https://estudiospublicos.cl/"><img src="img/logo.png" alt="Estudios Públicos" width="232" height="50"></a>
+    <a class="enlace" href="https://estudiospublicos.cl/">Ir a la revista</a>
+  </div>
+</header>
+
+<main id="contenido" class="ancho">
+
+  <div class="titulo">
+    <p class="rotulo">Estadísticas del sitio</p>
+    <h1>Lecturas de la revista</h1>
+  </div>
+  <p class="bajada" id="frase" aria-live="polite">Cargando los datos…</p>
+  <p class="aviso" id="aviso" hidden></p>
+
+  <div class="atajos">
+    <span class="rotulo" id="r-atajos">Atajos</span>
+    <div class="chips" id="atajos" role="group" aria-labelledby="r-atajos"></div>
+  </div>
+
+  <section class="filtros" aria-label="Filtros">
+    <div class="f-fila">
+      <div class="f-grupo f-ancho">
+        <span class="rotulo" id="r-periodo">Período de lectura</span>
+        <div class="chips" id="f-pres" role="group" aria-labelledby="r-periodo"></div>
+        <div class="f-rango">
+          <label>Desde <select id="f-desde"></select></label>
+          <label>Hasta <select id="f-hasta"></select></label>
+        </div>
+      </div>
+      <div class="f-grupo">
+        <span class="rotulo" id="r-medida">Qué se cuenta</span>
+        <div class="chips" id="f-medida" role="group" aria-labelledby="r-medida">
+          <button type="button" class="chip" data-v="l">Lecturas</button>
+          <button type="button" class="chip" data-v="v">Solo visitas</button>
+          <button type="button" class="chip" data-v="d">Solo descargas</button>
+        </div>
+      </div>
+      <div class="f-grupo">
+        <span class="rotulo" id="r-trafico">Rastreo automático</span>
+        <div class="chips" id="f-trafico" role="group" aria-labelledby="r-trafico">
+          <button type="button" class="chip" data-v="todo">Incluir</button>
+          <button type="button" class="chip" data-v="desc">Descontar</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="f-mas" id="f-mas" open>
+      <summary>Más filtros</summary>
+      <div class="f-fila f-fila-2">
+        <div class="f-grupo">
+          <span class="rotulo" id="r-sec">Sección</span>
+          <details class="desplegable" id="f-sec-caja">
+            <summary id="f-sec-res" aria-labelledby="r-sec f-sec-res">Todas</summary>
+            <div class="desplegable-lista" id="f-sec"></div>
+          </details>
+        </div>
+        <div class="f-grupo">
+          <span class="rotulo">Año de publicación del texto</span>
+          <div class="f-rango">
+            <label>Desde <select id="f-pd"></select></label>
+            <label>Hasta <select id="f-ph"></select></label>
+          </div>
+        </div>
+        <div class="f-grupo">
+          <label class="rotulo" for="f-num">Número</label>
+          <select id="f-num"></select>
+        </div>
+        <div class="f-grupo">
+          <label class="rotulo" for="f-au">Autor</label>
+          <input type="search" id="f-au" list="l-au" placeholder="Escriba un nombre" autocomplete="off">
+          <datalist id="l-au"></datalist>
+        </div>
+        <div class="f-grupo">
+          <label class="rotulo" for="f-cl">Palabra clave</label>
+          <input type="search" id="f-cl" list="l-cl" placeholder="Escriba una palabra" autocomplete="off">
+          <datalist id="l-cl"></datalist>
+        </div>
+        <div class="f-grupo">
+          <label class="rotulo" for="f-q">Buscar en títulos y autores</label>
+          <input type="search" id="f-q" placeholder="Por ejemplo: pensiones" autocomplete="off">
+        </div>
+      </div>
+    </details>
+
+    <div class="f-activos" id="f-activos"></div>
+  </section>
+
+  <section class="cifras" id="cifras" aria-label="Cifras del período"></section>
+  <p class="nota" id="sitio"></p>
+
+  <section class="bloque" id="b-meses">
+    <div class="bloque-cab">
+      <div>
+        <h2>Lecturas por mes</h2>
+        <p class="bloque-bajada" id="meses-bajada"></p>
+      </div>
+      <div class="bloque-acc">
+        <button type="button" class="boton-2" id="meses-ver" aria-pressed="false">Ver como tabla</button>
+        <button type="button" class="boton-2" id="meses-csv">Descargar CSV</button>
+      </div>
+    </div>
+    <div class="leyenda" id="meses-ley"></div>
+    <div class="graf" id="g-meses"></div>
+    <div class="tabla-caja" id="t-meses" hidden></div>
+  </section>
+
+  <section class="bloque" id="b-rank">
+    <div class="bloque-cab">
+      <div>
+        <h2>Los más leídos</h2>
+        <p class="bloque-bajada" id="rank-bajada"></p>
+      </div>
+      <div class="bloque-acc">
+        <button type="button" class="boton-2" id="rank-csv">Descargar CSV</button>
+      </div>
+    </div>
+    <div class="pest" id="rank-pest" role="tablist" aria-label="Qué ordenar">
+      <button type="button" role="tab" class="pest-b" data-v="textos">Textos</button>
+      <button type="button" role="tab" class="pest-b" data-v="autores">Autores</button>
+      <button type="button" role="tab" class="pest-b" data-v="numeros">Números</button>
+      <button type="button" role="tab" class="pest-b" data-v="secciones">Secciones</button>
+      <button type="button" role="tab" class="pest-b" data-v="anios">Años de publicación</button>
+      <button type="button" role="tab" class="pest-b" data-v="claves">Palabras clave</button>
+    </div>
+    <p class="nota" id="rank-nota" hidden></p>
+    <div class="tabla-caja"><table class="tabla" id="rank-tabla"></table></div>
+    <div class="rank-mas" id="rank-mas"></div>
+  </section>
+
+  <section class="bloque" id="b-cruce">
+    <div class="bloque-cab">
+      <div>
+        <h2>Cruce libre</h2>
+        <p class="bloque-bajada">Elija qué va en las filas y qué en las columnas. Los filtros de arriba también se aplican aquí.</p>
+      </div>
+      <div class="bloque-acc">
+        <button type="button" class="boton-2" id="c-csv">Descargar CSV</button>
+      </div>
+    </div>
+    <div class="chips cruce-pres" id="c-pres" role="group" aria-label="Cruces frecuentes"></div>
+    <div class="cruce-ctl">
+      <label>Filas <select id="c-f"></select></label>
+      <button type="button" class="boton-2" id="c-inv" title="Intercambiar filas y columnas" aria-label="Intercambiar filas y columnas">⇄</button>
+      <label>Columnas <select id="c-c"></select></label>
+      <label>Mostrar <select id="c-m">
+        <option value="suma">Lecturas</option>
+        <option value="pf">Porcentaje de la fila</option>
+        <option value="pc">Porcentaje de la columna</option>
+        <option value="prom">Promedio por texto</option>
+        <option value="n">Cantidad de textos</option>
+      </select></label>
+    </div>
+    <p class="nota" id="c-nota" hidden></p>
+    <p class="cruce-tit" id="c-tit"></p>
+    <div class="tabla-caja"><table class="tabla calor" id="c-tabla" aria-labelledby="c-tit"></table></div>
+  </section>
+
+  <section class="bloque" id="b-epoca">
+    <div class="bloque-cab">
+      <div>
+        <h2>De qué época son los textos que se leen</h2>
+        <p class="bloque-bajada" id="epoca-bajada"></p>
+      </div>
+      <div class="bloque-acc">
+        <div class="chips" id="epoca-modo" role="group" aria-label="Qué mostrar">
+          <button type="button" class="chip" data-v="tot">Total</button>
+          <button type="button" class="chip" data-v="prom">Promedio por texto</button>
+        </div>
+        <button type="button" class="boton-2" id="epoca-ver" aria-pressed="false">Ver como tabla</button>
+      </div>
+    </div>
+    <div class="graf" id="g-epoca"></div>
+    <div class="tabla-caja" id="t-epoca" hidden></div>
+  </section>
+
+  <section class="bloque" id="b-conc">
+    <div class="bloque-cab">
+      <div>
+        <h2>Cuánto se concentran las lecturas</h2>
+        <p class="bloque-bajada" id="conc-bajada"></p>
+      </div>
+    </div>
+    <div class="medidores" id="conc"></div>
+  </section>
+
+  <section class="bloque notas" id="notas">
+    <div class="bloque-cab"><div><h2>Cómo leer estos datos</h2></div></div>
+    <details open>
+      <summary>Qué es una lectura</summary>
+      <p>Una lectura es una visita a la página de un texto o una descarga de uno de sus archivos (casi siempre el PDF). No son personas: si alguien abre la página de un artículo y después baja el PDF, se cuentan dos lecturas.</p>
+    </details>
+    <details>
+      <summary>De dónde salen los datos</summary>
+      <p id="nota-fuente"></p>
+    </details>
+    <details>
+      <summary>Rastreo automático</summary>
+      <p id="nota-rastreo"></p>
+      <p>El descuento es una estimación prudente: quita solo lo más evidente. Es probable que entre las lecturas restantes de 2025 y 2026 siga habiendo visitas de programas automáticos, porque ese tráfico creció en todo el período. Los rankings casi no cambian con el descuento; lo que cambia son los totales.</p>
+    </details>
+    <details>
+      <summary>Meses incompletos</summary>
+      <p id="nota-meses"></p>
+    </details>
+    <details>
+      <summary>Autores, números y palabras clave</summary>
+      <p>Un texto con varios autores suma sus lecturas a cada uno de ellos, así que la suma de los autores es mayor que el total. Lo mismo pasa con las palabras clave, que además solo existen en una parte de los textos publicados desde 2016.</p>
+      <p>El año de publicación es el del número en que salió el texto. Los textos de Online First usan su fecha de publicación en línea.</p>
+      <p>Los nombres aparecen tal como están escritos en el sistema de la revista: si un mismo autor figura escrito de dos maneras, cuenta como dos.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-in">
+    <a href="https://estudiospublicos.cl/"><img src="img/logo-blanco.png" alt="Estudios Públicos" width="190" height="41"></a>
+    <p id="pie-fecha"></p>
+    <p>Fuente: estadísticas de uso del sistema de la revista (OJS), <a href="https://estudiospublicos.cl/">estudiospublicos.cl</a>.</p>
+  </div>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-tit">
+  <div class="ficha-in" id="ficha-in"></div>
+</dialog>
+
+<div class="tip" id="tip" role="status" hidden></div>
+
+<noscript><p class="ancho">Esta página necesita JavaScript para mostrar los datos.</p></noscript>
+<script src="datos.js?v=20261230"></script>
+<script src="app.js?v=20261230"></script>
+</body>
+</html>
