@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var D = window.EP_DATOS;
-  if (!D) { var c0 = document.getElementById('cifras'); if (c0) c0.textContent = 'No se pudieron cargar los datos.'; return; }
+  if (!D) { document.getElementById('frase').textContent = 'No se pudieron cargar los datos.'; return; }
 
   // ------------------------------------------------------------------ utilidades
   var $ = function (q, el) { return (el || document).querySelector(q); };
@@ -92,7 +92,7 @@
   // ------------------------------------------------------------------ estado
   var DEF = { d: 0, h: NM - 1, m: 'l', tr: 'todo', sec: [], pd: AMIN, ph: AMAX, num: -1, au: -1, cl: -1, q: '', pf: 'dec', pc: 'al', pm: 'suma', rk: 'textos', ep: 'tot', x: 0 };
   var S = {};
-  var UI = { rn: 10, cols: false, ord: {}, mesesTabla: false, epocaTabla: false };
+  var UI = { rn: 20, ord: {}, mesesTabla: false, epocaTabla: false };
   var MEDIDA = { l: 'Lecturas', v: 'Visitas', d: 'Descargas' };
   function porDefecto() { var k, o = {}; for (k in DEF) o[k] = Array.isArray(DEF[k]) ? [] : DEF[k]; return o; }
 
@@ -230,10 +230,8 @@
     if (!datos.length || max <= 0) { el.appendChild(h('p', { cls: 'vacio', txt: 'No hay lecturas con estos filtros.' })); return; }
     var W = Math.max(280, Math.floor(el.clientWidth)), H = opt.alto || (W < 560 ? 250 : 320);
     var tk = ticks(max, 4, opt.entero !== false), tope = tk[tk.length - 1], fy = opt.fy || corto, et = tk.map(fy);
-    var ml = Math.ceil(Math.max.apply(null, et.map(function (x) { return x.length; })) * 7) + 12, mr = 6, mt = 10;
-    var pw = W - ml - mr, paso = pw / datos.length;
-    var ejeX = opt.ex ? opt.ex(paso) : [], mb = ejeX.some(function (e) { return e.t && e.t2; }) ? 46 : 30;   // dos renglones solo si hay mes y año
-    var ph = H - mt - mb, base = mt + ph;
+    var ml = Math.ceil(Math.max.apply(null, et.map(function (x) { return x.length; })) * 7) + 12, mr = 6, mt = 10, mb = opt.mb || 30;
+    var pw = W - ml - mr, ph = H - mt - mb, paso = pw / datos.length, base = mt + ph;
     var bw = Math.max(1, Math.min(24, paso >= 8 ? paso - 2 : paso >= 4 ? paso - 1 : paso));
     var y = function (v) { return mt + ph - (v / tope) * ph; };
     var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': opt.aria || '' });
@@ -255,7 +253,7 @@
       z.addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') ocultaTip(); });
       g.appendChild(z); svg.appendChild(g);
     });
-    ejeX.forEach(function (e) {
+    (opt.ex ? opt.ex(paso) : []).forEach(function (e) {
       var cx = ml + paso * e.i + paso / 2;
       if (e.t) { var a = s('text', { x: cx, y: base + 18, 'text-anchor': 'middle' }); a.textContent = e.t; svg.appendChild(a); }
       if (e.t2) { var b2 = s('text', { x: cx, y: base + (e.t ? 34 : 18), 'text-anchor': 'middle', 'font-weight': 700, fill: '#1B1C1E' }); b2.textContent = e.t2; svg.appendChild(b2); }
@@ -277,71 +275,79 @@
   }
   function incompleto(i) { return i === 0 ? 'Mes incompleto: los datos parten el ' + fechaLarga(D.desde) + '.' : i === NM - 1 ? 'Mes incompleto: los datos llegan al ' + fechaLarga(D.hasta) + '.' : ''; }
 
-  // ------------------------------------------------------------------ cifras y aviso
-  function periodoCorto() {
-    if (S.d === 0 && S.h === NM - 1) return 'desde ' + mesLargo(0);
-    if (S.d === S.h) return 'en ' + mesLargo(S.d);
-    if (AM[S.d] === AM[S.h] && S.d === iniA[AM[S.d]] && S.h === finA[AM[S.d]] && MM[S.d] === 0) return 'en ' + AM[S.d];
-    return 'de ' + mesCorto(S.d) + ' a ' + mesCorto(S.h);
-  }
-  function abreNota(id) {
-    $('#p-notas').open = true;
-    var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ block: 'start' });
+  // ------------------------------------------------------------------ frase, aviso, cifras
+  function pintaFrase(R) {
+    var el = $('#frase'); el.replaceChildren();
+    if (!R.nFil) { el.textContent = 'Ningún texto cumple estos filtros.'; return; }
+    var quien = hayFiltroTexto() ? (R.nFil === 1 ? 'el texto que cumple los filtros sumó ' : 'los ' + num(R.nFil) + ' textos que cumplen los filtros sumaron ') : 'los textos de la revista sumaron ';
+    agrega(el, [periodoTxt(true) + ', ' + quien, h('b', { txt: num(R.tot.L) }), ' ' + (S.m === 'l' ? 'lecturas' : S.m === 'v' ? 'visitas a sus páginas' : 'descargas de archivos')]);
+    if (S.m === 'l') agrega(el, [': ', h('b', { txt: num(R.tot.vis) }), ' visitas a sus páginas y ', h('b', { txt: num(R.tot.des) }), ' descargas de archivos']);
+    agrega(el, '.');
+    var top = R.leidos[0];
+    if (top && R.leidos.length > 1) {
+      agrega(el, [' El más leído fue "' + top.t.t + '"', top.t.u.length ? ', de ' + autoresTxt(top.t, 2) : '', ', con ', h('b', { txt: num(top.L) }), '.']);
+    }
   }
   function pintaAviso(R) {
     var el = $('#aviso'), parte = R.tot.bruto ? R.tot.X / R.tot.bruto : 0;
     el.replaceChildren();
     if (parte < 0.03) { el.hidden = true; return; }
     el.hidden = false;
-    var porque = h('button', { type: 'button', txt: 'Por qué', onclick: function () { abreNota('n-rastreo'); } });
     if (R.desc) {
-      agrega(el, ['Rastreo automático descontado: ' + num(R.tot.X) + ' ' + MEDIDA[S.m].toLowerCase() + ' (' + pct(parte, 0) + '). ',
-        h('button', { type: 'button', txt: 'Volver a incluirlas', onclick: function () { S.tr = 'todo'; pinta(); } }), ' · ', porque]);
+      agrega(el, ['Se descontaron ', h('b', { txt: num(R.tot.X) }), ' ' + MEDIDA[S.m].toLowerCase() + ' con patrón de rastreo automático (' + pct(parte) + ' de lo registrado). ',
+        h('button', { type: 'button', txt: 'Volver a incluirlas', onclick: function () { S.tr = 'todo'; pinta(); } })]);
     } else {
-      agrega(el, ['Al menos el ' + pct(parte, 0) + ' de estas ' + MEDIDA[S.m].toLowerCase() + ' parece venir de programas automáticos, no de lectores. ',
-        h('button', { type: 'button', txt: 'Descontarlas', onclick: function () { S.tr = 'desc'; pinta(); } }), ' · ', porque]);
+      agrega(el, [h('b', { txt: 'Ojo con los totales. ' }), 'Al menos ' + num(R.tot.X) + ' de estas ' + MEDIDA[S.m].toLowerCase() + ' (' + pct(parte) + ') parecen venir de programas que recorren todo el sitio, y no de lectores: son de días en que más de mil textos distintos tuvieron actividad a la vez. ',
+        h('button', { type: 'button', txt: 'Descontarlas', onclick: function () { S.tr = 'desc'; pinta(); } }), '.']);
     }
   }
   function cifra(rot, valor, detalle, cls) {
     return h('div', { cls: 'cifra' + (cls ? ' ' + cls : '') }, h('p', { cls: 'rotulo', txt: rot }), h('p', { cls: 'cifra-v', txt: valor }), detalle ? h('p', { cls: 'cifra-d' }, detalle) : null);
   }
   function pintaCifras(R) {
-    var el = $('#cifras'), cambio = null;
-    el.replaceChildren();
-    if (R.prev != null && R.prev > 0) { var c = R.tot.L / R.prev - 1; cambio = (c >= 0 ? '▲ ' : '▼ ') + dec(Math.abs(c) * 100, 0) + ' % respecto de ' + periodoAntTxt(); }
-    var n = R.leidos.length;
-    agrega(el, [cifra(MEDIDA[S.m] + ' ' + periodoCorto(), num(R.tot.L), cambio, 'cifra-1')].concat(S.m === 'l' ?
-      [cifra('Visitas a la página', num(R.tot.vis), null), cifra('Descargas', num(R.tot.des), null)] :
-      [cifra('Textos con ' + MEDIDA[S.m].toLowerCase(), num(n), null), cifra('Promedio por texto', n ? num(R.tot.L / n) : '–', null)]));
-    $('#sitio').textContent = 'Aparte de las lecturas de los textos, ' + periodoTxt() + ' el sitio registró ' + num(R.sitio.portada) + ' visitas a la portada, ' + num(R.sitio.toc) + ' a los índices de los números y ' + num(R.sitio.gal) + ' descargas de números completos' + (S.num >= 0 ? ' (las dos últimas cifras, solo de ' + NUMS[S.num].et + ')' : '') + '.';
+    var el = $('#cifras'); el.replaceChildren();
+    var cambio = null;
+    if (R.prev == null) cambio = 'Sin período anterior para comparar';
+    else if (R.prev > 0) { var c = R.tot.L / R.prev - 1; cambio = (c >= 0 ? '▲ ' : '▼ ') + dec(Math.abs(c) * 100) + ' % respecto de ' + periodoAntTxt(); }
+    var suma = R.tot.vis + R.tot.des, n = R.leidos.length;
+    agrega(el, [
+      cifra(MEDIDA[S.m], num(R.tot.L), cambio, 'cifra-1'),
+      cifra('Visitas a la página', num(R.tot.vis), suma ? pct(R.tot.vis / suma, 0) + ' de las lecturas' : null),
+      cifra('Descargas de archivos', num(R.tot.des), suma ? pct(R.tot.des / suma, 0) + ' de las lecturas' : null),
+      cifra('Textos leídos', num(n), 'de ' + num(R.nFil) + (hayFiltroTexto() ? ' que cumplen los filtros' : ' publicados')),
+      cifra('Promedio por texto', n ? num(R.tot.L / n) : '–', n ? 'Mediana: ' + num(mediana(R.leidos.map(function (r) { return r.L; }))) : null)
+    ]);
+    $('#sitio').textContent = 'En el mismo período el sitio registró además ' + num(R.sitio.portada) + ' visitas a la portada, ' + num(R.sitio.toc) + ' a los índices de los números y ' + num(R.sitio.gal) + ' descargas de números completos' + (S.num >= 0 ? ' (las dos últimas cifras, solo de ' + NUMS[S.num].et + ')' : '') + '.';
   }
+
   // ------------------------------------------------------------------ lecturas por mes
   function datosMes(R, i) {
     var x = (R.incV ? R.men.xv[i] : 0) + (R.incD ? R.men.xd[i] : 0), val = R.med(i);
     return { val: val, vis: R.men.v[i] - (R.desc ? R.men.xv[i] : 0), des: R.men.d[i] - (R.desc ? R.men.xd[i] : 0), x: x, a: R.desc ? val : val - x, b: R.desc ? 0 : x };
   }
   function pintaMeses(R) {
-    var datos = [], i, hayX = false;
+    var datos = [], i, hayX = false, pico = -1, picoV = -1;
     for (i = S.d; i <= S.h; i++) (function (i) {
       var q = datosMes(R, i);
       if (q.b > 0) hayX = true;
+      if (q.val > picoV) { picoV = q.val; pico = i; }
       q.tip = function () {
         var f = [[MEDIDA[S.m], num(q.val)]];
         if (S.m === 'l') { f.push(['Visitas', num(q.vis)]); f.push(['Descargas', num(q.des)]); }
-        if (!R.desc && q.x > 0) f.push(['Rastreo automático probable', num(q.x)]);
+        if (!R.desc && q.x > 0) f.push(['Con patrón de rastreo', num(q.x)]);
         return [mesLargo(i), f, incompleto(i)];
       };
       datos.push(q);
     })(i);
+    $('#meses-bajada').textContent = MEDIDA[S.m] + ' de cada mes, ' + periodoTxt() + '.' + (datos.length > 2 && picoV > 0 ? ' El mes más alto fue ' + mesLargo(pico) + ', con ' + num(picoV) + '.' : '');
     var ley = $('#meses-ley'); ley.replaceChildren();
-    if (hayX) agrega(ley, [h('span', null, h('i', { style: 'background:#FFD200' }), MEDIDA[S.m]), h('span', null, h('i', { style: 'background:#cfcfcf' }), 'Rastreo automático probable')]);
+    if (hayX) agrega(ley, [h('span', null, h('i', { style: 'background:#FFD200' }), MEDIDA[S.m]), h('span', null, h('i', { style: 'background:#cfcfcf' }), 'Con patrón de rastreo automático')]);
     var g = $('#g-meses'), tb = $('#t-meses');
     g.hidden = UI.mesesTabla; tb.hidden = !UI.mesesTabla; ley.hidden = UI.mesesTabla;
     $('#meses-ver').setAttribute('aria-pressed', String(UI.mesesTabla));
     $('#meses-ver').textContent = UI.mesesTabla ? 'Ver como gráfico' : 'Ver como tabla';
     if (UI.mesesTabla) {
-      var cab = ['Mes', 'Lecturas', 'Visitas', 'Descargas'].concat(R.desc ? [] : ['Rastreo automático probable']);
+      var cab = ['Mes', 'Lecturas', 'Visitas', 'Descargas'].concat(R.desc ? [] : ['Con patrón de rastreo']);
       tb.replaceChildren(h('table', { cls: 'tabla' },
         h('thead', null, h('tr', null, cab.map(function (c, k) { return h('th', { cls: k ? 'n' : '', scope: 'col', txt: c }); }))),
         h('tbody', null, datos.map(function (q, k) {
@@ -349,14 +355,15 @@
             R.desc ? null : h('td', { cls: 'n', txt: num(R.men.xv[S.d + k] + R.men.xd[S.d + k]) }));
         }))));
     } else {
-      columnas(g, datos, { aria: MEDIDA[S.m] + ' por mes, ' + periodoTxt(), ex: etiquetasMes(S.d, S.h) });
+      columnas(g, datos, { aria: MEDIDA[S.m] + ' por mes, ' + periodoTxt(), ex: etiquetasMes(S.d, S.h), mb: 46 });
     }
     pintaMeses.csv = function () {
-      bajaCSV('lecturas-por-mes.csv', ['mes', 'lecturas', 'visitas', 'descargas', 'rastreo_automatico_probable'], datos.map(function (q, k) {
+      bajaCSV('lecturas-por-mes.csv', ['mes', 'lecturas', 'visitas', 'descargas', 'con_patron_de_rastreo'], datos.map(function (q, k) {
         return [D.meses[S.d + k], q.vis + q.des, q.vis, q.des, R.men.xv[S.d + k] + R.men.xd[S.d + k]];
       }));
     };
   }
+
   // ------------------------------------------------------------------ rankings
   function chispa(t, R) {
     var w = 96, alto = 26, vals = [], max = 0, i;
@@ -373,7 +380,7 @@
     else if (que === 'sec') S.sec = [valor];
     else if (que === 'anio') { S.pd = valor; S.ph = valor; }
     else if (que === 'cl') S.cl = valor;
-    S.rk = 'textos'; UI.rn = PASO;
+    S.rk = 'textos'; UI.rn = 20;
     pinta();
     $('#b-rank').scrollIntoView({ block: 'start' });
   }
@@ -389,87 +396,85 @@
     });
     return orden;
   }
-  // Las columnas marcadas "extra" solo se ven con "Más columnas"; el CSV las lleva siempre.
   function defRank(R) {
     var total = R.tot.L || 1, nomL = MEDIDA[S.m];
     var cPos = { k: 'pos', t: '#', cls: 'pos', noOrd: true };
     var cL = { k: 'L', t: nomL, cls: 'n fuerte', v: function (r) { return r.L; } };
     var cN = { k: 'n', t: 'Textos', cls: 'n', v: function (r) { return r.n; } };
-    var cProm = { k: 'prom', t: 'Promedio por texto', cls: 'n', extra: true, v: function (r) { return r.L / r.n; } };
-    var cPct = { k: 'pct', t: '% del total', cls: 'n', extra: true, v: function (r) { return r.L / total; }, fmt: function (v) { return pct(v); }, csv: function (v) { return dec(v * 100, 2); } };
+    var cProm = { k: 'prom', t: 'Promedio por texto', cls: 'n solo-medio', v: function (r) { return r.L / r.n; } };
+    var cPct = { k: 'pct', t: '% del total', cls: 'n solo-medio', v: function (r) { return r.L / total; }, fmt: function (v) { return pct(v); }, csv: function (v) { return dec(v * 100, 2); } };
     var nombre = function (titulo, etq, que) {
       return { k: 'nom', t: titulo, cls: 'c-texto', v: function (r) { return etq(r); }, texto: true, csv: function (v) { return v; },
         celda: function (r, td, max) {
-          agrega(td, [h('button', { type: 'button', cls: 'nom-b', txt: etq(r), title: 'Ver solo los textos de ' + etq(r), onclick: function () { filtraPor(que, r.k); } }),
+          agrega(td, [h('button', { type: 'button', cls: 'nom-b fuerte', txt: etq(r), title: 'Ver solo los textos de ' + etq(r), onclick: function () { filtraPor(que, r.k); } }),
             h('span', { cls: 'barra', style: 'width:' + Math.max(.5, r.L / max * 100).toFixed(2) + '%' })]);
         } };
     };
     if (S.rk === 'autores') return { archivo: 'autores', filas: agrupa(R, function (t) { return t.u; }),
       nota: 'Un texto con varios autores suma sus lecturas a cada uno.',
       cols: [cPos, nombre('Autor', function (r) { return D.autores[r.k]; }, 'au'), cL, cN, cProm,
-        { k: 'top', t: 'Su texto más leído', extra: true, v: function (r) { return r.top.t.t; }, texto: true, csv: function (v) { return v; } }] };
+        { k: 'top', t: 'Su texto más leído', cls: 'solo-ancho', v: function (r) { return r.top.t.t; }, texto: true, csv: function (v) { return v; } }] };
     if (S.rk === 'numeros') {
       var filasN = agrupa(R, function (t) { return [t.n]; });
       filasN.forEach(function (g) { var nu = NUMS[g.k], i; g.toc = 0; g.gal = 0; for (i = S.d; i <= S.h; i++) { g.toc += nu.toc[i]; g.gal += nu.gal[i]; } });
-      return { archivo: 'numeros', filas: filasN, notaExtra: 'Las visitas al índice y las descargas del número completo se cuentan aparte de las lecturas de sus textos.',
+      return { archivo: 'numeros', filas: filasN, nota: 'Las visitas al índice y las descargas del número completo se cuentan aparte de las lecturas de sus textos.',
         cols: [cPos, nombre('Número', function (r) { return NUMS[r.k].et; }, 'num'), cL, cN, cProm,
-          { k: 'toc', t: 'Visitas al índice', cls: 'n', extra: true, v: function (r) { return r.toc; } },
-          { k: 'gal', t: 'Descargas del número completo', cls: 'n', extra: true, v: function (r) { return r.gal; } }] };
+          { k: 'toc', t: 'Visitas al índice', cls: 'n solo-ancho', v: function (r) { return r.toc; } },
+          { k: 'gal', t: 'Descargas del número completo', cls: 'n solo-ancho', v: function (r) { return r.gal; } }] };
     }
     if (S.rk === 'secciones') return { archivo: 'secciones', filas: agrupa(R, function (t) { return [t.s]; }),
       cols: [cPos, nombre('Sección', function (r) { return D.secciones[r.k]; }, 'sec'), cL, cN, cProm,
-        { k: 'med', t: 'Mediana por texto', cls: 'n', extra: true, v: function (r) { return mediana(r.ls); } }, cPct] };
+        { k: 'med', t: 'Mediana por texto', cls: 'n solo-ancho', v: function (r) { return mediana(r.ls); } }, cPct] };
     if (S.rk === 'anios') return { archivo: 'anios-de-publicacion', filas: agrupa(R, function (t) { return [t.a]; }),
       cols: [cPos, nombre('Año de publicación', function (r) { return String(r.k); }, 'anio'), cL, cN, cProm, cPct] };
     if (S.rk === 'claves') {
       var con = R.leidos.filter(function (r) { return r.t.k.length; }).length;
       return { archivo: 'palabras-clave', filas: agrupa(R, function (t) { return t.k; }),
-        nota: 'Solo ' + num(con) + ' de los ' + num(R.leidos.length) + ' textos tienen palabras clave, casi todos publicados desde 2016.',
+        nota: 'Solo ' + num(con) + ' de los ' + num(R.leidos.length) + ' textos leídos tienen palabras clave (casi todos publicados desde 2016). Este ranking considera solo esos.',
         cols: [cPos, nombre('Palabra clave', function (r) { return D.claves[r.k]; }, 'cl'), cL, cN, cProm] };
     }
     return { archivo: 'textos', filas: R.leidos,
       cols: [cPos,
         { k: 'tit', t: 'Texto', cls: 'c-texto', v: function (r) { return r.t.t; }, texto: true, csv: function (v) { return v; },
           celda: function (r, td, max) {
-            agrega(td, [h('button', { type: 'button', cls: 'tit-b', txt: r.t.t, title: 'Ver la ficha de este texto', onclick: function () { abreFicha(r.t.id); } }),
-              h('span', { cls: 'meta', txt: [autoresTxt(r.t, 3), NUMS[r.t.n].et].filter(Boolean).join(' · ') }),
+            agrega(td, [h('button', { type: 'button', cls: 'tit-b tit', txt: r.t.t, title: 'Ver la ficha de este texto', onclick: function () { abreFicha(r.t.id); } }),
+              h('span', { cls: 'meta', txt: [autoresTxt(r.t, 3), NUMS[r.t.n].et, D.secciones[r.t.s]].filter(Boolean).join(' · ') }),
               h('span', { cls: 'barra', style: 'width:' + Math.max(.5, r.L / max * 100).toFixed(2) + '%' })]);
           } },
         cL,
-        { k: 'vis', t: 'Visitas', cls: 'n', extra: true, v: function (r) { return r.vis; } },
-        { k: 'des', t: 'Descargas', cls: 'n', extra: true, v: function (r) { return r.des; } },
+        { k: 'vis', t: 'Visitas', cls: 'n solo-ancho', v: function (r) { return r.vis; } },
+        { k: 'des', t: 'Descargas', cls: 'n solo-ancho', v: function (r) { return r.des; } },
         cPct,
-        { k: 'ev', t: 'Desde 2020', cls: 'chispa', extra: true, noOrd: true, celda: function (r, td) { td.appendChild(chispa(r.t, R)); } }],
+        { k: 'ev', t: 'Desde 2020', cls: 'chispa solo-ancho', noOrd: true, celda: function (r, td) { td.appendChild(chispa(r.t, R)); } }],
       extra: [['autores', function (r) { return r.t.u.map(function (i) { return D.autores[i]; }).join(' | '); }], ['numero', function (r) { return NUMS[r.t.n].n; }], ['anio', function (r) { return r.t.a; }],
         ['seccion', function (r) { return D.secciones[r.t.s]; }], ['enlace', function (r) { return URL_TEXTO + r.t.id; }]] };
   }
-  var PASO = 10;
   function pintaRank(R) {
     $$('#rank-pest .pest-b').forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === S.rk)); });
     var def = defRank(R), ord = UI.ord[S.rk] || { k: 'L', dir: -1 };
-    var cols = def.cols.filter(function (c) { return UI.cols || !c.extra; });
     var col = def.cols.filter(function (c) { return c.k === ord.k; })[0] || def.cols[2];
     var filas = def.filas.slice().sort(function (a, b) {
       var x = col.v(a), y = col.v(b), c = col.texto ? String(x).localeCompare(String(y), 'es') : x - y;
       return (c * ord.dir) || (b.L - a.L);
     });
     var max = Math.max.apply(null, def.filas.map(function (r) { return r.L; }).concat([1]));
-    var txtNota = [def.nota, UI.cols ? def.notaExtra : ''].filter(Boolean).join(' ');
-    var nota = $('#rank-nota'); nota.hidden = !txtNota; nota.textContent = txtNota;
+    var nota = $('#rank-nota'); nota.hidden = !def.nota; nota.textContent = def.nota || '';
+    var nombres = { textos: 'textos', autores: 'autores', numeros: 'números', secciones: 'secciones', anios: 'años de publicación', claves: 'palabras clave' };
+    $('#rank-bajada').textContent = num(filas.length) + ' ' + nombres[S.rk] + ' con ' + MEDIDA[S.m].toLowerCase() + ' ' + periodoTxt() + '. Toque un título de columna para ordenar' + (S.rk === 'textos' ? ' y un texto para ver su ficha.' : ' y un nombre para ver solo sus textos.');
     var tabla = $('#rank-tabla'); tabla.replaceChildren();
-    tabla.appendChild(h('thead', null, h('tr', null, cols.map(function (c) {
+    tabla.appendChild(h('thead', null, h('tr', null, def.cols.map(function (c) {
       var th = h('th', { cls: c.cls ? c.cls.replace('fuerte', '').replace('pos', '') : '', scope: 'col' });
       if (c.noOrd) th.textContent = c.t;
       else {
         var act = ord.k === c.k;
         th.setAttribute('aria-sort', act ? (ord.dir < 0 ? 'descending' : 'ascending') : 'none');
-        th.appendChild(h('button', { type: 'button', title: 'Ordenar por esta columna', onclick: function () { UI.ord[S.rk] = { k: c.k, dir: act ? -ord.dir : (c.texto ? 1 : -1) }; pintaRank(R); } }, c.t, act ? h('span', { cls: 'flecha', txt: ord.dir < 0 ? '▼' : '▲' }) : null));
+        th.appendChild(h('button', { type: 'button', onclick: function () { UI.ord[S.rk] = { k: c.k, dir: act ? -ord.dir : (c.texto ? 1 : -1) }; pintaRank(R); } }, c.t, act ? h('span', { cls: 'flecha', txt: ord.dir < 0 ? '▼' : '▲' }) : null));
       }
       return th;
     }))));
     var cuerpo = h('tbody');
     filas.slice(0, UI.rn).forEach(function (r, i) {
-      cuerpo.appendChild(h('tr', null, cols.map(function (c) {
+      cuerpo.appendChild(h('tr', null, def.cols.map(function (c) {
         var td = h('td', { cls: c.cls || '' });
         if (c.k === 'pos') td.textContent = String(i + 1);
         else if (c.celda) c.celda(r, td, max);
@@ -477,20 +482,16 @@
         return td;
       })));
     });
-    if (!filas.length) cuerpo.appendChild(h('tr', null, h('td', { colspan: cols.length, cls: 'vacio', txt: 'No hay lecturas con estos filtros.' })));
+    if (!filas.length) cuerpo.appendChild(h('tr', null, h('td', { colspan: def.cols.length, cls: 'vacio', txt: 'No hay lecturas con estos filtros.' })));
     tabla.appendChild(cuerpo);
-    var mas = $('#rank-mas'), acc = [], accion = function (txt, fn, cls) { return h('button', { type: 'button', cls: 'accion' + (cls ? ' ' + cls : ''), txt: txt, onclick: fn }); };
-    mas.replaceChildren();
+    var mas = $('#rank-mas'); mas.replaceChildren();
     if (filas.length > UI.rn) {
-      acc.push(accion('Ver ' + Math.min(PASO, filas.length - UI.rn) + ' más', function () { UI.rn += PASO; pintaRank(R); }));
-      acc.push(filas.length <= 300 ? accion('Ver los ' + num(filas.length), function () { UI.rn = filas.length; pintaRank(R); }) : accion('Ver 100 más', function () { UI.rn += 100; pintaRank(R); }));
-    }
-    if (UI.rn > PASO) acc.push(accion('Ver menos', function () { UI.rn = PASO; pintaRank(R); $('#b-rank').scrollIntoView({ block: 'start' }); }));
-    if (filas.length) {
-      acc.push(accion(UI.cols ? 'Menos columnas' : 'Más columnas', function () { UI.cols = !UI.cols; if (!UI.cols) UI.ord = {}; pintaRank(R); }, 'solo-pc'));
-      acc.push(accion('Descargar CSV', function () { pintaRank.csv(); }));
-    }
-    agrega(mas, acc);
+      var paso = Math.min(20, filas.length - UI.rn);
+      agrega(mas, [h('span', { txt: 'Mostrando ' + num(Math.min(UI.rn, filas.length)) + ' de ' + num(filas.length) + '.' }),
+        h('button', { type: 'button', cls: 'boton-2', txt: 'Ver ' + paso + ' más', onclick: function () { UI.rn += 20; pintaRank(R); } }),
+        filas.length <= 500 ? h('button', { type: 'button', cls: 'boton-2', txt: 'Ver todos', onclick: function () { UI.rn = filas.length; pintaRank(R); } }) :
+          h('button', { type: 'button', cls: 'boton-2', txt: 'Ver 200 más', onclick: function () { UI.rn += 200; pintaRank(R); } })]);
+    } else if (filas.length > 20) agrega(mas, h('button', { type: 'button', cls: 'boton-2', txt: 'Ver solo 20', onclick: function () { UI.rn = 20; pintaRank(R); $('#b-rank').scrollIntoView({ block: 'start' }); } }));
     pintaRank.csv = function () {
       var cs = def.cols.filter(function (c) { return c.v; }), ex = def.extra || [];
       bajaCSV('mas-leidos-' + def.archivo + '.csv', ['posicion'].concat(cs.map(function (c) { return c.t; }), ex.map(function (e) { return e[0]; })),
@@ -499,6 +500,7 @@
         }));
     };
   }
+
   // ------------------------------------------------------------------ cruce libre
   var TRAMOS = ['El mismo año', '1 año después', '2 a 5 años', '6 a 10 años', '11 a 20 años', '21 a 30 años', 'Más de 30 años'];
   function tramo(n) { return n <= 0 ? 0 : n === 1 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : n <= 20 ? 4 : n <= 30 ? 5 : 6; }
@@ -516,6 +518,7 @@
     tipo: { n: 'Tipo de lectura', comp: 0, e: function (k) { return k ? 'Descargas de archivos' : 'Visitas a la página'; } },
     bot: { n: 'Rastreo automático', comp: 1, e: function (k) { return k ? 'Con patrón de rastreo' : 'Sin patrón de rastreo'; } }
   };
+  var CRUCES = [['dec', 'al', 'Década del texto × año de lectura'], ['al', 'ml', 'Año × mes'], ['al', 'sec', 'Año × sección'], ['ant', 'al', 'Antigüedad × año'], ['sec', 'tipo', 'Sección × visitas y descargas'], ['al', 'bot', 'Año × rastreo automático']];
   function calor(v) {   // v entre 0 y 1
     var p = [[255, 255, 255], [255, 246, 194], [255, 229, 102], [255, 210, 0], [220, 174, 0], [179, 147, 0]];
     if (!(v > 0)) return '#fff';
@@ -559,6 +562,7 @@
   }
   function pintaCruce() {
     var X = calculaCruce(), F = X.F, C = X.C, modo = S.pm, tabla = $('#c-tabla');
+    $$('#c-pres .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === S.pf && b.getAttribute('data-c') === S.pc)); });
     $('#c-f').value = S.pf; $('#c-c').value = S.pc; $('#c-m').value = S.pm;
     tabla.replaceChildren();
     var notas = [];
@@ -619,9 +623,8 @@
       datos.push({ a: S.ep === 'prom' ? (g.n ? g.L / g.n : 0) : g.L, anio: a, g: g,
         tip: function () { return ['Textos de ' + a, [[MEDIDA[S.m], num(g.L)], ['Textos leídos', num(g.n)], ['Promedio por texto', g.n ? num(g.L / g.n) : '–']]]; } });
     })(a);
-    var modo = $('#epoca-modo');
-    modo.setAttribute('aria-pressed', String(S.ep === 'prom')); modo.textContent = S.ep === 'prom' ? 'Ver el total' : 'Ver promedio por texto';
-    $('#epoca-bajada').textContent = (S.ep === 'prom' ? 'Promedio de ' + MEDIDA[S.m].toLowerCase() + ' por texto' : MEDIDA[S.m]) + ' ' + periodoTxt() + ', según el año en que se publicó cada texto.' + (R.tot.L && S.pd < 2000 ? ' Los textos anteriores a 2000 reúnen el ' + pct(antes2000 / R.tot.L, 0) + ' del total.' : '');
+    $$('#epoca-modo .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === S.ep)); });
+    $('#epoca-bajada').textContent = MEDIDA[S.m] + ' ' + periodoTxt() + ', según el año en que se publicó cada texto.' + (R.tot.L && S.pd < 2000 ? ' Los textos anteriores a 2000 reúnen ' + pct(antes2000 / R.tot.L, 0) + ' del total.' : '');
     var g = $('#g-epoca'), tb = $('#t-epoca');
     g.hidden = UI.epocaTabla; tb.hidden = !UI.epocaTabla;
     $('#epoca-ver').setAttribute('aria-pressed', String(UI.epocaTabla));
@@ -637,6 +640,7 @@
         ex: function (paso) { var cada = paso * 5 >= 38 ? 5 : 10; return datos.map(function (q, i) { return q.anio % cada === 0 ? { i: i, t: String(q.anio) } : null; }).filter(Boolean); } });
     }
   }
+
   // ------------------------------------------------------------------ concentración
   function pintaConc(R) {
     var el = $('#conc'), ls = R.leidos.map(function (r) { return r.L; }), n = ls.length, tot = R.tot.L;
@@ -646,13 +650,14 @@
     for (i = 0; i < n; i++) { c += ls[i]; acum.push(c); if (mitad < 0 && c >= tot / 2) mitad = i + 1; }
     var parte = function (k) { return acum[Math.max(1, k) - 1] / tot; };
     var k1 = Math.max(1, Math.round(n * .01)), k10 = Math.max(1, Math.round(n * .1)), k20 = Math.max(1, Math.round(n * .2)), k50 = Math.round(n * .5);
-    $('#conc-bajada').textContent = num(n) + ' textos tuvieron ' + MEDIDA[S.m].toLowerCase() + ' ' + periodoTxt() + ': ' + num(tot / n) + ' en promedio (mediana: ' + num(mediana(ls)) + '). La mitad del total se reparte entre los ' + num(mitad) + ' más leídos.';
+    $('#conc-bajada').textContent = 'La mitad de las ' + MEDIDA[S.m].toLowerCase() + ' se reparte entre los ' + num(mitad) + ' textos más leídos, de ' + num(n) + ' con lecturas ' + periodoTxt() + '.';
     [['El 1 % más leído', k1, parte(k1)], ['El 10 % más leído', k10, parte(k10)], ['El 20 % más leído', k20, parte(k20)], ['La mitad menos leída', n - k50, 1 - parte(k50)]].forEach(function (m) {
       el.appendChild(h('div', { cls: 'medidor' }, h('div', { cls: 'medidor-n' }, m[0], h('small', { txt: num(m[1]) + (m[1] === 1 ? ' texto' : ' textos') })),
         h('div', { cls: 'medidor-p', role: 'img', 'aria-label': m[0] + ': ' + pct(m[2]) + ' de las lecturas' }, h('i', { style: 'width:' + (m[2] * 100).toFixed(2) + '%' })),
         h('div', { cls: 'medidor-v', txt: pct(m[2]) })));
     });
   }
+
   // ------------------------------------------------------------------ ficha de un texto
   var ficha = $('#ficha'), ultimoR = null;
   function abreFicha(id) {
@@ -688,24 +693,25 @@
       h('div', { cls: 'graf', id: 'g-ficha' }),
       h('p', { style: 'margin:1.2rem 0 0' }, h('a', { cls: 'boton', href: URL_TEXTO + t.id, target: '_blank', rel: 'noopener', txt: 'Abrir el texto en la revista' }))
     ]);
-    columnas($('#g-ficha'), datos, { aria: MEDIDA[S.m] + ' por mes de este texto', ex: etiquetasMes(0, NM - 1), alto: 230 });
+    columnas($('#g-ficha'), datos, { aria: MEDIDA[S.m] + ' por mes de este texto', ex: etiquetasMes(0, NM - 1), mb: 30, alto: 230 });
   }
   ficha.addEventListener('close', function () { S.x = 0; ocultaTip(); actualizaHash(); });
   ficha.addEventListener('click', function (ev) { if (ev.target === ficha) ficha.close(); });
 
   // ------------------------------------------------------------------ controles
   function opciones(sel, lista) { sel.replaceChildren(); lista.forEach(function (o) { sel.appendChild(h('option', { value: o[0], txt: o[1] })); }); }
-  var PRES = [['Todo, desde ' + AM[0], 0, NM - 1]].concat(ANIOS.slice().reverse().map(function (a) { return [String(a), iniA[a], finA[a]]; }));
+  var PRES = [['Todo', 0, NM - 1]].concat(ANIOS.slice().reverse().map(function (a) { return [String(a), iniA[a], finA[a]]; }), [['Últimos 12 meses', NM - 12, NM - 1]])
+    .filter(function (p, i, l) { return !l.slice(0, i).some(function (q) { return q[1] === p[1] && q[2] === p[2]; }); });
+  var UA = AM[NM - 1];
+  var ATAJOS = [['Todo desde ' + AM[0], {}], ['Lo más leído en ' + UA, { d: iniA[UA], h: finA[UA] }], ['Lo publicado en ' + UA, { d: iniA[UA], h: finA[UA], pd: UA, ph: UA }]];
   var CAMPOS = ['d', 'h', 'm', 'tr', 'sec', 'pd', 'ph', 'num', 'au', 'cl', 'q'];
-  function presetActual() { for (var i = 0; i < PRES.length; i++) if (PRES[i][1] === S.d && PRES[i][2] === S.h) return i; return -1; }
-  function abrePanel(abrir) { $('#f-panel').hidden = !abrir; $('#f-abre').setAttribute('aria-expanded', String(abrir)); }
+  function igualAtajo(o) { var k = porDefecto(); return CAMPOS.every(function (c) { var v = o[c] != null ? o[c] : k[c]; return Array.isArray(v) ? !S[c].length : S[c] === v; }); }
   function armaControles() {
-    opciones($('#f-per'), PRES.map(function (p, i) { return [i, p[0]]; }).concat([['otro', 'Otro período…']]));
-    $('#f-per').addEventListener('change', function () {
-      if (this.value === 'otro') { abrePanel(true); sincroniza(); $('#f-desde').focus(); return; }
-      var p = PRES[+this.value]; S.d = p[1]; S.h = p[2]; pinta();
+    ATAJOS.forEach(function (a) {
+      $('#atajos').appendChild(h('button', { type: 'button', cls: 'chip', txt: a[0], onclick: function () { var k = porDefecto(); CAMPOS.forEach(function (c) { S[c] = a[1][c] != null ? a[1][c] : k[c]; }); UI.rn = 20; pinta(); } }));
     });
-    $('#f-abre').addEventListener('click', function () { abrePanel($('#f-panel').hidden); });
+    var pres = $('#f-pres');
+    PRES.forEach(function (p) { pres.appendChild(h('button', { type: 'button', cls: 'chip', txt: p[0], 'data-d': p[1], 'data-h': p[2], onclick: function () { S.d = p[1]; S.h = p[2]; pinta(); } })); });
     var ms = D.meses.map(function (m, i) { return [i, mesCorto(i)]; });
     opciones($('#f-desde'), ms); opciones($('#f-hasta'), ms);
     $('#f-desde').addEventListener('change', function () { S.d = +this.value; if (S.h < S.d) S.h = S.d; pinta(); });
@@ -749,12 +755,13 @@
     elige($('#f-au'), autorPorNombre, 'au'); elige($('#f-cl'), clavePorNombre, 'cl');
     var espera = 0;
     $('#f-q').addEventListener('input', function () { var v = this.value; clearTimeout(espera); espera = setTimeout(function () { S.q = v.trim().slice(0, 80); pinta(); }, 250); });
-    // rankings y gráficos
-    $$('#rank-pest .pest-b').forEach(function (b) { b.addEventListener('click', function () { S.rk = b.getAttribute('data-v'); UI.rn = PASO; pinta(); }); });
+    // rankings
+    $$('#rank-pest .pest-b').forEach(function (b) { b.addEventListener('click', function () { S.rk = b.getAttribute('data-v'); UI.rn = 20; pinta(); }); });
+    $('#rank-csv').addEventListener('click', function () { if (pintaRank.csv) pintaRank.csv(); });
     $('#meses-csv').addEventListener('click', function () { if (pintaMeses.csv) pintaMeses.csv(); });
     $('#meses-ver').addEventListener('click', function () { UI.mesesTabla = !UI.mesesTabla; pintaMeses(ultimoR); });
     $('#epoca-ver').addEventListener('click', function () { UI.epocaTabla = !UI.epocaTabla; pintaEpoca(ultimoR); });
-    $('#epoca-modo').addEventListener('click', function () { S.ep = S.ep === 'prom' ? 'tot' : 'prom'; pinta(); });
+    $$('#epoca-modo .chip').forEach(function (b) { b.addEventListener('click', function () { S.ep = b.getAttribute('data-v'); pinta(); }); });
     // cruce
     var ds = Object.keys(DIMS).map(function (k) { return [k, DIMS[k].n]; });
     opciones($('#c-f'), ds); opciones($('#c-c'), ds);
@@ -763,12 +770,12 @@
     $('#c-m').addEventListener('change', function () { S.pm = this.value; pinta(); });
     $('#c-inv').addEventListener('click', function () { var x = S.pf; S.pf = S.pc; S.pc = x; pinta(); });
     $('#c-csv').addEventListener('click', function () { if (pintaCruce.csv) pintaCruce.csv(); });
-    // los análisis plegados se dibujan recién al abrirlos
-    ['p-cruce', 'p-epoca', 'p-conc'].forEach(function (id) { $('#' + id).addEventListener('toggle', function () { if (this.open && ultimoR) pintaPlegables(ultimoR); }); });
+    CRUCES.forEach(function (c) { $('#c-pres').appendChild(h('button', { type: 'button', cls: 'chip', txt: c[2], 'data-f': c[0], 'data-c': c[1], onclick: function () { S.pf = c[0]; S.pc = c[1]; pinta(); } })); });
+    if (innerWidth < 700) $('#f-mas').open = hayFiltroTexto();
   }
   function sincroniza() {
-    var pr = presetActual();
-    $('#f-per').value = pr >= 0 ? String(pr) : 'otro';
+    $$('#atajos .chip').forEach(function (b, i) { b.setAttribute('aria-pressed', String(igualAtajo(ATAJOS[i][1]))); });
+    $$('#f-pres .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-d') === S.d && +b.getAttribute('data-h') === S.h)); });
     $('#f-desde').value = S.d; $('#f-hasta').value = S.h;
     $$('#f-medida .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === S.m)); });
     $$('#f-trafico .chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === S.tr)); });
@@ -779,10 +786,10 @@
     if (document.activeElement !== au) { au.value = S.au >= 0 ? D.autores[S.au] : ''; au.classList.remove('mal'); }
     if (document.activeElement !== cl) { cl.value = S.cl >= 0 ? D.claves[S.cl] : ''; cl.classList.remove('mal'); }
     if (document.activeElement !== q) q.value = S.q;
-    // filtros puestos (el período elegido en la lista no cuenta: ya se ve ahí)
+    // filtros activos
     var act = $('#f-activos'), items = [];
     var quita = function (txt, fn) { items.push(h('button', { type: 'button', cls: 'quita', title: 'Quitar este filtro', onclick: function () { fn(); pinta(); } }, txt, h('span', { 'aria-hidden': 'true', txt: '×' }))); };
-    if (pr < 0) quita('Leído ' + periodoTxt(), function () { S.d = 0; S.h = NM - 1; });
+    if (S.d !== 0 || S.h !== NM - 1) quita('Leído ' + periodoTxt(), function () { S.d = 0; S.h = NM - 1; });
     if (S.m !== 'l') quita(S.m === 'v' ? 'Solo visitas' : 'Solo descargas', function () { S.m = 'l'; });
     if (S.tr === 'desc') quita('Rastreo descontado', function () { S.tr = 'todo'; });
     if (S.sec.length) quita(S.sec.map(function (i) { return D.secciones[i]; }).join(', '), function () { S.sec = []; });
@@ -792,10 +799,9 @@
     if (S.cl >= 0) quita('Palabra clave: ' + D.claves[S.cl], function () { S.cl = -1; });
     if (S.q) quita('Contiene "' + S.q + '"', function () { S.q = ''; });
     act.replaceChildren();
-    if (items.length) agrega(act, [items, items.length > 1 ? h('button', { type: 'button', cls: 'limpiar', txt: 'Quitar todos', onclick: function () {
-      var k = porDefecto(); CAMPOS.forEach(function (c) { if ((c !== 'd' && c !== 'h') || pr < 0) S[c] = k[c]; }); pinta();
-    } }) : null]);
-    $('#f-abre').textContent = 'Más filtros' + (items.length ? ' (' + items.length + ')' : '');
+    if (items.length) agrega(act, ['Filtros puestos:', items, h('button', { type: 'button', cls: 'limpiar', txt: 'Quitar todos', onclick: function () {
+      var k = porDefecto(); CAMPOS.forEach(function (c) { S[c] = k[c]; }); pinta();
+    } })]);
   }
   function actualizaHash() {
     var x = aHash();
@@ -803,14 +809,9 @@
   }
 
   // ------------------------------------------------------------------ todo junto
-  function pintaPlegables(R) {
-    if ($('#p-cruce').open) pintaCruce();
-    if ($('#p-epoca').open) pintaEpoca(R);
-    if ($('#p-conc').open) pintaConc(R);
-  }
   function pinta() {
     var R = ultimoR = calcula();
-    sincroniza(); pintaCifras(R); pintaAviso(R); pintaMeses(R); pintaRank(R); pintaPlegables(R);
+    sincroniza(); pintaFrase(R); pintaAviso(R); pintaCifras(R); pintaMeses(R); pintaRank(R); pintaCruce(); pintaEpoca(R); pintaConc(R);
     if (S.x && ficha.open) pintaFicha();
     actualizaHash();
   }
@@ -824,21 +825,17 @@
     $('#pie-fecha').textContent = 'Datos del ' + fechaLarga(D.desde) + ' al ' + fechaLarga(D.hasta) + '.';
   }
 
-  function abreSiCorresponde() {
-    if (S.pf !== DEF.pf || S.pc !== DEF.pc || S.pm !== DEF.pm) $('#p-cruce').open = true;   // un enlace que trae un cruce lo muestra abierto
-    if (S.ep !== DEF.ep) $('#p-epoca').open = true;
-    if (S.x) { if (!ficha.open) ficha.showModal(); pintaFicha(); } else if (ficha.open) ficha.close();
-  }
   deHash();
   armaControles();
   notasFijas();
   pinta();
+  function abreSiCorresponde() { if (S.x) { if (!ficha.open) ficha.showModal(); pintaFicha(); } else if (ficha.open) ficha.close(); }
   abreSiCorresponde();
   window.addEventListener('hashchange', function () { deHash(); pinta(); abreSiCorresponde(); });
   var redibuja = 0, anchoAnt = innerWidth;
   window.addEventListener('resize', function () {
     if (innerWidth === anchoAnt) return;   // en el celular la barra del navegador cambia el alto, no el ancho
     anchoAnt = innerWidth; clearTimeout(redibuja);
-    redibuja = setTimeout(function () { if (ultimoR) { pintaMeses(ultimoR); pintaPlegables(ultimoR); if (S.x) pintaFicha(); } }, 150);
+    redibuja = setTimeout(function () { if (ultimoR) { pintaMeses(ultimoR); pintaEpoca(ultimoR); if (S.x) pintaFicha(); } }, 150);
   });
 })();
