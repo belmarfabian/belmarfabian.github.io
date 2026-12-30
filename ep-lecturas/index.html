@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fuentes/fira-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/pt-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=20261230c">
+<link rel="stylesheet" href="estilos.css?v=20261230d">
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
@@ -59,6 +59,14 @@
         <div class="chips" id="f-trafico" role="group" aria-labelledby="r-trafico">
           <button type="button" class="chip" data-v="todo">Incluir</button>
           <button type="button" class="chip" data-v="desc">Descontar</button>
+        </div>
+      </div>
+      <div class="f-grupo">
+        <span class="rotulo" id="r-etapa">Online First</span>
+        <div class="chips" id="f-etapa" role="group" aria-labelledby="r-etapa">
+          <button type="button" class="chip" data-v="todo">Incluir</button>
+          <button type="button" class="chip" data-v="pub" title="Cuenta solo lo leído cuando el texto ya había salido en un número">Dejar fuera</button>
+          <button type="button" class="chip" data-v="of" title="Cuenta solo lo leído antes de que el texto saliera en un número">Solo Online First</button>
         </div>
       </div>
     </div>
@@ -217,6 +225,13 @@
       <p id="nota-rastreo"></p>
       <p>El descuento es una estimación prudente: quita solo lo más evidente. Es probable que entre las lecturas restantes de 2025 y 2026 siga habiendo visitas de programas automáticos, porque ese tráfico creció en todo el período. Los rankings casi no cambian con el descuento; lo que cambia son los totales.</p>
     </details>
+    <details open>
+      <summary>Publicación y Online First</summary>
+      <p>Son dos cosas distintas y aquí van separadas. <b>Publicación</b> es el número en que salió el texto: el año de un texto es siempre el de su número. <b>Online First</b> es el tiempo en que un texto está en línea antes de salir en un número; mientras sigue ahí no tiene número ni año, y aparece como "Online First (aún sin número)".</p>
+      <p>Cada lectura cae en una de las dos partes: es de Online First si se hizo antes del día en que salió el número del texto, y de publicación si se hizo después. Las dos cifras están siempre a la vista bajo el total, y el filtro "Online First" deja ver una sola.</p>
+      <p id="nota-of"></p>
+      <p>La fecha "en línea desde" es la que guarda el sistema o la de la primera lectura registrada, la que sea anterior: en varios números el sistema reemplazó la fecha del texto por la del número. El día en que salió cada número se toma del sistema, salvo en cuatro casos en que las visitas al índice muestran otra fecha.</p>
+    </details>
     <details>
       <summary>Meses incompletos</summary>
       <p id="nota-meses"></p>
@@ -224,7 +239,6 @@
     <details>
       <summary>Autores, números y palabras clave</summary>
       <p>Un texto con varios autores suma sus lecturas a cada uno de ellos, así que la suma de los autores es mayor que el total. Lo mismo pasa con las palabras clave, que además solo existen en una parte de los textos publicados desde 2016.</p>
-      <p>El año de publicación es el del número en que salió el texto. Los textos de Online First usan su fecha de publicación en línea.</p>
       <p>Los nombres aparecen tal como están escritos en el sistema de la revista: si un mismo autor figura escrito de dos maneras, cuenta como dos.</p>
     </details>
   </section>
@@ -246,7 +260,7 @@
 <div class="tip" id="tip" role="status" hidden></div>
 
 <noscript><p class="ancho">Esta página necesita JavaScript para mostrar los datos.</p></noscript>
-<script src="datos.js?v=20261230"></script>
-<script src="app.js?v=20261230c"></script>
+<script src="datos.js?v=20261230d"></script>
+<script src="app.js?v=20261230d"></script>
 </body>
 </html>

@@ -102,6 +102,10 @@ input[type=search].mal { border-color: #b3261e; }
 .cifra-1 .cifra-v { font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1.05; }
 .cifra-d { font-size: .88rem; color: #444; margin: .35rem 0 0; }
 .cifra-1 .cifra-d { color: var(--tinta); }
+.cifra-pub { grid-column: 1 / span 3; }
+.cifra-of { grid-column: 4 / span 2; }
+.cifra-pub .cifra-v, .cifra-of .cifra-v { display: inline-block; margin-right: .6rem; }
+.cifra-fuera .cifra-v, .cifra-fuera .rotulo { color: #8a8a8a; }
 .cifra-d button { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Bloques */
@@ -127,6 +131,10 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
 .graf .activa .col-a { fill: #e6bd00; }
 .graf .activa .col-b { fill: #b5b5b5; }
 .graf .activa .col-c { fill: #cfcfcf; }
+.graf .col-o { fill: var(--tinta); }   /* leído en Online First */
+.graf .col-oc { fill: #9c9c9c; }
+.graf .activa .col-o { fill: #000; }
+.graf .activa .col-oc { fill: #858585; }
 .graf .zona { fill: transparent; }
 .graf .guia { stroke: var(--tinta); stroke-width: 1; }
 .vacio { color: var(--gris); padding: 2.5rem 0; text-align: center; }
@@ -157,6 +165,9 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
 .tabla .tit-b:hover, .tabla .nom-b:hover { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; text-underline-offset: 3px; }
 .tabla .tit-b:focus-visible, .tabla .nom-b:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
 .tabla .meta { display: block; font-size: .86rem; color: var(--gris); margin-top: .15rem; }
+/* Marca de Online First, en su propio renglón: con borde si el texto ya salió en un número, llena si sigue sin número */
+.tabla .meta .of { display: block; width: -moz-fit-content; width: fit-content; margin-top: .3rem; padding: .05rem .45rem; border: 1px solid var(--tinta); color: var(--tinta); font-size: .78rem; line-height: 1.45; }
+.tabla .meta .of-2 { background: var(--tinta); color: #fff; }
 .tabla .barra { display: block; height: 7px; background: var(--amarillo); margin-top: .45rem; min-width: 2px; }
 .tabla .c-texto { min-width: 16rem; }
 .tabla .chispa { width: 96px; }
@@ -202,6 +213,7 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
 
 /* Ficha de un texto */
 .ficha { border: 1px solid var(--tinta); border-radius: 0; padding: 0; width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); color: var(--texto); }
+.ficha:focus-visible { outline: none; }
 .ficha::backdrop { background: rgba(27,28,30,.55); }
 .ficha-in { padding: 1.4rem 1.5rem 1.6rem; }
 .ficha-cab { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
@@ -222,6 +234,7 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
 @media (max-width: 900px) {
   .cifras { grid-template-columns: repeat(2, 1fr); }
   .cifra-1 { grid-column: 1 / -1; }
+  .cifra-pub, .cifra-of { grid-column: auto; }
   .tabla .solo-ancho { display: none; }
 }
 @media (max-width: 640px) {
