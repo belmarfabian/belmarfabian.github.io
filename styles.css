@@ -1192,3 +1192,18 @@ html, body { overflow-x: clip; }
 @media (min-width: 769px) {
   .metricas__cifras { grid-template-columns: repeat(3, auto); gap: .9rem; justify-content: start; }
 }
+
+/* Atmósfera desierto: arena, sol y dunas detrás de la cabecera */
+:root{--color-bg:#f3ebdf;--color-surface:#fbf6ee;--key:#fbf7f0;--key-edge:#dfd0bb;--color-border:#e4d7c4;--color-border-strong:#bfa88a;
+--dial:#a8501f;--dial-edge:#8c4017;--dial-ink:#fff;--accent-soft:#f0d9bd;--color-text:#2a211a;--color-text-secondary:#4d4035;--color-text-body:#3b3027;--color-text-muted:#6f5f50;--color-text-faint:#7a6857;--color-link:#2a211a;--accent:#2a211a}
+[data-theme="dark"]{--color-bg:#1d1814;--color-surface:#29221c;--key:#2a231d;--key-edge:#45392e;--color-border:#382e26;--color-border-strong:#66533f;
+--dial:#d98a4b;--dial-edge:#e5a066;--dial-ink:#1d1510;--accent-soft:#50382a;--color-text:#f1e7d9;--color-text-secondary:#d6c7b4;--color-text-body:#e0d3c2;--color-text-muted:#ae9b86;--color-text-faint:#968471;--color-link:#f1e7d9;--accent:#f1e7d9}
+:root:not([data-theme="dark"]) .pub-journal,:root:not([data-theme="dark"]) .search-counter{color:#6f5f50}
+.mosaico{background:radial-gradient(circle at 50% 35%,#efb67a,#dd8a4a 75%)!important;opacity:.38}
+[data-theme="dark"] .mosaico{background:radial-gradient(circle at 50% 35%,#e0a468,#a8582a 80%)!important;opacity:.30}
+
+.inicio-grid::before{content:"";position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);bottom:-70px;height:300px;pointer-events:none;
+background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20320%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20150C220%2095%20390%2070%20560%20108S880%20190%201080%20120%201330%2062%201440%2088V320H0Z%27%20fill%3D%27%23eddcc5%27/%3E%3Cpath%20d%3D%27M0%20215C180%20185%20330%20150%20520%20178S820%20262%201010%20205%201290%20128%201440%20160V320H0Z%27%20fill%3D%27%23e8d2b5%27/%3E%3Cpath%20d%3D%27M0%20262C240%20300%20420%20226%20640%20232S1010%20306%201200%20262%201380%20222%201440%20226V320H0Z%27%20fill%3D%27%23e2c7a4%27/%3E%3C/svg%3E") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+[data-theme="dark"] .inicio-grid::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20320%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20150C220%2095%20390%2070%20560%20108S880%20190%201080%20120%201330%2062%201440%2088V320H0Z%27%20fill%3D%27%23261f19%27/%3E%3Cpath%20d%3D%27M0%20215C180%20185%20330%20150%20520%20178S820%20262%201010%20205%201290%20128%201440%20160V320H0Z%27%20fill%3D%27%232d241c%27/%3E%3Cpath%20d%3D%27M0%20262C240%20300%20420%20226%20640%20232S1010%20306%201200%20262%201380%20222%201440%20226V320H0Z%27%20fill%3D%27%2335291f%27/%3E%3C/svg%3E")}
+.mosaico{z-index:-2}
+@media (min-width:1025px){.mosaico{top:-60px!important;bottom:auto!important;right:-120px!important}}
