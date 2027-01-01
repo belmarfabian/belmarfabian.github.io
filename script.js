@@ -9,13 +9,14 @@ document.addEventListener('DOMContentLoaded', function () {
     initTabs();
     initMetadata();
     initAbstracts();
-    initSearch();
     initBackToTop();
     initTimeline();
     initScrollProgress();
     initCopyCite();
     initSortToggle();
     initCleanLinks();
+    initSearch();
+    initIdioma();
 });
 
 /* ===== Acortar enlaces DOI largos a "DOI ↗" ===== */
@@ -229,6 +230,14 @@ function initMetadata() {
             meta.appendChild(sSpan);
         }
 
+        if (li.dataset.citas) {
+            var cSpan = document.createElement('span');
+            cSpan.className = 'pub-score pub-citas';
+            cSpan.setAttribute('data-tooltip', 'Google Scholar, enero de 2027');
+            cSpan.textContent = li.dataset.citas + ' citas';
+            meta.appendChild(cSpan);
+        }
+
         if (meta.childNodes.length) {
             li.insertBefore(meta, li.firstChild);
         }
@@ -272,247 +281,6 @@ function initAbstracts() {
     });
 }
 
-/* ===== Search/Filter ===== */
-function initSearch() {
-    var input = document.querySelector('.search-input');
-    var counter = document.querySelector('.search-counter');
-    var clearBtn = document.querySelector('.search-clear');
-    var noResults = document.querySelector('.search-no-results');
-    if (!input) return;
-
-    var tabs = document.querySelectorAll('.tab');
-    var panels = {};
-
-    // Map tabs to their panels and items
-    tabs.forEach(function (tab) {
-        var target = tab.getAttribute('data-tab');
-        var panel = document.getElementById('panel-' + target);
-        if (panel) {
-            panels[target] = {
-                tab: tab,
-                panel: panel,
-                sections: panel.querySelectorAll('section'),
-                items: []
-            };
-            var items = panel.querySelectorAll('.scrollable-list li');
-            items.forEach(function (li) {
-                panels[target].items.push({
-                    el: li,
-                    text: fold(li.textContent),
-                    section: li.closest('section')
-                });
-            });
-        }
-    });
-
-    var allItems = [];
-    var sections = document.querySelectorAll('.tab-panel section');
-    sections.forEach(function (section) {
-        var items = section.querySelectorAll('.scrollable-list li');
-        items.forEach(function (li) {
-            allItems.push({
-                el: li,
-                text: fold(li.textContent),
-                section: section
-            });
-        });
-    });
-
-    var totalCount = allItems.length;
-    updateCounter(counter, totalCount, totalCount);
-
-    var debounceTimer;
-    input.addEventListener('input', function () {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(function () {
-            filterPublications(input.value, allItems, sections, counter, totalCount, panels, noResults);
-        }, 150);
-        // Show/hide clear button
-        if (clearBtn) {
-            clearBtn.classList.toggle('visible', input.value.length > 0);
-        }
-    });
-
-    input.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-            input.value = '';
-            filterPublications('', allItems, sections, counter, totalCount, panels, noResults);
-            if (clearBtn) clearBtn.classList.remove('visible');
-        }
-    });
-
-    if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-            input.value = '';
-            filterPublications('', allItems, sections, counter, totalCount, panels, noResults);
-            clearBtn.classList.remove('visible');
-            input.focus();
-        });
-    }
-}
-
-function filterPublications(query, allItems, sections, counter, totalCount, panels, noResults) {
-    var tokens = fold(query).trim().split(/\s+/).filter(Boolean);
-    var visibleCount = 0;
-
-    allItems.forEach(function (item) {
-        var match = tokens.length === 0 || tokens.every(function (t) {
-            return item.text.indexOf(t) !== -1;
-        });
-        if (match) {
-            item.el.classList.remove('search-hidden');
-            visibleCount++;
-        } else {
-            item.el.classList.add('search-hidden');
-        }
-    });
-
-    sections.forEach(function (section) {
-        var list = section.querySelector('.scrollable-list');
-        if (!list) {
-            section.classList.remove('section-hidden');
-            return;
-        }
-        var visibleItems = list.querySelectorAll('li:not(.search-hidden)');
-        if (visibleItems.length === 0 && tokens.length > 0) {
-            section.classList.add('section-hidden');
-        } else {
-            section.classList.remove('section-hidden');
-        }
-    });
-
-    // Update per-tab match counts
-    Object.keys(panels).forEach(function (key) {
-        var p = panels[key];
-        var countSpan = p.tab.querySelector('.tab-count');
-        if (!countSpan) return;
-
-        if (tokens.length === 0) {
-            // No search: show total items
-            var totalItems = p.panel.querySelectorAll('.scrollable-list li').length +
-                             p.panel.querySelectorAll('.project-card').length;
-            countSpan.textContent = totalItems;
-            countSpan.classList.remove('tab-count-filtered');
-        } else {
-            // Search active: show matching items
-            var matchCount = 0;
-            p.items.forEach(function (item) {
-                if (!item.el.classList.contains('search-hidden')) {
-                    matchCount++;
-                }
-            });
-            countSpan.textContent = matchCount;
-            countSpan.classList.toggle('tab-count-filtered', matchCount > 0);
-        }
-    });
-
-    // Auto-switch to tab with most results
-    if (tokens.length > 0) {
-        var bestTab = null;
-        var bestCount = 0;
-        Object.keys(panels).forEach(function (key) {
-            var p = panels[key];
-            var mc = 0;
-            p.items.forEach(function (item) {
-                if (!item.el.classList.contains('search-hidden')) mc++;
-            });
-            if (mc > bestCount) {
-                bestCount = mc;
-                bestTab = p.tab;
-            }
-        });
-        if (bestTab && bestCount > 0 && !bestTab.classList.contains('active')) {
-            var allTabs = document.querySelectorAll('.tab');
-            activateTab(bestTab, allTabs);
-        }
-    }
-
-    // Highlight matching text
-    highlightMatches(allItems, tokens);
-
-    // No results message
-    if (noResults) {
-        noResults.classList.toggle('visible', visibleCount === 0 && tokens.length > 0);
-    }
-
-    updateCounter(counter, visibleCount, totalCount);
-}
-
-function highlightMatches(allItems, tokens) {
-    allItems.forEach(function (item) {
-        // Remove previous highlights
-        var marks = item.el.querySelectorAll('.search-highlight');
-        marks.forEach(function (mark) {
-            var parent = mark.parentNode;
-            parent.replaceChild(document.createTextNode(mark.textContent), mark);
-            parent.normalize();
-        });
-
-        if (tokens.length === 0 || item.el.classList.contains('search-hidden')) return;
-
-        // Only highlight in text nodes of .pub-citation or direct li children
-        var walker = document.createTreeWalker(item.el, NodeFilter.SHOW_TEXT, null, false);
-        var textNodes = [];
-        var node;
-        while (node = walker.nextNode()) {
-            if (node.parentNode.tagName === 'A' || node.parentNode.classList.contains('pub-meta') ||
-                node.parentNode.classList.contains('abstract-content') ||
-                node.parentNode.classList.contains('search-highlight')) continue;
-            textNodes.push(node);
-        }
-
-        textNodes.forEach(function (textNode) {
-            var text = textNode.textContent;
-            var lowerText = fold(text);
-            var hasMatch = tokens.some(function (t) { return lowerText.indexOf(t) !== -1; });
-            if (!hasMatch) return;
-
-            var frag = document.createDocumentFragment();
-            var remaining = text;
-            var lowerRemaining = fold(remaining);
-
-            while (remaining.length > 0) {
-                var earliest = -1;
-                var earliestToken = '';
-                tokens.forEach(function (t) {
-                    var idx = lowerRemaining.indexOf(t);
-                    if (idx !== -1 && (earliest === -1 || idx < earliest)) {
-                        earliest = idx;
-                        earliestToken = t;
-                    }
-                });
-
-                if (earliest === -1) {
-                    frag.appendChild(document.createTextNode(remaining));
-                    break;
-                }
-
-                if (earliest > 0) {
-                    frag.appendChild(document.createTextNode(remaining.substring(0, earliest)));
-                }
-                var span = document.createElement('span');
-                span.className = 'search-highlight';
-                span.textContent = remaining.substring(earliest, earliest + earliestToken.length);
-                frag.appendChild(span);
-
-                remaining = remaining.substring(earliest + earliestToken.length);
-                lowerRemaining = fold(remaining);
-            }
-
-            textNode.parentNode.replaceChild(frag, textNode);
-        });
-    });
-}
-
-function updateCounter(counter, visible, total) {
-    if (!counter) return;
-    if (visible === total) {
-        counter.textContent = total + ' publicaciones';
-    } else {
-        counter.textContent = visible + ' de ' + total + ' publicaciones';
-    }
-}
-
 /* ===== Dark Mode ===== */
 function toggleTheme() {
     var current = document.documentElement.getAttribute('data-theme');
@@ -542,6 +310,11 @@ function initSortToggle() {
     var reversed = true; // default: newest first
 
     btn.addEventListener('click', function () {
+        if (document.body.classList.contains('buscando')) {
+            buscador.porFecha = !buscador.porFecha;
+            pintar();
+            return;
+        }
         reversed = !reversed;
         btn.textContent = reversed ? '↕' : '↕';
         btn.title = reversed ? 'Orden: más reciente primero' : 'Orden: más antiguo primero';
@@ -604,40 +377,57 @@ function initScrollProgress() {
 }
 
 /* ===== Copy Citation ===== */
+function textoCita(li) {
+    var c = li.querySelector('.pub-citation').cloneNode(true);
+    c.querySelectorAll('.pub-meta, .pub-temas, .pdf-link').forEach(function (a) { a.remove(); });
+    c.querySelectorAll('a').forEach(function (a) { a.textContent = a.href; });
+    return c.textContent.replace(/\s+/g, ' ').replace(/ · /g, ' ').trim();
+}
+
+function textoBibtex(li) {
+    var c = citaLimpia(li);
+    var m = c.match(/^(.*?)\s*\((\d{4})\)\.\s*(.*)$/);
+    var tit = li.querySelector('.pub-title-text').textContent.trim();
+    var em = li.querySelector('.pub-citation em').textContent.trim();
+    var autores = separarAutores(m[1]).map(function (a) { return a.join(', '); }).join(' and ') + (/VV\.AA\./.test(m[1]) ? ' and others' : '');
+    var resto = m[3].slice(m[3].indexOf(em, tit.length) + em.length);
+    var vol = resto.match(/^,\s*(\d+)(?:\((\d+)\))?(?:,\s*([\d]+(?:[-–]\d+)?))?/) || [];
+    var doi = li.querySelector('a[href*="doi.org"]');
+    var capitulo = !!li.closest('#capitulos') || / En .*\((Eds?|Dirs?)\.\)/.test(c);
+    var informe = /Centro de Estudios Públicos/.test(resto);
+    var clave = fold(autores.split(',')[0]).replace(/[^a-z]/g, '') + m[2] + (fold(tit).match(/[a-z]{4,}/) || [''])[0];
+    var campos = [['author', autores], ['title', '{' + tit + '}'], [capitulo ? 'booktitle' : 'journal', em], ['year', m[2]],
+        ['volume', informe ? '' : vol[1]], ['number', informe ? vol[1] : vol[2]], ['pages', vol[3] && vol[3].replace(/[-–]/, '--')],
+        ['publisher', informe ? 'Centro de Estudios Públicos' : ''], ['doi', doi ? doi.href.replace(/^.*doi\.org\//, '') : '']];
+    return '@' + (capitulo ? 'incollection' : 'article') + '{' + clave + ',\n' + campos.filter(function (x) { return x[1]; })
+        .map(function (x) { return '  ' + x[0] + ' = {' + x[1] + '}'; }).join(',\n') + '\n}';
+}
+
 function initCopyCite() {
-    var items = document.querySelectorAll('.scrollable-list li');
-
-    items.forEach(function (li) {
-        var btn = document.createElement('button');
-        btn.className = 'copy-cite';
-        btn.textContent = 'Copiar';
-        btn.setAttribute('aria-label', 'Copiar cita');
-
-        btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            // Get clean citation text (without metadata badges)
-            var citation = li.querySelector('.pub-citation');
-            var text = citation ? citation.textContent.trim() : li.textContent.trim();
-            // Clean up extra whitespace
-            text = text.replace(/\s+/g, ' ').replace(/ (Copiar|Copiado)/g, '').trim();
-
-            navigator.clipboard.writeText(text).then(function () {
-                btn.textContent = 'Copiado';
-                btn.classList.add('copied');
-                setTimeout(function () {
-                    btn.textContent = 'Copiar';
-                    btn.classList.remove('copied');
-                }, 1500);
-            });
-        });
-
-        // Add button to the pub-meta row if it exists, otherwise at the end
-        var meta = li.querySelector('.pub-meta');
-        if (meta) {
+    document.querySelectorAll('.scrollable-list li').forEach(function (li) {
+        var meta = li.querySelector('.pub-meta') || li;
+        function boton(formato, texto) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-cite';
+            btn.dataset.formato = formato;
+            btn.textContent = texto;
             meta.appendChild(btn);
-        } else {
-            li.appendChild(btn);
         }
+        boton('apa', 'Copiar');
+        if (!li.closest('#prensa') && li.querySelector('.pub-title-text') && li.querySelector('.pub-citation em')) boton('bibtex', 'BibTeX');
+    });
+
+    // Un solo manejador: sirve también para las copias que muestra el buscador
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.copy-cite');
+        if (!btn) return;
+        var li = btn.closest('li'), antes = btn.dataset.formato === 'apa' ? T('Copiar', 'Copy') : 'BibTeX';
+        navigator.clipboard.writeText(btn.dataset.formato === 'apa' ? textoCita(li) : textoBibtex(li)).then(function () {
+            btn.textContent = T('Copiado', 'Copied');
+            btn.classList.add('copied');
+            setTimeout(function () { btn.textContent = antes; btn.classList.remove('copied'); }, 1500);
+        });
     });
 }
 
@@ -747,6 +537,7 @@ function initTimeline() {
         years[year].forEach(function (item) {
             var itemDiv = document.createElement('div');
             itemDiv.className = 'timeline-item';
+            itemDiv._li = item.originalLi;
 
             var typeSpan = document.createElement('span');
             typeSpan.className = 'timeline-item-type';
@@ -774,6 +565,7 @@ function initTimeline() {
             itemDiv.addEventListener('click', (function (itm) {
                 return function (e) {
                     if (e.target.tagName === 'A') return;
+                    if (document.body.classList.contains('buscando')) buscarTexto('');
                     var tab = document.querySelector('.tab[data-tab="' + itm.tabId + '"]');
                     var tabs = document.querySelectorAll('.tab');
                     if (tab) activateTab(tab, tabs);
@@ -793,4 +585,71 @@ function initTimeline() {
         yearDiv.appendChild(list);
         container.appendChild(yearDiv);
     });
+}
+
+/* ===== Español / inglés ===== */
+var TEXTOS_EN = [
+    ['.info--lema', 'Researcher. Digital methods and computational social science.'],
+    ['.info-cep', 'Researcher, C22-Centro de Estudios Públicos (CEP)'],
+    ['.info-sodas', 'Adjunct Researcher, Millennium Nucleus SODAS (social data science)'],
+    ['.info-uai', 'PhD in Political Processes and Institutions, Universidad Adolfo Ibáñez (UAI)'],
+    ['.info-utalca', 'BA in Political Science and Public Administration, Universidad de Talca'],
+    ['.inicio-recientes .bloque:nth-child(1) h3', 'Latest publication'],
+    ['.inicio-recientes .bloque:nth-child(2) h3', 'Latest in the press'],
+    ['.metricas__cifras span:first-child', 'citations'],
+    ['.ventana:nth-child(1) .ventana__pie span', 'Votes in Congress, up to date'],
+    ['.ventana:nth-child(2) .ventana__pie span', 'Map of authors and interpretations'],
+    ['.tab[data-tab="articulos"]', 'Articles'], ['.tab[data-tab="otros-articulos"]', 'Other journals'],
+    ['.tab[data-tab="capitulos"]', 'Chapters'], ['.tab[data-tab="documentos"]', 'Reports'],
+    ['.tab[data-tab="prensa"]', 'Press'], ['.tab[data-tab="timeline"]', 'Timeline'],
+    ['#articulos h2', 'Articles '], ['#articulos h2 .subtitle', '(WoS and/or Scopus)'], ['#articulos > p', 'Peer-reviewed articles indexed in Web of Science or Scopus.'],
+    ['#otros-articulos h2', 'Other journals '], ['#otros-articulos h2 .subtitle', '(other indexes)'], ['#otros-articulos > p', 'Peer-reviewed articles in regional indexes.'],
+    ['#capitulos h2', 'Book chapters'], ['#capitulos > p', 'Contributions to edited volumes.'],
+    ['#documentos h2', 'Reports'], ['#documentos > p', 'Policy papers and working papers.'],
+    ['#prensa h2', 'Press'], ['#prensa > p:not(.media-note)', 'Opinion columns, interviews and mentions.'],
+    ['#prensa .media-note', 'Compiled automatically; it may contain errors or omissions.'],
+    ['#cronologia h2', 'Timeline'], ['#cronologia > p', 'Everything above, by year.']
+];
+
+/* Cambia solo el primer texto del elemento; conserva enlaces, contadores y números */
+function nodoTexto(el) {
+    var n = Array.prototype.filter.call(el.childNodes, function (x) { return x.nodeType === 3 && x.textContent.trim(); })[0];
+    return n || null;
+}
+
+function ponerIdioma(lang) {
+    document.documentElement.lang = lang;
+    var en = lang === 'en';
+    TEXTOS_EN.forEach(function (x) {
+        var el = document.querySelector(x[0]), n = el && nodoTexto(el);
+        if (!n) return;
+        if (n._es === undefined) n._es = n.textContent;
+        n.textContent = en ? x[1] + (/\u00a0$/.test(n._es) ? '\u00a0' : '') : n._es;
+    });
+    var b = document.querySelector('.lang-toggle');
+    b.textContent = en ? 'ES' : 'EN';
+    b.title = en ? 'Ver en español' : 'View in English';
+    b.setAttribute('aria-label', b.title);
+    var input = document.querySelector('.search-input');
+    input.placeholder = en ? 'Search by topic, title, year, co-author...' : 'Buscar por tema, título, año, coautor...';
+    input.setAttribute('aria-label', en ? 'Search publications' : 'Buscar publicaciones');
+    document.querySelectorAll('.copy-cite[data-formato="apa"]').forEach(function (c) { c.textContent = en ? 'Copy' : 'Copiar'; });
+    document.querySelectorAll('.pub-citas').forEach(function (c) { c.textContent = c.textContent.replace(/citas|citations/, en ? 'citations' : 'citas'); });
+    document.querySelectorAll('.timeline-item').forEach(function (d) {
+        var t = d._li.closest('.tab-panel').id.replace('panel-', '');
+        d.querySelector('.timeline-item-type').textContent = tipoVisible(t);
+    });
+    document.querySelectorAll('.pub-citation a').forEach(function (a) { if (/^(Enlace|Link)$/.test(a.textContent)) a.textContent = en ? 'Link' : 'Enlace'; });
+    crearOpciones(); ponerTemas(); pintar();
+}
+
+function initIdioma() {
+    var b = document.querySelector('.lang-toggle'), pedido = new URLSearchParams(location.search).get('lang');
+    b.addEventListener('click', function () {
+        var nuevo = document.documentElement.lang === 'en' ? 'es' : 'en', url = new URL(location.href);
+        if (nuevo === 'en') url.searchParams.set('lang', 'en'); else url.searchParams.delete('lang');
+        history.replaceState(null, '', url);
+        ponerIdioma(nuevo);
+    });
+    ponerIdioma(pedido === 'en' ? 'en' : 'es');
 }

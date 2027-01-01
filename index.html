@@ -59,7 +59,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20270101">
 
     <!-- Prevent flash of wrong theme (FOWT) -->
     <script>
@@ -83,13 +83,14 @@
                     <div class="mosaico" aria-hidden="true">
                         <i></i><i></i><i></i><i></i>
                     </div>
+                    <button type="button" class="lang-toggle" lang="en" aria-label="View in English">EN</button>
                     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar a modo oscuro">◐</button>
                 </div>
                 <p class="info info--lema">Investigador. Métodos digitales y ciencias sociales computacionales.</p>
-                <p class="info">Investigador, C22-Centro de Estudios Públicos (CEP)&nbsp;<a href="https://www.cepchile.cl/">↗</a></p>
-                <p class="info">Investigador Adjunto, Núcleo Milenio para la Ciencia de Datos Sociales (SODAS)&nbsp;<a href="https://sodas.cl/">↗</a></p>
-                <p class="info">Doctor en Procesos e Instituciones Políticas, Universidad Adolfo Ibáñez (UAI)&nbsp;<a href="https://gobierno.uai.cl/">↗</a></p>
-                <p class="info">Licenciado en Ciencia Política y Administración Pública, Universidad de Talca</p>
+                <p class="info info-cep">Investigador, C22-Centro de Estudios Públicos (CEP)&nbsp;<a href="https://www.cepchile.cl/">↗</a></p>
+                <p class="info info-sodas">Investigador Adjunto, Núcleo Milenio para la Ciencia de Datos Sociales (SODAS)&nbsp;<a href="https://sodas.cl/">↗</a></p>
+                <p class="info info-uai">Doctor en Procesos e Instituciones Políticas, Universidad Adolfo Ibáñez (UAI)&nbsp;<a href="https://gobierno.uai.cl/">↗</a></p>
+                <p class="info info-utalca">Licenciado en Ciencia Política y Administración Pública, Universidad de Talca</p>
                 <p class="contact">
                     <span>fbelmar [at] cepchile [dot] cl</span>
                     <span class="social-links" aria-label="Perfiles académicos">
@@ -135,11 +136,11 @@
 
         <!-- Search bar -->
         <div class="search-container">
-            <input type="text" class="search-input" placeholder="Buscar publicaciones por título, año, coautor..." aria-label="Buscar publicaciones">
+            <input type="text" class="search-input" placeholder="Buscar por tema, título, año, coautor..." aria-label="Buscar publicaciones" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+            <div class="sugerencias" id="sugerencias" role="listbox" hidden></div>
             <button class="sort-toggle" aria-label="Cambiar orden" title="Cambiar orden cronológico"><iconify-icon icon="mdi:sort-clock-descending-outline" width="18"></iconify-icon></button>
             <button class="search-clear" aria-label="Limpiar búsqueda">✕</button>
-            <div class="search-counter"></div>
-            <div class="search-no-results">No se encontraron publicaciones.</div>
+            <div class="search-counter" aria-live="polite"></div>
         </div>
 
         <!-- Tabs -->
@@ -153,29 +154,32 @@
             <button class="tab" data-tab="timeline">Cronología</button>
         </nav>
 
+        <!-- Resultados del buscador (una sola lista) -->
+        <section id="resultados" class="resultados" aria-label="Resultados" hidden></section>
+
         <!-- Panel: Artículos -->
         <div class="tab-panel active" id="panel-articulos">
             <section id="articulos">
                 <h2>Artículos <span class="subtitle">(WoS y/o Scopus)</span></h2>
-                <p>Publicaciones científicas revisadas por pares en revistas académicas de alto impacto, indexadas en bases de datos internacionales como Web of Science y Scopus.</p>
+                <p>Artículos revisados por pares, indexados en Web of Science o Scopus.</p>
                 <ol start="9" reversed class="scrollable-list">
-                    <li data-abstract="Pre-election survey of 2,117 respondents in the ten days before Chile's 2022 constitutional referendum. Hope was associated with approving the new constitution and anger with rejecting it. Anger had a stronger effect than hope, and both held after controlling for ideology, economic expectations and institutional trust."><strong>Belmar, F.</strong>, Morales, M., & Villarroel, B. (2026). The impact of emotions on voting intention in a constitutional referendum. <em>Political Studies Review</em>. <a href="https://doi.org/10.1177/14789299261461478">https://doi.org/10.1177/14789299261461478</a></li>
+                    <li data-temas="emociones elecciones constitucion" data-abstract="Pre-election survey of 2,117 respondents in the ten days before Chile's 2022 constitutional referendum. Hope was associated with approving the new constitution and anger with rejecting it. Anger had a stronger effect than hope, and both held after controlling for ideology, economic expectations and institutional trust."><strong>Belmar, F.</strong>, Morales, M., & Villarroel, B. (2026). The impact of emotions on voting intention in a constitutional referendum. <em>Political Studies Review</em>. <a href="https://doi.org/10.1177/14789299261461478">https://doi.org/10.1177/14789299261461478</a></li>
 
-                    <li data-abstract="Using candidate-level data from Chile's 2016 mayoral elections, we estimate how campaign spending affects vote share and turnout. An extra 50 cents per voter is associated with a 5% increase in vote share, by mobilizing new voters and attracting support from competitors. Radio advertising is especially effective.">Miguieles, J., <strong>Belmar, F.</strong>, Monares, R., & Lara, B. (2026). Unpacking electoral competition: Campaign spending, vote distribution and turnout in Chilean mayoral elections. <em>Policy Studies</em>, 47(1), 46-71. <a href="https://doi.org/10.1080/01442872.2024.2427280">https://doi.org/10.1080/01442872.2024.2427280</a></li>
+                    <li data-temas="elecciones campanas municipios" data-citas="3" data-abstract="Using candidate-level data from Chile's 2016 mayoral elections, we estimate how campaign spending affects vote share and turnout. An extra 50 cents per voter is associated with a 5% increase in vote share, by mobilizing new voters and attracting support from competitors. Radio advertising is especially effective.">Miguieles, J., <strong>Belmar, F.</strong>, Monares, R., & Lara, B. (2026). Unpacking electoral competition: Campaign spending, vote distribution and turnout in Chilean mayoral elections. <em>Policy Studies</em>, 47(1), 46-71. <a href="https://doi.org/10.1080/01442872.2024.2427280">https://doi.org/10.1080/01442872.2024.2427280</a></li>
 
-                    <li data-abstract="Systematic review of 18,435 articles (2002–2020) using LDA topic modeling. We identify four dimensions of corruption research and find that state corruption dominates the field while private corruption remains underexplored. We propose operational deviation as a framework for non-state corruption."><strong>Belmar, F.</strong>, & Mascareño, A. (2025). Corruption: An uneven field of research—Between state and private topics. <em>Societies</em>, 15(7), 186. <a href="https://doi.org/10.3390/soc15070186">https://doi.org/10.3390/soc15070186</a></li>
+                    <li data-temas="corrupcion metodos" data-citas="2" data-abstract="Systematic review of 18,435 articles (2002–2020) using LDA topic modeling. We identify four dimensions of corruption research and find that state corruption dominates the field while private corruption remains underexplored. We propose operational deviation as a framework for non-state corruption."><strong>Belmar, F.</strong>, & Mascareño, A. (2025). Corruption: An uneven field of research—Between state and private topics. <em>Societies</em>, 15(7), 186. <a href="https://doi.org/10.3390/soc15070186">https://doi.org/10.3390/soc15070186</a> <a class="pdf-link" href="https://www.mdpi.com/2075-4698/15/7/186/pdf">PDF</a></li>
 
-                    <li data-abstract="Using 49,845 formal meetings between mayors and citizens in Chile, we examine how ethnic ancestry shapes local political mediation. Mayors of Indigenous ancestry grant more meetings for individual requests and show ethnic solidarity, favouring requests from co-ethnic citizens."><strong>Belmar, F.</strong>, & Morales, M. (2025). Ethnic solidarity in non-programmatic linkages: The case of Mapuche mayors in Chile. <em>Ethnic and Racial Studies</em>. <a href="https://doi.org/10.1080/01419870.2025.2470896">https://doi.org/10.1080/01419870.2025.2470896</a></li>
+                    <li data-temas="clientelismo municipios pueblos-indigenas" data-abstract="Using 49,845 formal meetings between mayors and citizens in Chile, we examine how ethnic ancestry shapes local political mediation. Mayors of Indigenous ancestry grant more meetings for individual requests and show ethnic solidarity, favouring requests from co-ethnic citizens."><strong>Belmar, F.</strong>, & Morales, M. (2025). Ethnic solidarity in non-programmatic linkages: The case of Mapuche mayors in Chile. <em>Ethnic and Racial Studies</em>. <a href="https://doi.org/10.1080/01419870.2025.2470896">https://doi.org/10.1080/01419870.2025.2470896</a></li>
 
-                    <li data-abstract="Using an original database of 38,246 candidates in Chile's local and legislative elections (2008-2017), we analyze electoral law infractions. About one in five candidates commits an infraction, mostly independents in remote and rural areas, and infractions rose after a stricter campaign finance law."><strong>Belmar, F.</strong>, Maldonado, F., & Morales, M. (2025). In search of the missing link: Election law infractions and candidate sanctions. <em>Public Integrity</em>, 27(5), 563-587. <a href="https://doi.org/10.1080/10999922.2024.2364384">https://doi.org/10.1080/10999922.2024.2364384</a></li>
+                    <li data-temas="elecciones campanas" data-abstract="Using an original database of 38,246 candidates in Chile's local and legislative elections (2008-2017), we analyze electoral law infractions. About one in five candidates commits an infraction, mostly independents in remote and rural areas, and infractions rose after a stricter campaign finance law."><strong>Belmar, F.</strong>, Maldonado, F., & Morales, M. (2025). In search of the missing link: Election law infractions and candidate sanctions. <em>Public Integrity</em>, 27(5), 563-587. <a href="https://doi.org/10.1080/10999922.2024.2364384">https://doi.org/10.1080/10999922.2024.2364384</a></li>
 
-                    <li data-abstract="Of the 155 members elected to Chile's constitutional convention, only 32.2% were party members. We argue this unprecedented rise of independents resulted from growing distrust of parties and an electoral law allowing independents to form apparentments, boosting their chances especially in low-income municipalities."><strong>Belmar, F.</strong>, Morales, M., & Villarroel, B. (2025). Writing a constitution without parties? The programmatic weakness of party-voter linkages in the Chilean political change. <em>Politics</em>, 45(1), 69-89. <a href="https://doi.org/10.1177/02633957231158073">https://doi.org/10.1177/02633957231158073</a></li>
+                    <li data-temas="constitucion partidos elecciones" data-citas="30" data-abstract="Of the 155 members elected to Chile's constitutional convention, only 32.2% were party members. We argue this unprecedented rise of independents resulted from growing distrust of parties and an electoral law allowing independents to form apparentments, boosting their chances especially in low-income municipalities."><strong>Belmar, F.</strong>, Morales, M., & Villarroel, B. (2025). Writing a constitution without parties? The programmatic weakness of party-voter linkages in the Chilean political change. <em>Politics</em>, 45(1), 69-89. <a href="https://doi.org/10.1177/02633957231158073">https://doi.org/10.1177/02633957231158073</a></li>
 
-                    <li data-abstract="Using 50,099 formal meetings between citizens and mayors across Chile's 345 municipalities, we show that without party machines, citizens themselves approach mayors to demand targeted benefits. Demands concentrate among women, non-organized individuals, and rural municipalities."><strong>Belmar, F.</strong>, Contreras, G., Morales, M., & Troncoso, C. (2024). Demanding non-programmatic distribution: Evidence from local governments in Chile. <em>Policy Studies</em>, 45(1), 65-88. <a href="https://doi.org/10.1080/01442872.2023.2172718">https://doi.org/10.1080/01442872.2023.2172718</a></li>
+                    <li data-temas="clientelismo municipios" data-citas="19" data-abstract="Using 50,099 formal meetings between citizens and mayors across Chile's 345 municipalities, we show that without party machines, citizens themselves approach mayors to demand targeted benefits. Demands concentrate among women, non-organized individuals, and rural municipalities."><strong>Belmar, F.</strong>, Contreras, G., Morales, M., & Troncoso, C. (2024). Demanding non-programmatic distribution: Evidence from local governments in Chile. <em>Policy Studies</em>, 45(1), 65-88. <a href="https://doi.org/10.1080/01442872.2023.2172718">https://doi.org/10.1080/01442872.2023.2172718</a></li>
 
-                    <li data-abstract="Using 44,162 personal meetings from Chile's 345 municipalities, we analyze how mayor–citizen linkages affect turnout and incumbent performance. More meetings increase turnout and re-election chances, especially in rural municipalities. Meetings also help mayors publicise their political work.">Morales, M., & <strong>Belmar, F.</strong> (2022). Clientelism, turnout and incumbents' performance in Chilean local government elections. <em>Social Sciences</em>, 11(8), 361. <a href="https://doi.org/10.3390/socsci11080361">https://doi.org/10.3390/socsci11080361</a></li>
+                    <li data-temas="clientelismo municipios elecciones" data-citas="17" data-abstract="Using 44,162 personal meetings from Chile's 345 municipalities, we analyze how mayor–citizen linkages affect turnout and incumbent performance. More meetings increase turnout and re-election chances, especially in rural municipalities. Meetings also help mayors publicise their political work.">Morales, M., & <strong>Belmar, F.</strong> (2022). Clientelism, turnout and incumbents' performance in Chilean local government elections. <em>Social Sciences</em>, 11(8), 361. <a href="https://doi.org/10.3390/socsci11080361">https://doi.org/10.3390/socsci11080361</a> <a class="pdf-link" href="https://www.mdpi.com/2076-0760/11/8/361/pdf">PDF</a></li>
 
-                    <li data-abstract="Analizamos 44.162 audiencias en los 345 municipios chilenos (2015–2016). Más del 80% son demandas personales (no programáticas). En año de elecciones locales los alcaldes otorgan más audiencias no programáticas. El mecanismo es más recurrente en municipios rurales y decrece cuando el alcalde gana por amplio margen."><strong>Belmar, F.</strong>, & Morales, M. (2020). Clientelismo en la gestión local: El caso de los alcaldes en Chile, 2015-2016. <em>Política y Sociedad</em>, 57(2), 567-591. <a href="https://doi.org/10.5209/poso.62315">https://doi.org/10.5209/poso.62315</a></li>
+                    <li data-temas="clientelismo municipios" data-citas="19" data-abstract="Analizamos 44.162 audiencias en los 345 municipios chilenos (2015–2016). Más del 80% son demandas personales (no programáticas). En año de elecciones locales los alcaldes otorgan más audiencias no programáticas. El mecanismo es más recurrente en municipios rurales y decrece cuando el alcalde gana por amplio margen."><strong>Belmar, F.</strong>, & Morales, M. (2020). Clientelismo en los gobiernos locales. El caso de los alcaldes en Chile, 2015-2016. <em>Política y Sociedad</em>, 57(2), 567-591. <a href="https://doi.org/10.5209/poso.62315">https://doi.org/10.5209/poso.62315</a> <a class="pdf-link" href="https://revistas.ucm.es/index.php/POSO/article/download/62315/4564456554627/4564456598759">PDF</a></li>
                 </ol>
             </section>
         </div>
@@ -184,9 +188,9 @@
         <div class="tab-panel" id="panel-otros-articulos">
             <section id="otros-articulos">
                 <h2>Otras revistas <span class="subtitle">(otras indexaciones)</span></h2>
-                <p>Publicaciones científicas revisadas por pares en revistas académicas indexadas en bases de datos regionales e internacionales como Latindex, SciELO, DOAJ, Dialnet, entre otras.</p>
+                <p>Artículos revisados por pares en otras indexaciones.</p>
                 <ol start="1" reversed class="scrollable-list">
-                    <li data-abstract="Mediante revisión sistemática de literatura y jurisprudencia, examinamos la discrecionalidad administrativa en Chile. Los resultados muestran una transición hacia un modelo híbrido que incorpora principios éticos junto a controles normativos. La legitimidad depende de articular controles preventivos, transparencia y rendición de cuentas.">Mañán Arce, O., <strong>Belmar, F.</strong>, & Troncoso Lagos, B. (2025). La discrecionalidad en la administración pública de Chile: Legitimidad, control y ética en la gestión pública contemporánea. <em>Revista Chilena de la Administración del Estado</em>, 14(14). <a href="https://doi.org/10.57211/revista.v14i14.255">https://doi.org/10.57211/revista.v14i14.255</a></li>
+                    <li data-temas="administracion" data-abstract="Mediante revisión sistemática de literatura y jurisprudencia, examinamos la discrecionalidad administrativa en Chile. Los resultados muestran una transición hacia un modelo híbrido que incorpora principios éticos junto a controles normativos. La legitimidad depende de articular controles preventivos, transparencia y rendición de cuentas.">Mañán Arce, O., <strong>Belmar, F.</strong>, & Troncoso Lagos, B. (2025). La discrecionalidad en la administración pública de Chile: Legitimidad, control y ética en la gestión pública contemporánea. <em>Revista Chilena de la Administración del Estado</em>, 14(14). <a href="https://doi.org/10.57211/revista.v14i14.255">https://doi.org/10.57211/revista.v14i14.255</a></li>
                 </ol>
             </section>
         </div>
@@ -195,15 +199,15 @@
         <div class="tab-panel" id="panel-capitulos">
             <section id="capitulos">
                 <h2>Capítulos de libro</h2>
-                <p>Contribuciones a libros académicos y volúmenes colectivos editados, desarrollados en colaboración con instituciones académicas nacionales e internacionales.</p>
+                <p>Contribuciones a libros colectivos.</p>
                 <ol start="4" reversed class="scrollable-list">
-                    <li><strong>Belmar, F.</strong>, & Herrera, M. (2024). Descentralización y participación ciudadana en Chile: evaluación de la autonomía de los gobiernos locales. En Lagos Rojas, F. (Ed.), <em>La revolución silente: Primer Congreso Patagónico de Descentralización en Chile</em> (pp. 49-70). Tirant Lo Blanch. · <a href="https://doi.org/10.31235/osf.io/r2q3e_v1">DOI</a></li>
+                    <li data-temas="descentralizacion municipios"><strong>Belmar, F.</strong>, & Herrera, M. (2024). Descentralización y participación ciudadana en Chile: evaluación de la autonomía de los gobiernos locales. En Lagos Rojas, F. (Ed.), <em>La revolución silente: Primer Congreso Patagónico de Descentralización en Chile</em> (pp. 49-70). Tirant Lo Blanch. · <a href="https://doi.org/10.31235/osf.io/r2q3e_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong> (2020). Las tecnologías al servicio de la comunicación y el funcionamiento interno de los parlamentos. En Benamor Rivas, M., Fernández Collado, C., Galguera García, L., Rubio Núñez, R., & Ocampo Jaramillo, E. (Dirs.), <em>Parlamentos conectados: Estrategias para lograr una mejor comunicación política de los Parlamentos de Iberoamérica</em>. Universidad de Oviedo.</li>
+                    <li data-temas="parlamento comunicacion"><strong>Belmar, F.</strong> (2020). Las tecnologías al servicio de la comunicación y el funcionamiento interno de los parlamentos. En Benamor Rivas, M., Fernández Collado, C., Galguera García, L., Rubio Núñez, R., & Ocampo Jaramillo, E. (Dirs.), <em>Parlamentos conectados: Estrategias para lograr una mejor comunicación política de los Parlamentos de Iberoamérica</em>. Universidad de Oviedo.</li>
 
-                    <li><strong>Belmar, F.</strong> (2020). La estrategia de comunicación de los representantes: la construcción de la imagen de los políticos. En Benamor Rivas, M., Fernández Collado, C., Galguera García, L., Rubio Núñez, R., & Ocampo Jaramillo, E. (Dirs.), <em>Parlamentos conectados: Estrategias para lograr una mejor comunicación política de los Parlamentos de Iberoamérica</em>. Universidad de Oviedo.</li>
+                    <li data-temas="parlamento comunicacion"><strong>Belmar, F.</strong> (2020). La estrategia de comunicación de los representantes: la construcción de la imagen de los políticos. En Benamor Rivas, M., Fernández Collado, C., Galguera García, L., Rubio Núñez, R., & Ocampo Jaramillo, E. (Dirs.), <em>Parlamentos conectados: Estrategias para lograr una mejor comunicación política de los Parlamentos de Iberoamérica</em>. Universidad de Oviedo.</li>
 
-                    <li><strong>Belmar, F.</strong>, Herrera, M., & Obregón, M. (2018). El efecto de la elección de concejales sobre la elección de consejeros regionales 2017. En Morales, M., Navarrete, B., & Vial, C. (Eds.), <em>Política subnacional en Chile: Instituciones, partidos y elecciones</em>. RIL Editores.</li>
+                    <li data-temas="elecciones descentralizacion"><strong>Belmar, F.</strong>, Herrera, M., & Obregón, M. (2018). El efecto de la elección de concejales sobre la elección de consejeros regionales 2017. En Morales, M., Navarrete, B., & Vial, C. (Eds.), <em>Política subnacional en Chile: Instituciones, partidos y elecciones</em>. RIL Editores.</li>
                 </ol>
             </section>
         </div>
@@ -212,45 +216,45 @@
         <div class="tab-panel" id="panel-documentos">
             <section id="documentos">
                 <h2>Documentos</h2>
-                <p>Documentos de trabajo, policy papers y publicaciones de divulgación científica y técnica dirigidas a audiencias especializadas, tomadores de decisiones y actores del sector público.</p>
+                <p>Puntos de Referencia, documentos de trabajo e informes.</p>
                 <ol start="19" reversed class="scrollable-list">
-                    <li>Fernández, L., Mascareño, A., <strong>Belmar, F.</strong>, & Rozas, J. (2026). Dime con quién andas… Los públicos de una coalición en la derecha. Un análisis a partir de la Encuesta CEP 96. <em>Puntos de Referencia</em>, 787. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/dime-con-quien-andas-los-publicos-de-una-coalicion-en-la-derecha-un-analisis-a-partir-de-la-encuesta-cep-96/">Enlace</a></li>
+                    <li data-temas="encuestas partidos">Fernández, L., Mascareño, A., <strong>Belmar, F.</strong>, & Rozas, J. (2026). Dime con quién andas… Los públicos de una coalición en la derecha. Un análisis a partir de la Encuesta CEP 96. <em>Puntos de Referencia</em>, 787. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/dime-con-quien-andas-los-publicos-de-una-coalicion-en-la-derecha-un-analisis-a-partir-de-la-encuesta-cep-96/">Enlace</a></li>
 
-                    <li>Araya C., A., <strong>Belmar, F.</strong>, Kuwae, X., & Aliaga, S. (2026). Apuestas en Chile: regulación y peso económico de un mercado en expansión. <em>Puntos de Referencia</em>, 778. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/apuestas-en-chile-regulacion-y-peso-economico-de-un-mercado-en-expansion">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/hvncm_v1">DOI</a></li>
+                    <li data-temas="apuestas">Araya C., A., <strong>Belmar, F.</strong>, Kuwae, X., & Aliaga, S. (2026). Apuestas en Chile: regulación y peso económico de un mercado en expansión. <em>Puntos de Referencia</em>, 778. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/apuestas-en-chile-regulacion-y-peso-economico-de-un-mercado-en-expansion">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/hvncm_v1">DOI</a></li>
 
-                    <li>Palacios R. de G., R., <strong>Belmar, F.</strong>, & Mascareño, A. (2026). Crecer en campamentos. El drama de un doble vínculo. <em>Puntos de Referencia</em>, 777. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/crecer-en-campamentos-el-drama-de-un-doble-vinculo">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/p5m4g_v1">DOI</a></li>
+                    <li data-temas="vivienda">Palacios R. de G., R., <strong>Belmar, F.</strong>, & Mascareño, A. (2026). Crecer en campamentos. El drama de un doble vínculo. <em>Puntos de Referencia</em>, 777. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/crecer-en-campamentos-el-drama-de-un-doble-vinculo">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/p5m4g_v1">DOI</a></li>
 
-                    <li>Mascareño, A., <strong>Belmar, F.</strong>, & Rozas, J. (2026). El mundo según Polymarket: control del futuro en mercados de eventos. <em>Puntos de Referencia</em>, 774. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/el-mundo-segun-polymarket-control-del-futuro-en-mercados-de-eventos/">Enlace</a></li>
+                    <li data-temas="predicciones">Mascareño, A., <strong>Belmar, F.</strong>, & Rozas, J. (2026). El mundo según Polymarket: control del futuro en mercados de eventos. <em>Puntos de Referencia</em>, 774. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/el-mundo-segun-polymarket-control-del-futuro-en-mercados-de-eventos/">Enlace</a></li>
 
                     <li>Mascareño, A., <strong>Belmar, F.</strong>, Henríquez, P. A., & Rozas, J. (2026). El lado B de la megarreforma: señales de alerta temprana sobre problemas futuros. <em>Puntos de Referencia</em>, 773. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/el-lado-b-de-la-megarreforma-senales-de-alerta-temprana-sobre-problemas-futuros">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/4tdfm_v1">DOI</a></li>
 
-                    <li>Mascareño, A., Rozas, J., Henríquez, P. A., & <strong>Belmar, F.</strong> (2026). La cuenta pública del presidente Kast: una cuestión doctrinaria. <em>Puntos de Referencia</em>, 770. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/la-cuenta-publica-del-presidente-kast-una-cuestion-doctrinaria/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/h9zqm_v1">DOI</a></li>
+                    <li data-temas="discursos">Mascareño, A., Rozas, J., Henríquez, P. A., & <strong>Belmar, F.</strong> (2026). La cuenta pública del presidente Kast: una cuestión doctrinaria. <em>Puntos de Referencia</em>, 770. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/la-cuenta-publica-del-presidente-kast-una-cuestion-doctrinaria/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/h9zqm_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Araya C., A. (2026). De la reconciliación a la seguridad: la ampliación semántica de la democracia en los discursos inaugurales de Chile (1990-2026). <em>Puntos de Referencia</em>, 766. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/de-la-reconciliacion-a-la-seguridad-la-ampliacion-semantica-de-la-democracia-en-los-discursos-inaugurales-de-chile-1990-2026/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/3s2kh_v1">DOI</a></li>
+                    <li data-temas="discursos seguridad"><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Araya C., A. (2026). De la reconciliación a la seguridad: la ampliación semántica de la democracia en los discursos inaugurales de Chile (1990-2026). <em>Puntos de Referencia</em>, 766. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/de-la-reconciliacion-a-la-seguridad-la-ampliacion-semantica-de-la-democracia-en-los-discursos-inaugurales-de-chile-1990-2026/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/3s2kh_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2026). Elecciones 2025. Séptimo Informe C22-CEP, el nuevo ciclo político. <em>Puntos de Referencia</em>, 755. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-septimo-informe-c22-cep-el-nuevo-ciclo-politico/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/7p5jn_v1">DOI</a></li>
+                    <li data-temas="elecciones"><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2026). Elecciones 2025. Séptimo Informe C22-CEP, el nuevo ciclo político. <em>Puntos de Referencia</em>, 755. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-septimo-informe-c22-cep-el-nuevo-ciclo-politico/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/7p5jn_v1">DOI</a></li>
 
-                    <li>Mascareño, A., <strong>Belmar, F.</strong>, Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Sexto Informe C22-CEP, el agotamiento de la seguridad. <em>Puntos de Referencia</em>, 748. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-sexto-informe-c22-cep-el-agotamiento-de-la-seguridad/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/q495y_v1">DOI</a></li>
+                    <li data-temas="elecciones seguridad">Mascareño, A., <strong>Belmar, F.</strong>, Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Sexto Informe C22-CEP, el agotamiento de la seguridad. <em>Puntos de Referencia</em>, 748. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-sexto-informe-c22-cep-el-agotamiento-de-la-seguridad/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/q495y_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Quinto Informe C22-CEP, programas presidenciales. <em>Puntos de Referencia</em>, 747. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-quinto-informe-c22-cep-programas-presidenciales/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/23cqu_v1">DOI</a></li>
+                    <li data-temas="elecciones"><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Quinto Informe C22-CEP, programas presidenciales. <em>Puntos de Referencia</em>, 747. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-quinto-informe-c22-cep-programas-presidenciales/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/23cqu_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2025). Muerte en el Monumental: gestión simbólica de crisis y violencia organizada. <em>Puntos de Referencia</em>, 739. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/muerte-en-el-monumental-gestion-simbolica-de-crisis-y-violencia-organizada/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/37bcs_v1">DOI</a></li>
+                    <li data-temas="futbol"><strong>Belmar, F.</strong>, Mascareño, A., Rozas, J., & Henríquez, P. A. (2025). Muerte en el Monumental: gestión simbólica de crisis y violencia organizada. <em>Puntos de Referencia</em>, 739. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/muerte-en-el-monumental-gestion-simbolica-de-crisis-y-violencia-organizada/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/37bcs_v1">DOI</a></li>
 
-                    <li>Mascareño, A., <strong>Belmar, F.</strong>, Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Cuarto Informe C22-CEP, autorreferencia política. <em>Puntos de Referencia</em>, 738. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-cuarto-informe-c22-cep-autorreferencia-politica/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/vpb8z_v1">DOI</a></li>
+                    <li data-temas="elecciones">Mascareño, A., <strong>Belmar, F.</strong>, Rozas, J., & Henríquez, P. A. (2025). Elecciones 2025. Cuarto Informe C22-CEP, autorreferencia política. <em>Puntos de Referencia</em>, 738. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-cuarto-informe-c22-cep-autorreferencia-politica/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/vpb8z_v1">DOI</a></li>
 
-                    <li>Mascareño, A., Rozas, J., <strong>Belmar, F.</strong>, & Henríquez, P. A. (2025). Elecciones 2025. Tercer Informe C22-CEP, primarias junio. <em>Puntos de Referencia</em>, 732. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-tercer-informe-c22-cep-primarias-junio/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/3kcs9_v1">DOI</a></li>
+                    <li data-temas="elecciones">Mascareño, A., Rozas, J., <strong>Belmar, F.</strong>, & Henríquez, P. A. (2025). Elecciones 2025. Tercer Informe C22-CEP, primarias junio. <em>Puntos de Referencia</em>, 732. Centro de Estudios Públicos. <a href="https://www.cepchile.cl/investigacion/elecciones-2025-tercer-informe-c22-cep-primarias-junio/">Enlace</a> · <a href="https://doi.org/10.31235/osf.io/3kcs9_v1">DOI</a></li>
 
-                    <li><strong>Belmar, F.</strong>, & VV.AA. (2023). <span class="pub-title-text">Ciudadanía digital: Derechos y prácticas responsables para una convivencia virtual positiva</span>. INACAP.</li>
+                    <li data-temas="digital"><strong>Belmar, F.</strong>, & VV.AA. (2023). <span class="pub-title-text">Ciudadanía digital: Derechos y prácticas responsables para una convivencia virtual positiva</span>. INACAP.</li>
 
-                    <li><strong>Belmar, F.</strong>, & Morales, M. (2020). Derecha tradicional vs derecha social: La fisura socioeconómica y generacional que abrió el retiro del 10%. <em>Documento de Análisis</em>. Centro de Análisis Político, Universidad de Talca.</li>
+                    <li data-temas="partidos"><strong>Belmar, F.</strong>, & Morales, M. (2020). Derecha tradicional vs derecha social: La fisura socioeconómica y generacional que abrió el retiro del 10%. <em>Documento de Análisis</em>. Centro de Análisis Político, Universidad de Talca.</li>
 
                     <li><strong>Belmar, F.</strong>, Morales, M., & Herrera, M. (2019). Reformas iban, reformas venían. <em>Documento de Análisis</em>. Centro de Análisis Político, Universidad de Talca.</li>
 
-                    <li><strong>Belmar, F.</strong>, & Morales, M. (2018). Cambio al sistema electoral: ¿Qué sucedería en caso de aplicarse la propuesta de Piñera (2013)? <em>Documento de Análisis</em>. Centro de Análisis Político, Universidad de Talca.</li>
+                    <li data-temas="elecciones"><strong>Belmar, F.</strong>, & Morales, M. (2018). Cambio al sistema electoral: ¿Qué sucedería en caso de aplicarse la propuesta de Piñera (2013)? <em>Documento de Análisis</em>. Centro de Análisis Político, Universidad de Talca.</li>
 
-                    <li><strong>Belmar, F.</strong>, & VV.AA. (2017). Lobby ciudadano. Desafíos y oportunidades a nivel municipal. Fundación Multitudes.</li>
+                    <li data-temas="lobby municipios"><strong>Belmar, F.</strong>, & VV.AA. (2017). <span class="pub-title-text">Lobby ciudadano. Desafíos y oportunidades a nivel municipal</span>. Fundación Multitudes.</li>
 
-                    <li><strong>Belmar, F.</strong> (2017). Manual de procedimientos administrativos. Departamento de Capacitación, Servicio de Salud Metropolitano Sur Oriente.</li>
+                    <li data-temas="administracion"><strong>Belmar, F.</strong> (2017). <span class="pub-title-text">Manual de procedimientos administrativos</span>. Departamento de Capacitación, Servicio de Salud Metropolitano Sur Oriente.</li>
                 </ol>
             </section>
         </div>
@@ -259,47 +263,47 @@
         <div class="tab-panel" id="panel-prensa">
             <section id="prensa">
                 <h2>Prensa</h2>
-                <p>Columnas de opinión, entrevistas y apariciones en medios de comunicación.</p>
-                <p class="media-note">Esta sección se recopila de forma automatizada, por lo que puede contener errores, omisiones o referencias imprecisas.</p>
+                <p>Columnas, entrevistas y menciones.</p>
+                <p class="media-note">Recopilación automatizada: puede contener errores u omisiones.</p>
                 <h3 class="prensa-sub">Columnas y cartas</h3>
                 <ol start="6" reversed class="scrollable-list">
-                    <li data-fecha="2026-10-29"><strong>Belmar, F.</strong> (2026). La FIFA en Chile: la autonomía como moneda de cambio. <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2026/10/29/la-fifa-en-chile-la-autonomia-como-moneda-de-cambio/">Enlace</a></li>
+                    <li data-temas="futbol" data-fecha="2026-10-29"><strong>Belmar, F.</strong> (2026). La FIFA en Chile: la autonomía como moneda de cambio. <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2026/10/29/la-fifa-en-chile-la-autonomia-como-moneda-de-cambio/">Enlace</a></li>
 
-                    <li data-fecha="2026-04-04"><strong>Belmar, F.</strong> (2026). Por qué el fútbol (y el deporte) chileno necesita más que una ley. <em>CIPER Chile</em>. <a href="https://www.ciperchile.cl/2026/04/04/por-que-el-futbol-y-el-deporte-chileno-necesita-mas-que-una-ley/">Enlace</a></li>
+                    <li data-temas="futbol" data-fecha="2026-04-04"><strong>Belmar, F.</strong> (2026). Por qué el fútbol (y el deporte) chileno necesita más que una ley. <em>CIPER Chile</em>. <a href="https://www.ciperchile.cl/2026/04/04/por-que-el-futbol-y-el-deporte-chileno-necesita-mas-que-una-ley/">Enlace</a></li>
 
                     <li><strong>Belmar, F.</strong> (2025). Las otras 110 Zandra. <em>El Mostrador</em>, Cartas. <a href="https://www.elmostrador.cl/noticias/opinion/cartas/2025/11/24/las-otras-110-zandra/">Enlace</a></li>
 
-                    <li><strong>Belmar, F.</strong>, & Castro, F. (2024). Copa América 2024: Breve crónica del ocaso del fútbol. <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2024/07/18/copa-america-2024-breve-cronica-del-ocaso-del-futbol/">Enlace</a></li>
+                    <li data-temas="futbol"><strong>Belmar, F.</strong>, & Castro, F. (2024). Copa América 2024: Breve crónica del ocaso del fútbol. <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2024/07/18/copa-america-2024-breve-cronica-del-ocaso-del-futbol/">Enlace</a></li>
 
-                    <li><strong>Belmar, F.</strong> (2024). Corrupción en el fútbol (más allá de Roldán). <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2024/07/03/corrupcion-en-el-futbol-mas-alla-de-roldan/">Enlace</a></li>
+                    <li data-temas="futbol corrupcion"><strong>Belmar, F.</strong> (2024). Corrupción en el fútbol (más allá de Roldán). <em>CIPER Chile</em>, Opinión. <a href="https://www.ciperchile.cl/2024/07/03/corrupcion-en-el-futbol-mas-alla-de-roldan/">Enlace</a></li>
 
-                    <li><strong>Belmar, F.</strong> (2020). Clientelismo en la gestión local. El caso de los alcaldes en Chile, 2015-2016. <em>caputalca.substack.com</em>. <a href="https://caputalca.substack.com/p/articulo-clientelismo-en-la-gestion">Enlace</a></li>
+                    <li data-temas="clientelismo municipios"><strong>Belmar, F.</strong> (2020). Clientelismo en la gestión local. El caso de los alcaldes en Chile, 2015-2016. <em>caputalca.substack.com</em>. <a href="https://caputalca.substack.com/p/articulo-clientelismo-en-la-gestion">Enlace</a></li>
                 </ol>
                 <h3 class="prensa-sub">Entrevistas y menciones</h3>
                 <ol start="29" reversed class="scrollable-list">
-                    <li data-fecha="2026-07-21">Mención (2026). Estudio estima que los casinos online generan ingresos equivalentes al 35% de toda la industria del juego en Chile. <em>Focus Gaming News</em>. <a href="https://focusgn.com/latinoamerica/estudio-estima-que-los-casinos-online-generan-ingresos-equivalentes-al-35-de-toda-la-industria-del-juego-en-chile">Enlace</a></li>
+                    <li data-temas="apuestas" data-fecha="2026-07-21">Mención (2026). Estudio estima que los casinos online generan ingresos equivalentes al 35% de toda la industria del juego en Chile. <em>Focus Gaming News</em>. <a href="https://focusgn.com/latinoamerica/estudio-estima-que-los-casinos-online-generan-ingresos-equivalentes-al-35-de-toda-la-industria-del-juego-en-chile">Enlace</a></li>
 
-                    <li data-fecha="2026-07-20">Mención (2026). Reportaje sobre la división de los centros de estudios ante la regulación de las apuestas online. <em>La Segunda</em>.</li>
+                    <li data-temas="apuestas" data-fecha="2026-07-20">Mención (2026). Reportaje sobre la división de los centros de estudios ante la regulación de las apuestas online. <em>La Segunda</em>.</li>
 
-                    <li data-fecha="2026-07-19">Mención (2026). Estudio del CEP: casinos online representan en Chile un 35% de los ingresos de toda la industria de juegos de azar. <em>La Tercera</em>. <a href="https://www.latercera.com/pulso/noticia/estudio-del-cep-casinos-online-representan-en-chile-un-35-de-los-ingresos-de-toda-la-industria-de-juegos-de-azar/">Enlace</a></li>
+                    <li data-temas="apuestas" data-fecha="2026-07-19">Mención (2026). Estudio del CEP: casinos online representan en Chile un 35% de los ingresos de toda la industria de juegos de azar. <em>La Tercera</em>. <a href="https://www.latercera.com/pulso/noticia/estudio-del-cep-casinos-online-representan-en-chile-un-35-de-los-ingresos-de-toda-la-industria-de-juegos-de-azar/">Enlace</a></li>
 
-                    <li data-fecha="2026-07-19">Mención (2026). Casinos online no autorizados captan el 35% de los ingresos del juego en Chile y dejan US$94 millones en impuestos sin cobrar. <em>Publimicro</em>. <a href="https://publimicro.cl/casinos-online-no-autorizados-captan-el-35-de-los-ingresos-del-juego-en-chile-y-dejan-us94-millones-en-impuestos-sin-cobrar/">Enlace</a></li>
+                    <li data-temas="apuestas" data-fecha="2026-07-19">Mención (2026). Casinos online no autorizados captan el 35% de los ingresos del juego en Chile y dejan US$94 millones en impuestos sin cobrar. <em>Publimicro</em>. <a href="https://publimicro.cl/casinos-online-no-autorizados-captan-el-35-de-los-ingresos-del-juego-en-chile-y-dejan-us94-millones-en-impuestos-sin-cobrar/">Enlace</a></li>
 
-                    <li data-fecha="2026-07">Entrevista (2026). Cobro de IVA a las plataformas de apuestas online. <em>La Segunda</em>.</li>
+                    <li data-temas="apuestas" data-fecha="2026-07">Entrevista (2026). Cobro de IVA a las plataformas de apuestas online. <em>La Segunda</em>.</li>
 
                     <li data-fecha="2026-06-22">Mención (2026). «Los niños, los niños», columna de opinión. <em>La Tercera</em>. <a href="https://www.latercera.com/opinion/noticia/los-ninos-los-ninos/">Enlace</a></li>
 
-                    <li>Cita (2026). «La relación entre Blanco y Negro y la Garra Blanca está documentada». <em>Lunmas</em>. <a href="https://lunmas.cl/la-relacion-entre-blanco-y-negro-y-la-garra-blanca-esta-documentada/">Enlace</a></li>
+                    <li data-temas="futbol">Cita (2026). «La relación entre Blanco y Negro y la Garra Blanca está documentada». <em>Lunmas</em>. <a href="https://lunmas.cl/la-relacion-entre-blanco-y-negro-y-la-garra-blanca-esta-documentada/">Enlace</a></li>
 
-                    <li>Entrevista (2025). “El arengazo muestra la tensión entre los barrabravas y las dirigencias del fútbol chileno”. <em>Las Últimas Noticias</em>. <a href="https://www.litoralpress.cl/paginaconsultas/Servicios_NClipSitio/Get_Imagen_Nota.aspx?LPKey=3D64G47TL6HIVGYIKKME6LUB6J57RXOTXEZXRYDYEUA4JJ66FEZRWQRGRJZMEZQIZ5U52YMGNE4DS">Enlace</a></li>
+                    <li data-temas="futbol">Entrevista (2025). “El arengazo muestra la tensión entre los barrabravas y las dirigencias del fútbol chileno”. <em>Las Últimas Noticias</em>. <a href="https://www.litoralpress.cl/paginaconsultas/Servicios_NClipSitio/Get_Imagen_Nota.aspx?LPKey=3D64G47TL6HIVGYIKKME6LUB6J57RXOTXEZXRYDYEUA4JJ66FEZRWQRGRJZMEZQIZ5U52YMGNE4DS">Enlace</a></li>
 
-                    <li>Mención (2024). Debacle futbolística y económica: los factores que urgen a la ANFP y que acelerarían la reforma a las SAD <em>radio.uchile.cl</em>. <a href="https://radio.uchile.cl/2024/10/31/debacle-futbolistica-y-economica-los-factores-que-urgen-a-la-anfp-y-que-acelerarian-la-reforma-a-las-sad/">Enlace</a></li>
+                    <li data-temas="futbol">Mención (2024). Debacle futbolística y económica: los factores que urgen a la ANFP y que acelerarían la reforma a las SAD <em>radio.uchile.cl</em>. <a href="https://radio.uchile.cl/2024/10/31/debacle-futbolistica-y-economica-los-factores-que-urgen-a-la-anfp-y-que-acelerarian-la-reforma-a-las-sad/">Enlace</a></li>
 
-                    <li>Mención (2023). Análisis de los resultados del plebiscito. <em>Guayacán Radio</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=ASOEPMIF2JMHZZV5T5EBMEE6LYEB3WGPJNWKSICK67QLMTKIRTFB7G2SL23BHJ4RL3VRHWVC6W2MS">Enlace</a></li>
+                    <li data-temas="constitucion elecciones">Mención (2023). Análisis de los resultados del plebiscito. <em>Guayacán Radio</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=ASOEPMIF2JMHZZV5T5EBMEE6LYEB3WGPJNWKSICK67QLMTKIRTFB7G2SL23BHJ4RL3VRHWVC6W2MS">Enlace</a></li>
 
                     <li>Entrevista (2023). Como investigador del Centro de Análisis Político, UTalca. <em>Radio Guayacán</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=2LP5XFIOPBDVLXFGCJGZGNQU3B6FKO3UZQZ4HGIJQMV36FBZRMKGS2LHEW7RI2JFTYYHIJ6CYNXZQ">Enlace</a></li>
 
-                    <li>Entrevista (2022). “Uno esperaría que el Gobierno diera soluciones prontas a la crisis de seguridad”. <em>La Prensa</em>. <a href="https://www.litoralpress.cl/paginaconsultas/Servicios_NClipSitio/Get_Imagen_Nota.aspx?LPKey=IKVSUEQ3KFUY7S4UASEXPVYW6LXZPZMO3732QIL7SWOSQVSPRP7IX5FJ4YQRNDXMODXTULQ4QC46S">Enlace</a></li>
+                    <li data-temas="seguridad">Entrevista (2022). “Uno esperaría que el Gobierno diera soluciones prontas a la crisis de seguridad”. <em>La Prensa</em>. <a href="https://www.litoralpress.cl/paginaconsultas/Servicios_NClipSitio/Get_Imagen_Nota.aspx?LPKey=IKVSUEQ3KFUY7S4UASEXPVYW6LXZPZMO3732QIL7SWOSQVSPRP7IX5FJ4YQRNDXMODXTULQ4QC46S">Enlace</a></li>
 
                     <li>Entrevista (2022). Como investigador del Centro de Análisis Político, UTalca. <em>Radio Guayacán</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=PN2LWDNHBYCEVGNFS2TVIP3J4E6HSOTHEPHLMU23S54B5AGZTURD4BBXIPTWDAQVKA5KJ7P22G6ME">Enlace</a></li>
 
@@ -313,7 +317,7 @@
 
                     <li>Entrevista (2022). Como investigador del Centro de Análisis Político, UTalca. <em>Radio Lautaro</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=R3SD3OWAXE236GDB4GFUVYQSZVCIALXFEI7LKKMGG6VOTOGNXFX4VKUHVHMEBZPCJFVPPJUBSMW3I">Enlace</a></li>
 
-                    <li>Mención (2022). Propuesta de nueva Constitución. <em>Radio Vln De Curicó</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=6N2OHIECD33YYHGVVMEUOG2ZSNBZBL5MANBTWMMQXJHICIY7OHANZIHW2F5NKYQ74SU6DZA3KBF7A">Enlace</a></li>
+                    <li data-temas="constitucion">Mención (2022). Propuesta de nueva Constitución. <em>Radio Vln De Curicó</em>. <a href="https://www.litoralpress.cl/sitio/RadioTV_Detalles.cshtml?LPKey=6N2OHIECD33YYHGVVMEUOG2ZSNBZBL5MANBTWMMQXJHICIY7OHANZIHW2F5NKYQ74SU6DZA3KBF7A">Enlace</a></li>
 
                     <li>Mención (2022). Especial: Boric cumple 100 días en la presidencia chilena con altas expectativas y flancos abiertos. <em>spanish.news.cn</em>. <a href="https://www.litoralpress.cl/paginaconsultas/Servicios_NClipSitio/Get_Imagen_Nota.aspx?LPKey=33S4J75RQXMMO22IGA4ZTBUZ4FQIL5OJBYH2CJXVOEUMNYWU7HOQJBGAO5BYXFXDEYCE2R7AS2MKO">Enlace</a></li>
 
@@ -368,7 +372,7 @@
         <div class="tab-panel" id="panel-timeline">
             <section id="cronologia">
                 <h2>Cronología</h2>
-                <p>Todas las publicaciones y apariciones organizadas cronológicamente.</p>
+                <p>Todo lo anterior, por año.</p>
                 <div class="timeline" id="timeline-container"></div>
             </section>
         </div>
@@ -380,7 +384,8 @@
         <p>fbelmar [at] cepchile [dot] cl · <a href="https://scholar.google.es/citations?user=wr6beBsAAAAJ">Scholar</a> · <a href="https://orcid.org/0000-0003-4239-1874">ORCID</a> · <a href="https://www.scopus.com/authid/detail.uri?authorId=57220090371">Scopus</a></p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="buscador.js?v=20270101"></script>
+    <script src="script.js?v=20270101"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var theme = document.documentElement.getAttribute('data-theme') || 'light';
