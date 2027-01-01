@@ -1184,3 +1184,11 @@ html, body { overflow-x: clip; }
 @media (min-width: 1025px) { .ventana:nth-child(1) { top: 42px; } }
 @media (min-width: 769px) { .inicio-recientes .ultima-meta, .inicio-recientes .ultima-prensa-meta { white-space: normal !important; } }
 @media (min-width: 1025px) { .ventana:nth-child(1) { top: 58px; } }
+
+/* Línea de presentación, textos pequeños más legibles (modo claro) y aire entre cifras */
+.info--lema { font-weight: 600; color: var(--color-text); }
+:root:not([data-theme="dark"]) .pub-journal,
+:root:not([data-theme="dark"]) .search-counter { color: #696964; }
+@media (min-width: 769px) {
+  .metricas__cifras { grid-template-columns: repeat(3, auto); gap: .9rem; justify-content: start; }
+}
