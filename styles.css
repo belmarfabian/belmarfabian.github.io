@@ -1284,3 +1284,6 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 :root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::after { background-image: url(img/sol-atardecer.png); }
 [data-theme="dark"] .site-footer::before { background-image: url(img/dunas-noche.png); }
 [data-theme="dark"] .site-footer::after { background-image: url(img/lunas.png); }
+
+/* Avatar en alta resolución: el navegador lo reduce parejo */
+.avatar { image-rendering: auto; }
