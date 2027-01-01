@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initCleanLinks();
     initSearch();
     initIdioma();
+    initDesierto();
 });
 
 /* ===== Acortar enlaces DOI largos a "DOI ↗" ===== */
@@ -652,4 +653,31 @@ function initIdioma() {
         ponerIdioma(nuevo);
     });
     ponerIdioma(pedido === 'en' ? 'en' : 'es');
+}
+
+/* ===== El desierto se mueve al bajar =====
+   El sol (o las lunas) se pone tras las dunas y vuelve a salir al final de la
+   página. Avanza de a 8 px, como los píxeles del dibujo. */
+function initDesierto() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var raiz = document.documentElement, pie = document.querySelector('.site-footer'),
+        sol = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), pendiente = false;
+    function mover() {
+        pendiente = false;
+        var y = window.scrollY, ancho = window.innerWidth;
+        var baja = Math.min(y * 0.55, ancho > 1024 ? 260 : 60);
+        var visible = window.innerHeight - pie.getBoundingClientRect().top;
+        var sale = Math.max(0, Math.min(1, visible / pie.offsetHeight));
+        raiz.style.setProperty('--sol-baja', Math.round(baja / 8) * 8 + 'px');
+        raiz.style.setProperty('--duna-corre', -Math.round(Math.min(y, 900) * 0.12 / 8) * 8 + 'px');
+        // Lo que ya quedó bajo el horizonte no se dibuja
+        var sobra = sol.getBoundingClientRect().bottom - (grilla.getBoundingClientRect().bottom + 24);
+        raiz.style.setProperty('--sol-corte', Math.ceil(Math.max(0, sobra) / 8) * 8 + 'px');
+        raiz.style.setProperty('--sol-sale', Math.round((1 - sale) * 176 / 8) * 8 + 'px');
+    }
+    window.addEventListener('scroll', function () {
+        if (!pendiente) { pendiente = true; requestAnimationFrame(mover); }
+    }, { passive: true });
+    window.addEventListener('resize', mover);
+    mover();
 }
