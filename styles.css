@@ -1207,3 +1207,17 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 [data-theme="dark"] .inicio-grid::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20320%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%20150C220%2095%20390%2070%20560%20108S880%20190%201080%20120%201330%2062%201440%2088V320H0Z%27%20fill%3D%27%23261f19%27/%3E%3Cpath%20d%3D%27M0%20215C180%20185%20330%20150%20520%20178S820%20262%201010%20205%201290%20128%201440%20160V320H0Z%27%20fill%3D%27%232d241c%27/%3E%3Cpath%20d%3D%27M0%20262C240%20300%20420%20226%20640%20232S1010%20306%201200%20262%201380%20222%201440%20226V320H0Z%27%20fill%3D%27%2335291f%27/%3E%3C/svg%3E")}
 .mosaico{z-index:-2}
 @media (min-width:1025px){.mosaico{top:-60px!important;bottom:auto!important;right:-120px!important}}
+
+/* Ajustes de la auditoría visual */
+.scrollable-list li.search-hidden { display: none; }
+:root:not([data-theme="dark"]) { --q1: #35682f; --q3: #8a5212; }
+.tab-count { opacity: 1; }
+#capitulos .pub-journal { display: none; }
+.site-footer { max-width: 976px; padding-left: 0; padding-right: 0; }
+@media (max-width: 1040px) { .site-footer { margin-left: 2rem; margin-right: 2rem; } }
+@media (max-width: 768px) {
+  .mosaico { top: -110px; right: -75px; }
+  .site-footer { margin-left: 1.25rem; margin-right: 1.25rem; }
+  .social-links a { padding: 6px; margin: -6px; }
+  .scrollable-list li a, .ultima-link { display: inline-block; padding: 4px 0; }
+}

@@ -588,3 +588,7 @@ img { max-width: 100%; display: block; }
 .post__thumb-academico .ta-fuente, .post__thumb-academico .ta-tipo { color: var(--muted) !important; border-color: var(--border) !important; }
 .post__thumb-prensa { background: var(--bg) !important; }
 .post__imagen img { border-radius: 10px; }
+
+/* Atmósfera desierto: misma paleta que la portada */
+:root { --accent:#2a211a; --accent-soft:#f0d9bd; --dial:#a8501f; --text:#2a211a; --text-soft:#3b3027; --muted:#6f5f50; --faint:#756352; --bg:#f3ebdf; --surface:#fbf6ee; --border:#e4d7c4; --border-strong:#bfa88a; }
+[data-theme="dark"] { --accent:#f1e7d9; --accent-soft:#50382a; --dial:#d98a4b; --text:#f1e7d9; --text-soft:#e0d3c2; --muted:#ae9b86; --faint:#968471; --bg:#1d1814; --surface:#29221c; --border:#382e26; --border-strong:#66533f; }
