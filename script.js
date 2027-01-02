@@ -666,7 +666,7 @@ function initDesierto() {
     // Caminata fremen. Novela: paso, arrastre, arrastre, paso, paso, espera, arrastre, paso.
     // Película: paso largo, paso largo, paso corto y barrido en arco. En la espera los pies quedan juntos.
     // Cada número es la distancia desde la huella anterior; las distancias varían para que nunca haya ritmo.
-    var PASOS = [['p', 44], ['a', 66], ['a', 62], ['p', 36], ['p', 32], ['e', 2], ['a', 88], ['p', 36], ['p', 64], ['p', 60], ['p', 30], ['a', 80]], VARIA = [1, 1.18, 0.9, 1.3, 1.06], pasos = [], clave = '';
+    var PASOS = [['p', 80], ['a', 106], ['a', 100], ['p', 70], ['p', 56], ['e', 2], ['a', 132], ['p', 72], ['p', 112], ['p', 106], ['p', 52], ['a', 126]], VARIA = [1, 1.18, 0.9, 1.3, 1.06], pasos = [], clave = '';
     var sol = document.createElement('div'), huellas = document.createElement('div');
     sol.id = 'viajero'; sol.className = 'mosaico'; huellas.className = 'huellas';
     [sol, huellas].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); contenido.appendChild(e); });
@@ -709,7 +709,7 @@ function initDesierto() {
             var giro = vaiven * (curva(previa + 6) - curva(previa - 6)) / 12, largo = Math.sqrt(1 + giro * giro);
             var paso = PASOS[n % PASOS.length], h = previa + paso[1] * (paso[0] === 'e' ? 1 : VARIA[n % VARIA.length]) * (chico ? 0.55 : 1) / largo;
             giro = vaiven * (curva(h + 6) - curva(h - 6)) / 12; largo = Math.sqrt(1 + giro * giro);
-            var lado = (n % 2 ? 1 : -1) * (chico ? 5 : 9), cual = Math.max(0, Math.min(10, Math.round(Math.atan(giro) * 12 / Math.PI) + 5)), arrastra = paso[0] === 'a';
+            var lado = (n % 2 ? 1 : -1) * (chico ? 6 : 12), cual = Math.max(0, Math.min(10, Math.round(Math.atan(giro) * 12 / Math.PI) + 5)), arrastra = paso[0] === 'a';
             var e = document.createElement('i');
             e.style.left = par(centro + vaiven * curva(h) + lado / largo - celda / 2 - c.left) + 'px';
             e.style.top = par(h - lado * giro / largo - celda / 2 - c.top - y) + 'px';
