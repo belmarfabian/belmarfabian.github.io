@@ -1290,21 +1290,12 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 
 /* Tres dunas a distinta velocidad */
 .inicio-grid::before, :root:not([data-theme="dark"])[data-hora="dia"] .inicio-grid::before { background-image: url(img/dunas-3.png?v=g), url(img/dunas-2.png?v=g), url(img/dunas-1.png?v=g); background-size: 1440px 304px; background-repeat: repeat-x;
-  background-position: calc(50% + var(--d3, 0px)) 0, calc(50% + var(--d2, 0px)) var(--b2, 0px), calc(50% + var(--d1, 0px)) var(--b1, 0px); }
+  background-position: 50% 0, 50% var(--b2, 0px), 50% var(--b1, 0px); }
 :root:not([data-theme="dark"])[data-hora="amanecer"] .inicio-grid::before { background-image: url(img/dunas-amanecer-3.png?v=g), url(img/dunas-amanecer-2.png?v=g), url(img/dunas-amanecer-1.png?v=g); }
 :root:not([data-theme="dark"])[data-hora="atardecer"] .inicio-grid::before { background-image: url(img/dunas-atardecer-3.png?v=g), url(img/dunas-atardecer-2.png?v=g), url(img/dunas-atardecer-1.png?v=g); }
 [data-theme="dark"] .inicio-grid::before { background-image: url(img/dunas-noche-3.png?v=g), url(img/dunas-noche-2.png?v=g), url(img/dunas-noche-1.png?v=g); }
 
 /* Horizonte bajo las pestañas: el sol avanza con la lectura */
-.horizonte { position: fixed; z-index: 49; left: 0; right: 0; top: 0; overflow: hidden; pointer-events: none; visibility: hidden; background: linear-gradient(var(--color-bg), var(--color-bg)) 0 0 / 100% calc(100% - 32px) no-repeat; }
-.cielo { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; overflow: hidden; background: var(--color-bg); transition: opacity .2s linear; }
-.horizonte.visible { visibility: visible; }
-.cielo i { position: absolute; left: 0; bottom: -4px; width: 22px; height: 22px; image-rendering: pixelated; background: url(img/solcito.png?v=g) 0 0 / 100% 100% no-repeat; }
-.cielo::after { transform: translateY(var(--sube, 0)); content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; image-rendering: pixelated; background: url(img/franja.png?v=g) var(--corre, 0) 0 / 720px 24px repeat-x; }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .cielo::after { background-image: url(img/franja-amanecer.png?v=g); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .cielo::after { background-image: url(img/franja-atardecer.png?v=g); }
-[data-theme="dark"] .cielo::after { background-image: url(img/franja-noche.png?v=g); }
-[data-theme="dark"] .cielo i { background-image: url(img/lunita.png?v=g); }
 .inicio-grid::before { -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
 
 /* Paleta: negro, dorado, naranjo, rojo ladrillo y celeste */
@@ -1317,3 +1308,11 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 .site-footer::after { opacity: 1; }
 .contact { color: var(--color-text-secondary); }
 .inicio-grid::before { -webkit-mask-image: linear-gradient(#000 50%, transparent 97%); mask-image: linear-gradient(#000 50%, transparent 97%); }
+
+/* Al leer: el sol baja por el margen derecho y deja un rastro de píxeles */
+.riel { position: fixed; z-index: 40; right: 24px; width: 22px; opacity: 0; pointer-events: none; }
+.riel i { position: absolute; left: 0; top: 0; width: 22px; height: 22px; image-rendering: pixelated; background: url(img/solcito.png?v=g) 0 0 / 100% 100% no-repeat; }
+.riel b { position: absolute; left: 9px; top: 0; width: 4px; background: repeating-linear-gradient(#dfa136 0 4px, transparent 4px 12px); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+[data-theme="dark"] .riel i { background-image: url(img/lunita.png?v=g); }
+@media (max-width: 640px) { .riel { right: 1px; width: 14px; } .riel i { width: 14px; height: 14px; } .riel b { left: 6px; width: 2px; } }
+@media print { .riel { display: none; } }
