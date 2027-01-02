@@ -656,24 +656,49 @@ function initIdioma() {
 }
 
 /* ===== El desierto se mueve al bajar =====
-   El sol (o las lunas) se pone tras las dunas y vuelve a salir al final de la
-   página. Avanza de a 8 px, como los píxeles del dibujo. */
+   Arriba, cada duna corre a su propia velocidad mientras el sol se pone.
+   Al leer, un sol pequeño cruza el horizonte bajo las pestañas: marca cuánto
+   llevas de la página. Al final, el sol vuelve a salir. */
 function initDesierto() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var raiz = document.documentElement, pie = document.querySelector('.site-footer'),
-        sol = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), pendiente = false;
+    var raiz = document.documentElement, pie = document.querySelector('.site-footer'), tabs = document.querySelector('.tabs'),
+        sol = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), buscadorCaja = document.querySelector('.search-container'), pendiente = false;
+    var franja = document.createElement('div');
+    franja.className = 'horizonte';
+    franja.setAttribute('aria-hidden', 'true');
+    franja.innerHTML = '<div class="cielo"><i></i></div>';
+    document.querySelector('.content').appendChild(franja); // dentro, para quedar bajo las pestañas
+    var cielo = franja.firstChild, astro = cielo.firstChild;
+    function par(n) { return Math.round(n / 2) * 2; }
     function mover() {
         pendiente = false;
-        var y = window.scrollY, ancho = window.innerWidth;
-        var baja = Math.min(y * 0.55, ancho > 1024 ? 260 : 60);
-        var visible = window.innerHeight - pie.getBoundingClientRect().top;
-        var sale = Math.max(0, Math.min(1, visible / pie.offsetHeight));
-        raiz.style.setProperty('--sol-baja', Math.round(baja / 8) * 8 + 'px');
-        raiz.style.setProperty('--duna-corre', -Math.round(Math.min(y, 900) * 0.12 / 8) * 8 + 'px');
+        var y = window.scrollY, ancho = raiz.clientWidth, cerca = Math.min(y, 700);
+        raiz.style.setProperty('--sol-baja', par(Math.min(y * 0.55, ancho > 1024 ? 260 : 60)) + 'px');
+        raiz.style.setProperty('--d1', par(cerca * 0.10) + 'px');
+        raiz.style.setProperty('--d2', par(cerca * -0.16) + 'px');
+        raiz.style.setProperty('--d3', par(cerca * -0.38) + 'px');
+        raiz.style.setProperty('--b1', par(cerca * 0.16) + 'px');
+        raiz.style.setProperty('--b2', par(cerca * 0.08) + 'px');
         // Lo que ya quedó bajo el horizonte no se dibuja
         var sobra = sol.getBoundingClientRect().bottom - (grilla.getBoundingClientRect().bottom + 24);
         raiz.style.setProperty('--sol-corte', Math.ceil(Math.max(0, sobra) / 8) * 8 + 'px');
-        raiz.style.setProperty('--sol-sale', Math.round((1 - sale) * 176 / 8) * 8 + 'px');
+        var visible = window.innerHeight - pie.getBoundingClientRect().top;
+        raiz.style.setProperty('--sol-sale', par((1 - Math.max(0, Math.min(1, visible / pie.offsetHeight))) * 176) + 'px');
+        // Franja bajo las pestañas: solo cuando están pegadas arriba
+        var t = tabs.getBoundingClientRect(), pegada = t.top <= 0;
+        franja.classList.toggle('visible', pegada);
+        if (!pegada) return;
+        franja.style.height = Math.round(t.bottom) + 32 + 'px';
+        var total = raiz.scrollHeight - window.innerHeight, desde = Math.min(buscadorCaja.getBoundingClientRect().bottom + y, total - 1);
+        var p = Math.max(0, Math.min(1, (y - desde) / (total - desde)));
+        // Aparece de a poco: las dunas suben mientras se aclaran, al ritmo del scroll
+        var ve = Math.max(0, Math.min(1, (y - desde) / 180));
+        ve = ve * ve * (3 - 2 * ve);
+        cielo.style.opacity = ve.toFixed(3);
+        cielo.style.setProperty('--sube', par((1 - ve) * 24) + 'px');
+        var x = par(p * (ancho - 22)), alto = par(Math.sin(p * Math.PI) * 12);
+        astro.style.transform = 'translate(' + x + 'px,' + (par((1 - ve) * 26) - alto) + 'px)';
+        franja.style.setProperty('--corre', par(-y * 0.06) + 'px');
     }
     window.addEventListener('scroll', function () {
         if (!pendiente) { pendiente = true; requestAnimationFrame(mover); }
