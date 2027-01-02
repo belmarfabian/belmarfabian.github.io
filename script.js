@@ -680,7 +680,7 @@ function initDesierto() {
         raiz.style.setProperty('--b1', par(cerca * 0.16) + 'px');
         raiz.style.setProperty('--b2', par(cerca * 0.08) + 'px');
         // Lo que ya quedó bajo el horizonte no se dibuja
-        var sobra = sol.getBoundingClientRect().bottom - (grilla.getBoundingClientRect().bottom + 24);
+        var sobra = sol.getBoundingClientRect().bottom - (grilla.getBoundingClientRect().bottom - 82);
         raiz.style.setProperty('--sol-corte', Math.ceil(Math.max(0, sobra) / 8) * 8 + 'px');
         var visible = window.innerHeight - pie.getBoundingClientRect().top;
         raiz.style.setProperty('--sol-sale', par((1 - Math.max(0, Math.min(1, visible / pie.offsetHeight))) * 176) + 'px');

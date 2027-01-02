@@ -1253,21 +1253,21 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 @media (max-width: 768px) { .tema { padding: .35rem 0; } }
 
 /* Dunas y sol en píxeles de 8 px, a juego con el avatar (imágenes en img/) */
-.inicio-grid::before { height: 304px; image-rendering: pixelated; background: url(img/dunas.png) 50% 0 / 1440px 304px repeat-x; -webkit-mask-image: none; mask-image: none; }
-[data-theme="dark"] .inicio-grid::before { background-image: url(img/dunas-noche.png); }
-.mosaico { border-radius: 0; image-rendering: pixelated; background: url(img/sol.png) 0 0 / 100% 100% no-repeat !important; }
+.inicio-grid::before { height: 304px; image-rendering: pixelated; background: url(img/dunas.png?v=g) 50% 0 / 1440px 304px repeat-x; -webkit-mask-image: none; mask-image: none; }
+[data-theme="dark"] .inicio-grid::before { background-image: url(img/dunas-noche.png?v=g); }
+.mosaico { border-radius: 0; image-rendering: pixelated; background: url(img/sol.png?v=g) 0 0 / 100% 100% no-repeat !important; }
 @media (max-width: 1024px) { .mosaico { width: 210px; height: 210px; } }
 @media (max-width: 768px) { .mosaico { width: 175px; height: 175px; } }
 
 /* El cielo cambia con la hora; el modo oscuro siempre es de noche, con dos lunas */
-:root:not([data-theme="dark"])[data-hora="amanecer"] .inicio-grid::before { background-image: url(img/dunas-amanecer.png); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .inicio-grid::before { background-image: url(img/dunas-atardecer.png); }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .mosaico { background-image: url(img/sol-amanecer.png) !important; opacity: .6; }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .mosaico { background-image: url(img/sol-atardecer.png) !important; opacity: .55; }
-[data-theme="dark"] .mosaico { background: url(img/lunas.png) 0 0 / 100% 100% no-repeat !important; opacity: .8; }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .inicio-grid::before { background-image: url(img/dunas-amanecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .inicio-grid::before { background-image: url(img/dunas-atardecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .mosaico { background-image: url(img/sol-amanecer.png?v=g) !important; opacity: .6; }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .mosaico { background-image: url(img/sol-atardecer.png?v=g) !important; opacity: .55; }
+[data-theme="dark"] .mosaico { background: url(img/lunas.png?v=g) 0 0 / 100% 100% no-repeat !important; opacity: .8; }
 @media (min-width: 1025px) {
-  :root:not([data-theme="dark"])[data-hora="amanecer"] .mosaico { top: 70px !important; }
-  :root:not([data-theme="dark"])[data-hora="atardecer"] .mosaico { top: 30px !important; }
+  :root:not([data-theme="dark"])[data-hora="amanecer"] .mosaico { top: 30px !important; }
+  :root:not([data-theme="dark"])[data-hora="atardecer"] .mosaico { top: 10px !important; }
 }
 @media (max-width: 768px) { [data-theme="dark"] .mosaico { top: -86px; right: -10px; } }
 
@@ -1276,33 +1276,44 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 .inicio-grid::before { background-position: calc(50% + var(--duna-corre, 0px)) 0; }
 .site-footer { position: relative; z-index: 0; padding-bottom: 230px; clip-path: inset(0 -100vw 0 -100vw); }
 .site-footer::before, .site-footer::after { content: ""; position: absolute; pointer-events: none; image-rendering: pixelated; }
-.site-footer::before { z-index: -1; left: 50%; bottom: 0; width: 100vw; height: 168px; transform: translateX(-50%); background: url(img/dunas.png) 50% 0 / 1440px 304px repeat-x; }
-.site-footer::after { z-index: -2; left: 50%; bottom: 40px; width: 140px; height: 140px; margin-left: -70px; opacity: .6; transform: translateY(var(--sol-sale, 0)); background: url(img/sol.png) 0 0 / 100% 100% no-repeat; }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::before { background-image: url(img/dunas-amanecer.png); }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::after { background-image: url(img/sol-amanecer.png); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::before { background-image: url(img/dunas-atardecer.png); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::after { background-image: url(img/sol-atardecer.png); }
-[data-theme="dark"] .site-footer::before { background-image: url(img/dunas-noche.png); }
-[data-theme="dark"] .site-footer::after { background-image: url(img/lunas.png); }
+.site-footer::before { z-index: -1; left: 50%; bottom: 0; width: 100vw; height: 168px; transform: translateX(-50%); background: url(img/dunas.png?v=g) 50% 0 / 1440px 304px repeat-x; }
+.site-footer::after { z-index: -2; left: 50%; bottom: 40px; width: 140px; height: 140px; margin-left: -70px; opacity: .6; transform: translateY(var(--sol-sale, 0)); background: url(img/sol.png?v=g) 0 0 / 100% 100% no-repeat; }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::before { background-image: url(img/dunas-amanecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::after { background-image: url(img/sol-amanecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::before { background-image: url(img/dunas-atardecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::after { background-image: url(img/sol-atardecer.png?v=g); }
+[data-theme="dark"] .site-footer::before { background-image: url(img/dunas-noche.png?v=g); }
+[data-theme="dark"] .site-footer::after { background-image: url(img/lunas.png?v=g); }
 
 /* Avatar en alta resolución: el navegador lo reduce parejo */
 .avatar { image-rendering: auto; }
 
 /* Tres dunas a distinta velocidad */
-.inicio-grid::before, :root:not([data-theme="dark"])[data-hora="dia"] .inicio-grid::before { background-image: url(img/dunas-3.png), url(img/dunas-2.png), url(img/dunas-1.png); background-size: 1440px 304px; background-repeat: repeat-x;
+.inicio-grid::before, :root:not([data-theme="dark"])[data-hora="dia"] .inicio-grid::before { background-image: url(img/dunas-3.png?v=g), url(img/dunas-2.png?v=g), url(img/dunas-1.png?v=g); background-size: 1440px 304px; background-repeat: repeat-x;
   background-position: calc(50% + var(--d3, 0px)) 0, calc(50% + var(--d2, 0px)) var(--b2, 0px), calc(50% + var(--d1, 0px)) var(--b1, 0px); }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .inicio-grid::before { background-image: url(img/dunas-amanecer-3.png), url(img/dunas-amanecer-2.png), url(img/dunas-amanecer-1.png); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .inicio-grid::before { background-image: url(img/dunas-atardecer-3.png), url(img/dunas-atardecer-2.png), url(img/dunas-atardecer-1.png); }
-[data-theme="dark"] .inicio-grid::before { background-image: url(img/dunas-noche-3.png), url(img/dunas-noche-2.png), url(img/dunas-noche-1.png); }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .inicio-grid::before { background-image: url(img/dunas-amanecer-3.png?v=g), url(img/dunas-amanecer-2.png?v=g), url(img/dunas-amanecer-1.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .inicio-grid::before { background-image: url(img/dunas-atardecer-3.png?v=g), url(img/dunas-atardecer-2.png?v=g), url(img/dunas-atardecer-1.png?v=g); }
+[data-theme="dark"] .inicio-grid::before { background-image: url(img/dunas-noche-3.png?v=g), url(img/dunas-noche-2.png?v=g), url(img/dunas-noche-1.png?v=g); }
 
 /* Horizonte bajo las pestañas: el sol avanza con la lectura */
 .horizonte { position: fixed; z-index: 49; left: 0; right: 0; top: 0; overflow: hidden; pointer-events: none; visibility: hidden; background: linear-gradient(var(--color-bg), var(--color-bg)) 0 0 / 100% calc(100% - 32px) no-repeat; }
 .cielo { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; overflow: hidden; background: var(--color-bg); transition: opacity .2s linear; }
 .horizonte.visible { visibility: visible; }
-.cielo i { position: absolute; left: 0; bottom: -4px; width: 22px; height: 22px; image-rendering: pixelated; background: url(img/solcito.png) 0 0 / 100% 100% no-repeat; }
-.cielo::after { transform: translateY(var(--sube, 0)); content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; image-rendering: pixelated; background: url(img/franja.png) var(--corre, 0) 0 / 720px 24px repeat-x; }
-:root:not([data-theme="dark"])[data-hora="amanecer"] .cielo::after { background-image: url(img/franja-amanecer.png); }
-:root:not([data-theme="dark"])[data-hora="atardecer"] .cielo::after { background-image: url(img/franja-atardecer.png); }
-[data-theme="dark"] .cielo::after { background-image: url(img/franja-noche.png); }
-[data-theme="dark"] .cielo i { background-image: url(img/lunita.png); }
+.cielo i { position: absolute; left: 0; bottom: -4px; width: 22px; height: 22px; image-rendering: pixelated; background: url(img/solcito.png?v=g) 0 0 / 100% 100% no-repeat; }
+.cielo::after { transform: translateY(var(--sube, 0)); content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; image-rendering: pixelated; background: url(img/franja.png?v=g) var(--corre, 0) 0 / 720px 24px repeat-x; }
+:root:not([data-theme="dark"])[data-hora="amanecer"] .cielo::after { background-image: url(img/franja-amanecer.png?v=g); }
+:root:not([data-theme="dark"])[data-hora="atardecer"] .cielo::after { background-image: url(img/franja-atardecer.png?v=g); }
+[data-theme="dark"] .cielo::after { background-image: url(img/franja-noche.png?v=g); }
+[data-theme="dark"] .cielo i { background-image: url(img/lunita.png?v=g); }
 .inicio-grid::before { -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+
+/* Paleta: negro, dorado, naranjo, rojo ladrillo y celeste */
+:root { --color-bg:#fff8ec; --color-surface:#fffdf8; --key:#fffdf8; --key-edge:#ecd9b8; --color-border:#f0e0c4; --color-border-strong:#d9b06a;
+  --dial:#c43a26; --dial-edge:#a62f1f; --dial-ink:#fff; --accent-soft:#c9e8f8; --color-text:#14100d; --color-text-secondary:#3a2c22; --color-text-body:#2b211a; --color-text-muted:#6a5140; --color-text-faint:#7a5f4b; --color-link:#14100d; --accent:#14100d; }
+[data-theme="dark"] { --color-bg:#0b0908; --color-surface:#1a1310; --key:#17110e; --key-edge:#4a2a1c; --color-border:#2d1e17; --color-border-strong:#8a4a26;
+  --dial:#ee5a1c; --dial-edge:#ff7a3c; --dial-ink:#14100d; --accent-soft:#1f4a61; --color-text:#fff8ec; --color-text-secondary:#eadcc8; --color-text-body:#f0e5d5; --color-text-muted:#c4ab92; --color-text-faint:#a58c75; --color-link:#fff8ec; --accent:#fff8ec; }
+:root:not([data-theme="dark"]) .pub-journal, :root:not([data-theme="dark"]) .search-counter { color:#6a5140; }
+.mosaico, :root:not([data-theme="dark"])[data-hora] .mosaico, [data-theme="dark"] .mosaico { opacity: 1; }
+.site-footer::after { opacity: 1; }
+.contact { color: var(--color-text-secondary); }
+.inicio-grid::before { -webkit-mask-image: linear-gradient(#000 50%, transparent 97%); mask-image: linear-gradient(#000 50%, transparent 97%); }

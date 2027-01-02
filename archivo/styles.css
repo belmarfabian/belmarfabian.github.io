@@ -592,3 +592,7 @@ img { max-width: 100%; display: block; }
 /* Atmósfera desierto: misma paleta que la portada */
 :root { --accent:#2a211a; --accent-soft:#f0d9bd; --dial:#a8501f; --text:#2a211a; --text-soft:#3b3027; --muted:#6f5f50; --faint:#756352; --bg:#f3ebdf; --surface:#fbf6ee; --border:#e4d7c4; --border-strong:#bfa88a; }
 [data-theme="dark"] { --accent:#f1e7d9; --accent-soft:#50382a; --dial:#d98a4b; --text:#f1e7d9; --text-soft:#e0d3c2; --muted:#ae9b86; --faint:#968471; --bg:#1d1814; --surface:#29221c; --border:#382e26; --border-strong:#66533f; }
+
+/* Paleta: negro, dorado, naranjo y rojo ladrillo, igual que la portada */
+:root { --accent:#14100d; --accent-soft:#c9e8f8; --dial:#c43a26; --text:#14100d; --text-soft:#2b211a; --muted:#6a5140; --faint:#7a5f4b; --bg:#fff8ec; --surface:#fffdf8; --border:#f0e0c4; --border-strong:#d9b06a; }
+[data-theme="dark"] { --accent:#fff8ec; --accent-soft:#1f4a61; --dial:#ee5a1c; --text:#fff8ec; --text-soft:#f0e5d5; --muted:#c4ab92; --faint:#a58c75; --bg:#0b0908; --surface:#1a1310; --border:#2d1e17; --border-strong:#8a4a26; }
