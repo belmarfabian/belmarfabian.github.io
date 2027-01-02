@@ -663,7 +663,10 @@ function initDesierto() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var raiz = document.documentElement, contenido = document.querySelector('.content'), pie = document.querySelector('.site-footer'), tabs = document.querySelector('.tabs'),
         base = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), pendiente = false;
-    var PASOS = [34, 13, 60, 28, 46, 15, 72, 30, 22, 54, 17, 42, 64, 25], pasos = [], clave = '';
+    // Caminata fremen según Herbert: paso, arrastre, arrastre, paso, paso, espera, arrastre, paso;
+    // y su variante: paso, pausa, paso-paso, deslizamiento, pausa. En la espera los pies quedan juntos.
+    // Cada número es la distancia desde la huella anterior; las distancias varían para que nunca haya ritmo.
+    var PASOS = [['p', 44], ['a', 60], ['a', 56], ['p', 34], ['p', 22], ['e', 2], ['a', 84], ['p', 36], ['p', 50], ['e', 2], ['p', 62], ['p', 18], ['a', 66], ['e', 2]], VARIA = [1, 1.18, 0.9, 1.3, 1.06], pasos = [], clave = '';
     var sol = document.createElement('div'), huellas = document.createElement('div');
     sol.id = 'viajero'; sol.className = 'mosaico'; huellas.className = 'huellas';
     [sol, huellas].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); contenido.appendChild(e); });
@@ -699,14 +702,14 @@ function initDesierto() {
         var corte = Math.max(0, cy + d / 2 - (grilla.getBoundingClientRect().bottom - 82)) * (1 - tramo(y / 160));
         sol.style.clipPath = 'inset(0 0 ' + Math.ceil(corte / 8) * 8 + 'px 0)';
         // Huellas: fijas en la página, aparecen de a una detrás del sol y apuntan hacia donde va el camino
-        var celda = chico ? 16 : 32, inicio = desde + arriba + 20, inclina = vaiven * (curva(y + y2 + 6) - curva(y + y2 - 6)) / 12, hasta = Math.min(y + y2 - (chico ? 22 : 38) / Math.sqrt(1 + inclina * inclina), p.top + y - 10), c = contenido.getBoundingClientRect();
+        var celda = chico ? 32 : 64, inicio = desde + arriba + 20, inclina = vaiven * (curva(y + y2 + 6) - curva(y + y2 - 6)) / 12, hasta = Math.min(y + y2 - (chico ? 22 : 38) / Math.sqrt(1 + inclina * inclina), p.top + y - 10), c = contenido.getBoundingClientRect();
         if (clave !== ancho + '/' + inicio) { clave = ancho + '/' + inicio; pasos = []; huellas.textContent = ''; }
         while ((pasos.length ? pasos[pasos.length - 1].h : inicio) < hasta) {
             var n = pasos.length, previa = n ? pasos[n - 1].h : inicio - 30;
             var giro = vaiven * (curva(previa + 6) - curva(previa - 6)) / 12, largo = Math.sqrt(1 + giro * giro);
-            var h = previa + PASOS[n % PASOS.length] * (chico ? 0.55 : 1) / largo;
+            var paso = PASOS[n % PASOS.length], h = previa + paso[1] * (paso[0] === 'e' ? 1 : VARIA[n % VARIA.length]) * (chico ? 0.55 : 1) / largo;
             giro = vaiven * (curva(h + 6) - curva(h - 6)) / 12; largo = Math.sqrt(1 + giro * giro);
-            var lado = (n % 2 ? 1 : -1) * (chico ? 4 : 8), cual = Math.max(0, Math.min(10, Math.round(Math.atan(giro) * 12 / Math.PI) + 5)), arrastra = n % 7 === 2 || n % 7 === 6;
+            var lado = (n % 2 ? 1 : -1) * (chico ? 4 : 8), cual = Math.max(0, Math.min(10, Math.round(Math.atan(giro) * 12 / Math.PI) + 5)), arrastra = paso[0] === 'a';
             var e = document.createElement('i');
             e.style.left = par(centro + vaiven * curva(h) + lado / largo - celda / 2 - c.left) + 'px';
             e.style.top = par(h - lado * giro / largo - celda / 2 - c.top - y) + 'px';
