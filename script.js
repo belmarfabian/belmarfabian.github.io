@@ -663,7 +663,7 @@ function initDesierto() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var raiz = document.documentElement, contenido = document.querySelector('.content'), pie = document.querySelector('.site-footer'), tabs = document.querySelector('.tabs'),
         base = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), pendiente = false;
-    var PASOS = [34, 24, 46, 20, 42, 28, 24, 50, 26, 30, 46, 20, 38, 32], pasos = [], clave = '';
+    var PASOS = [34, 13, 60, 28, 46, 15, 72, 30, 22, 54, 17, 42, 64, 25], pasos = [], clave = '';
     var sol = document.createElement('div'), huellas = document.createElement('div');
     sol.id = 'viajero'; sol.className = 'mosaico'; huellas.className = 'huellas';
     [sol, huellas].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); contenido.appendChild(e); });
@@ -671,8 +671,9 @@ function initDesierto() {
     function par(n) { return Math.round(n / 2) * 2; }
     function tramo(n) { n = Math.max(0, Math.min(1, n)); return n * n * (3 - 2 * n); }
     function mezcla(a, b, t) { return a + (b - a) * t; }
-    // El camino serpentea: cuánto se aparta del centro del margen a cada altura de la página
-    function curva(h) { return 0.68 * Math.sin(h / 88) + 0.32 * Math.sin(h / 39 + 1.3); }
+    // El camino cruza la página de lado a lado: cuánto se aparta del centro a cada altura
+    var origen = 0, largoOnda = 200;
+    function curva(h) { var u = (h - origen) / largoOnda; return 0.8 * Math.cos(u) + 0.2 * Math.cos(u * 2.6 + 0.5); }
     function mover() {
         pendiente = false;
         var y = Math.max(0, window.scrollY), ancho = raiz.clientWidth, alto = window.innerHeight, chico = ancho <= 768, cerca = Math.min(y, 700);
@@ -681,8 +682,9 @@ function initDesierto() {
         var total = Math.max(1, raiz.scrollHeight - alto), desde = Math.min(480, total * 0.6);
         var b = base.getBoundingClientRect(), p = pie.getBoundingClientRect();
         // Tres paradas: cabecera, margen y pie
-        var vaiven = chico ? 15 : Math.max(14, Math.min(84, ((ancho - 976) / 2 - 24) / 2)), centro = ancho - vaiven - (chico ? 9 : 26);
+        var vaiven = Math.min(ancho / 2 - (chico ? 18 : 50), 620), centro = ancho / 2;
         var arriba = tabs.offsetHeight + 34, lee = Math.max(0, Math.min(1, (y - desde) / (total - desde)));
+        origen = desde + arriba; largoOnda = Math.max(chico ? 115 : 190, vaiven * 0.42);
         var x1 = b.left + b.width / 2, y1 = b.top + b.height / 2 + y * 0.6;
         var y2 = mezcla(arriba, alto - 110, lee), x2 = centro + vaiven * curva(y + y2);
         var d3 = chico ? 120 : 168, x3 = ancho - (chico ? 90 : Math.max(150, ancho * 0.16)), y3 = p.bottom - 124;
@@ -697,18 +699,18 @@ function initDesierto() {
         var corte = Math.max(0, cy + d / 2 - (grilla.getBoundingClientRect().bottom - 82)) * (1 - tramo(y / 160));
         sol.style.clipPath = 'inset(0 0 ' + Math.ceil(corte / 8) * 8 + 'px 0)';
         // Huellas: fijas en la página, aparecen de a una detrás del sol y apuntan hacia donde va el camino
-        var celda = chico ? 12 : 24, inicio = desde + arriba + 20, hasta = Math.min(y + y2 - (chico ? 20 : 34), p.top + y - 10), c = contenido.getBoundingClientRect();
+        var celda = chico ? 16 : 32, inicio = desde + arriba + 20, inclina = vaiven * (curva(y + y2 + 6) - curva(y + y2 - 6)) / 12, hasta = Math.min(y + y2 - (chico ? 22 : 38) / Math.sqrt(1 + inclina * inclina), p.top + y - 10), c = contenido.getBoundingClientRect();
         if (clave !== ancho + '/' + inicio) { clave = ancho + '/' + inicio; pasos = []; huellas.textContent = ''; }
         while ((pasos.length ? pasos[pasos.length - 1].h : inicio) < hasta) {
             var n = pasos.length, previa = n ? pasos[n - 1].h : inicio - 30;
             var giro = vaiven * (curva(previa + 6) - curva(previa - 6)) / 12, largo = Math.sqrt(1 + giro * giro);
             var h = previa + PASOS[n % PASOS.length] * (chico ? 0.55 : 1) / largo;
             giro = vaiven * (curva(h + 6) - curva(h - 6)) / 12; largo = Math.sqrt(1 + giro * giro);
-            var lado = (n % 2 ? 1 : -1) * (chico ? 4 : 8), cual = Math.max(0, Math.min(8, Math.round(Math.atan(giro) * 12 / Math.PI) + 4));
+            var lado = (n % 2 ? 1 : -1) * (chico ? 4 : 8), cual = Math.max(0, Math.min(10, Math.round(Math.atan(giro) * 12 / Math.PI) + 5)), arrastra = n % 7 === 2 || n % 7 === 6;
             var e = document.createElement('i');
             e.style.left = par(centro + vaiven * curva(h) + lado / largo - celda / 2 - c.left) + 'px';
             e.style.top = par(h - lado * giro / largo - celda / 2 - c.top - y) + 'px';
-            e.style.backgroundPosition = -cual * celda + 'px ' + (n % 2 ? -celda : 0) + 'px';
+            e.style.backgroundPosition = -cual * celda + 'px ' + -celda * ((n % 2) + (arrastra ? 2 : 0)) + 'px';
             huellas.appendChild(e);
             pasos.push({ h: h, e: e });
         }
