@@ -656,40 +656,49 @@ function initIdioma() {
 }
 
 /* ===== El desierto se mueve al bajar =====
-   Arriba, cada duna corre a su propia velocidad mientras el sol se pone.
-   Al leer, un sol pequeño baja por el margen derecho: marca cuánto
-   llevas de la página. Al final, el sol vuelve a salir. */
+   Un solo sol hace todo el viaje: sale de la cabecera, baja por el margen
+   derecho según cuánto se ha leído y se pone tras las dunas del pie.
+   Detrás deja huellas de paso irregular, marcadas en la página. */
 function initDesierto() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var raiz = document.documentElement, pie = document.querySelector('.site-footer'), tabs = document.querySelector('.tabs'),
-        sol = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), buscadorCaja = document.querySelector('.search-container'), pendiente = false;
-    var riel = document.createElement('div');
-    riel.className = 'riel';
-    riel.setAttribute('aria-hidden', 'true');
-    riel.innerHTML = '<b></b><i></i>';
-    document.querySelector('.content').appendChild(riel);
-    var rastro = riel.firstChild, astro = riel.lastChild;
+    var raiz = document.documentElement, contenido = document.querySelector('.content'), pie = document.querySelector('.site-footer'), tabs = document.querySelector('.tabs'),
+        base = document.querySelector('.mosaico'), grilla = document.querySelector('.inicio-grid'), pendiente = false;
+    var PASOS = [10, 27, 39, 62, 71, 93, 107, 118, 143, 156, 170, 194, 203, 222], TRAMO = 230; // dónde termina cada huella dentro de img/huellas.png
+    var sol = document.createElement('div'), huellas = document.createElement('div');
+    sol.id = 'viajero'; sol.className = 'mosaico'; huellas.className = 'huellas';
+    [sol, huellas].forEach(function (e) { e.setAttribute('aria-hidden', 'true'); contenido.appendChild(e); });
+    raiz.classList.add('sol-viaja');
     function par(n) { return Math.round(n / 2) * 2; }
+    function tramo(n) { n = Math.max(0, Math.min(1, n)); return n * n * (3 - 2 * n); }
+    function mezcla(a, b, t) { return a + (b - a) * t; }
     function mover() {
         pendiente = false;
-        var y = window.scrollY, ancho = raiz.clientWidth, cerca = Math.min(y, 700);
-        raiz.style.setProperty('--sol-baja', par(Math.min(y * 0.55, ancho > 1024 ? 260 : 60)) + 'px');
+        var y = Math.max(0, window.scrollY), ancho = raiz.clientWidth, alto = window.innerHeight, chico = ancho <= 768, cerca = Math.min(y, 700);
         raiz.style.setProperty('--b1', par(cerca * 0.22) + 'px');
         raiz.style.setProperty('--b2', par(cerca * 0.11) + 'px');
-        // Lo que ya quedó bajo el horizonte no se dibuja
-        var sobra = sol.getBoundingClientRect().bottom - (grilla.getBoundingClientRect().bottom - 82);
-        raiz.style.setProperty('--sol-corte', Math.ceil(Math.max(0, sobra) / 8) * 8 + 'px');
-        var visible = window.innerHeight - pie.getBoundingClientRect().top;
-        raiz.style.setProperty('--sol-sale', par((1 - Math.max(0, Math.min(1, visible / pie.offsetHeight))) * 176) + 'px');
-        // El sol baja por el margen derecho según cuánto se ha leído, y se apaga cuando aparece el del pie
-        var alto = window.innerHeight, total = raiz.scrollHeight - alto, desde = Math.min(buscadorCaja.getBoundingClientRect().bottom + y, total - 1);
-        var p = Math.max(0, Math.min(1, (y - desde) / (total - desde)));
-        var ve = Math.max(0, Math.min(1, (y - desde) / 180)) * (1 - Math.max(0, Math.min(1, visible / 120)));
-        riel.style.opacity = (ve * ve * (3 - 2 * ve)).toFixed(3);
-        var inicio = Math.max(0, tabs.getBoundingClientRect().bottom) + 16, baja = par(p * (alto - inicio - 56));
-        riel.style.top = Math.round(inicio) + 'px';
-        rastro.style.height = baja + 'px';
-        astro.style.transform = 'translateY(' + baja + 'px)';
+        var total = Math.max(1, raiz.scrollHeight - alto), desde = Math.min(480, total * 0.6);
+        var b = base.getBoundingClientRect(), p = pie.getBoundingClientRect();
+        // Tres paradas: cabecera, margen y pie
+        var margen = chico ? 10 : 44, arriba = tabs.offsetHeight + 34, lee = Math.max(0, Math.min(1, (y - desde) / (total - desde)));
+        var x1 = b.left + b.width / 2, y1 = b.top + b.height / 2 + y * 0.6;
+        var x2 = ancho - margen, y2 = mezcla(arriba, alto - 110, lee);
+        var d3 = chico ? 120 : 168, x3 = ancho - (chico ? 90 : Math.max(150, ancho * 0.16)), y3 = p.bottom - 124;
+        var ida = tramo(y / desde), antes = Math.max(0, alto - p.top - y), vuelta = tramo((alto - p.top - antes) / Math.max(1, p.height - antes));
+        var d = mezcla(mezcla(b.width, chico ? 24 : 42, ida), d3, vuelta);
+        var cx = mezcla(mezcla(x1, x2, ida), x3, vuelta), cy = mezcla(mezcla(y1, y2, ida), y3, vuelta);
+        d = par(d);
+        sol.style.setProperty('width', d + 'px', 'important');
+        sol.style.setProperty('height', d + 'px', 'important');
+        sol.style.transform = 'translate(' + Math.round(cx - d / 2) + 'px,' + Math.round(cy - d / 2) + 'px)';
+        // Arriba, lo que queda bajo el horizonte no se dibuja
+        var corte = Math.max(0, cy + d / 2 - (grilla.getBoundingClientRect().bottom - 82)) * (1 - tramo(y / 160));
+        sol.style.clipPath = 'inset(0 0 ' + Math.ceil(corte / 8) * 8 + 'px 0)';
+        // Huellas: fijas en la página, aparecen de a una detrás del sol
+        var escala = chico ? 1 : 2, inicio = desde + arriba + 20, hasta = Math.min(y + y2 - 16, p.top + y - 10), largo = (hasta - inicio) / escala, entero = Math.max(0, Math.floor(largo / TRAMO)) * TRAMO, ultimo = entero;
+        PASOS.forEach(function (n) { if (entero + n <= largo) ultimo = entero + n; });
+        huellas.style.top = inicio - (contenido.getBoundingClientRect().top + y) + 'px';
+        huellas.style.left = Math.round(x2 - 10 * escala - contenido.getBoundingClientRect().left) + 'px';
+        huellas.style.height = (largo > 0 ? ultimo * escala : 0) + 'px';
     }
     window.addEventListener('scroll', function () {
         if (!pendiente) { pendiente = true; requestAnimationFrame(mover); }

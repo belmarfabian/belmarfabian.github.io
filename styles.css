@@ -1272,12 +1272,11 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 @media (max-width: 768px) { [data-theme="dark"] .mosaico { top: -86px; right: -10px; } }
 
 /* Al bajar: el sol se pone, las dunas corren un poco y al final de la página amanece */
-.mosaico { transform: translateY(var(--sol-baja, 0)); clip-path: inset(0 0 var(--sol-corte, 0) 0); }
 .inicio-grid::before { background-position: calc(50% + var(--duna-corre, 0px)) 0; }
 .site-footer { position: relative; z-index: 0; padding-bottom: 230px; clip-path: inset(0 -100vw 0 -100vw); }
 .site-footer::before, .site-footer::after { content: ""; position: absolute; pointer-events: none; image-rendering: pixelated; }
 .site-footer::before { z-index: -1; left: 50%; bottom: 0; width: 100vw; height: 168px; transform: translateX(-50%); background: url(img/dunas.png?v=g) 50% 0 / 1440px 304px repeat-x; }
-.site-footer::after { z-index: -2; left: 50%; bottom: 40px; width: 140px; height: 140px; margin-left: -70px; opacity: .6; transform: translateY(var(--sol-sale, 0)); background: url(img/sol.png?v=g) 0 0 / 100% 100% no-repeat; }
+.site-footer::after { z-index: -2; left: 50%; bottom: 40px; width: 140px; height: 140px; margin-left: -70px; opacity: .6; background: url(img/sol.png?v=g) 0 0 / 100% 100% no-repeat; }
 :root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::before { background-image: url(img/dunas-amanecer.png?v=g); }
 :root:not([data-theme="dark"])[data-hora="amanecer"] .site-footer::after { background-image: url(img/sol-amanecer.png?v=g); }
 :root:not([data-theme="dark"])[data-hora="atardecer"] .site-footer::before { background-image: url(img/dunas-atardecer.png?v=g); }
@@ -1309,10 +1308,12 @@ background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/
 .contact { color: var(--color-text-secondary); }
 .inicio-grid::before { -webkit-mask-image: linear-gradient(#000 50%, transparent 97%); mask-image: linear-gradient(#000 50%, transparent 97%); }
 
-/* Al leer: el sol baja por el margen derecho y deja un rastro de píxeles */
-.riel { position: fixed; z-index: 40; right: 24px; width: 22px; opacity: 0; pointer-events: none; }
-.riel i { position: absolute; left: 0; top: 0; width: 22px; height: 22px; image-rendering: pixelated; background: url(img/solcito.png?v=g) 0 0 / 100% 100% no-repeat; }
-.riel b { position: absolute; left: 9px; top: 0; width: 4px; background: repeating-linear-gradient(#dfa136 0 4px, transparent 4px 12px); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
-[data-theme="dark"] .riel i { background-image: url(img/lunita.png?v=g); }
-@media (max-width: 640px) { .riel { right: 1px; width: 14px; } .riel i { width: 14px; height: 14px; } .riel b { left: 6px; width: 2px; } }
-@media print { .riel { display: none; } }
+/* Un solo sol viaja por la página y deja huellas */
+.sol-viaja .mosaico:not(#viajero) { visibility: hidden; }
+.sol-viaja .site-footer::after { display: none; }
+#viajero { position: fixed; z-index: -2; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important; pointer-events: none; }
+.huellas { position: absolute; z-index: -2; width: 40px; height: 0; pointer-events: none; image-rendering: pixelated; background: url(img/huellas.png?v=h) 0 0 / 40px 460px repeat-y; }
+[data-theme="dark"] .huellas { background-image: url(img/huellas-noche.png?v=h); }
+@media (max-width: 768px) { .huellas { width: 20px; background-size: 20px 230px; } }
+@media print { #viajero, .huellas { display: none; } }
+@media (max-width: 768px) { .tabs { -webkit-mask-image: none !important; mask-image: none !important; } }
